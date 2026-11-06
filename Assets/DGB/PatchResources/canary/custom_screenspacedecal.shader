@@ -14,55 +14,59 @@ Shader "DGB/Extracted/SUPERCAT/Dokkaebi/ScreenSpaceDecal__82d3bce5fa" {
 		[Header(Cull)] [Enum(UnityEngine.Rendering.CullMode)] _Cull ("_Cull", Float) = 2
 		[Header(Unity Fog)] [Toggle(_UnityFogEnable)] _UnityFogEnable ("_UnityFogEnable (default = on)", Float) = 1
 	}
-	//DummyShaderTextExporter
-	SubShader{
-		Tags { "RenderType"="Opaque" }
-		LOD 200
-
+	// Recovered URP projection: the cube is a volume, never a visible surface.
+	SubShader
+	{
+		Tags { "Queue"="Transparent-10" "RenderType"="Transparent" "RenderPipeline"="UniversalPipeline" }
+		Blend [_DecalSrcBlend] [_DecalDstBlend]
+		Cull Front
+		ZWrite Off
+		ZTest Always
 		Pass
 		{
+			Tags { "LightMode"="SRPDefaultUnlit" }
 			HLSLPROGRAM
-			#pragma vertex vert
-			#pragma fragment frag
-
-			float4x4 unity_ObjectToWorld;
-			float4x4 unity_MatrixVP;
+			#pragma vertex Vert
+			#pragma fragment Frag
+			#include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+			#include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/DeclareDepthTexture.hlsl"
+			TEXTURE2D(_MainTex); SAMPLER(sampler_MainTex);
+			CBUFFER_START(UnityPerMaterial)
 			float4 _MainTex_ST;
-
-			struct Vertex_Stage_Input
+			half4 _Color;
+			float4 _AlphaRemap;
+			float _Fade;
+			float _MulAlphaToRGB;
+			CBUFFER_END
+			struct Attributes { float3 positionOS : POSITION; };
+			struct Varyings { float4 positionCS : SV_POSITION; };
+			Varyings Vert(Attributes input)
 			{
-				float4 pos : POSITION;
-				float2 uv : TEXCOORD0;
-			};
-
-			struct Vertex_Stage_Output
-			{
-				float2 uv : TEXCOORD0;
-				float4 pos : SV_POSITION;
-			};
-
-			Vertex_Stage_Output vert(Vertex_Stage_Input input)
-			{
-				Vertex_Stage_Output output;
-				output.uv = (input.uv.xy * _MainTex_ST.xy) + _MainTex_ST.zw;
-				output.pos = mul(unity_MatrixVP, mul(unity_ObjectToWorld, input.pos));
+				Varyings output;
+				output.positionCS = TransformObjectToHClip(input.positionOS);
 				return output;
 			}
-
-			Texture2D<float4> _MainTex;
-			SamplerState sampler_MainTex;
-			float4 _Color;
-
-			struct Fragment_Stage_Input
+			half4 Frag(Varyings input) : SV_Target
 			{
-				float2 uv : TEXCOORD0;
-			};
-
-			float4 frag(Fragment_Stage_Input input) : SV_TARGET
-			{
-				return _MainTex.Sample(sampler_MainTex, input.uv.xy) * _Color;
+				float2 screenUV = input.positionCS.xy / _ScaledScreenParams.xy;
+				float depth = SampleSceneDepth(screenUV);
+				#if UNITY_REVERSED_Z
+					clip(depth - 0.00001);
+				#else
+					clip(0.99999 - depth);
+					depth = lerp(UNITY_NEAR_CLIP_VALUE, 1.0, depth);
+				#endif
+				float3 positionWS = ComputeWorldSpacePosition(screenUV, depth, UNITY_MATRIX_I_VP);
+				float3 positionOS = TransformWorldToObject(positionWS);
+				clip(0.5 - abs(positionOS));
+				float2 uv = (positionOS.xy + 0.5) * _MainTex_ST.xy + _MainTex_ST.zw;
+				half4 color = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, uv);
+				color.a = saturate(color.a * _AlphaRemap.x + _AlphaRemap.y);
+				color *= _Color;
+				color.a *= _Fade;
+				color.rgb *= lerp(1.0h, color.a, saturate(_MulAlphaToRGB));
+				return color;
 			}
-
 			ENDHLSL
 		}
 	}
