@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!221 &22100000
+AnimatorOverrideController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: iboss_dokebiking
+  m_Controller: {fileID: 9100000, guid: 563b1ba67f42c7943aa2b17846f46683, type: 2}
+  m_Clips:
+  - m_OriginalClip: {fileID: 7400000, guid: 5876b820108cce141a80005264f5eea6, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 4bf6cbbd348166147b2fdf9b9d31f734, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: a0810f60b14926d40be91689d7685aac, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: b9cb6e12c44e4e54cbf79a0f07ebf289, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 0a6e7dde6352c97498dc71e31a591c5a, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: c42bcdf60855a6341b71708f1f8410aa, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: dc5c48bfa29a0b4419dadf845e74564c, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: db816eaf8c7d48c41992331f25e41804, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: f542cd368ad07f3469a8cb6b56559bf3, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 9e5b3beff49f2474aab97376a5a64695, type: 2}

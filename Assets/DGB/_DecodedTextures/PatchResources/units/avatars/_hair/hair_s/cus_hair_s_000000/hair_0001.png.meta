@@ -1,0 +1,470 @@
+fileFormatVersion: 2
+guid: 5a18709c81735f63b8169a47e7da2761
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 21300000
+    second: hair_0001_2_equip
+  - first:
+      213: 21300002
+    second: hair_0001_1_equip
+  - first:
+      213: 21300004
+    second: hair_0001_1
+  - first:
+      213: 21300006
+    second: hair_0001_4
+  - first:
+      213: 21300008
+    second: hair_0001_0
+  - first:
+      213: 21300010
+    second: hair_0001_3_equip
+  - first:
+      213: 21300012
+    second: hair_0001_2
+  - first:
+      213: 21300014
+    second: hair_0001_0_equip
+  - first:
+      213: 21300016
+    second: hair_0001_4_equip
+  - first:
+      213: 21300018
+    second: hair_0001_3
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 63
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 50
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 0
+  flipbookColumns: 0
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: hair_0001_2_equip
+      rect:
+        serializedVersion: 2
+        x: 57
+        y: 21
+        width: 20
+        height: 20
+      alignment: 9
+      pivot: {x: 0.475, y: 0.6}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline:
+      - - {x: -10, y: -10}
+        - {x: -10, y: 10}
+        - {x: 10, y: 10}
+        - {x: 10, y: -10}
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d013c0e1ff4b47ffbc0b973b51cb2fd4
+      internalID: 21300000
+      vertices:
+      - {x: 0.5, y: 18}
+      - {x: 20.5, y: 18}
+      - {x: 0.5, y: -2}
+      - {x: 20.5, y: -2}
+      indices: 000000000100000002000000020000000100000003000000
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hair_0001_1_equip
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 53
+        width: 20
+        height: 19
+      alignment: 9
+      pivot: {x: 0.475, y: 0.57894737}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline:
+      - - {x: -10, y: -9.5}
+        - {x: -10, y: 9.5}
+        - {x: 10, y: 9.5}
+        - {x: 10, y: -9.5}
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fae91086bcf540ef81e076f817eaabfa
+      internalID: 21300002
+      vertices:
+      - {x: 0.5, y: 17.5}
+      - {x: 20.5, y: 17.5}
+      - {x: 0.5, y: -1.5}
+      - {x: 20.5, y: -1.5}
+      indices: 000000000100000002000000020000000100000003000000
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hair_0001_1
+      rect:
+        serializedVersion: 2
+        x: 26
+        y: 26
+        width: 27
+        height: 26
+      alignment: 9
+      pivot: {x: 0.46296296, y: 0.42307693}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline:
+      - - {x: -13.5, y: -13}
+        - {x: -13.5, y: 13.000001}
+        - {x: 13.5, y: 13.000001}
+        - {x: 13.5, y: -13}
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 34f1d8f6b74c453ea1eb9fed5a9380d6
+      internalID: 21300004
+      vertices:
+      - {x: 1, y: 28}
+      - {x: 28, y: 28}
+      - {x: 1, y: 2}
+      - {x: 28, y: 2}
+      indices: 000000000100000002000000020000000100000003000000
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hair_0001_4
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 0
+        width: 28
+        height: 26
+      alignment: 9
+      pivot: {x: 0.48214287, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline:
+      - - {x: -14.000001, y: -13}
+        - {x: -14.000001, y: 13}
+        - {x: 14, y: 13}
+        - {x: 14, y: -13}
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5c4bd84beb104a07836253484f2f1c9d
+      internalID: 21300006
+      vertices:
+      - {x: 0.49999905, y: 26}
+      - {x: 28.5, y: 26}
+      - {x: 0.49999905, y: 0}
+      - {x: 28.5, y: 0}
+      indices: 000000000100000002000000020000000100000003000000
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hair_0001_0
+      rect:
+        serializedVersion: 2
+        x: 53
+        y: 41
+        width: 28
+        height: 24
+      alignment: 9
+      pivot: {x: 0.51785713, y: 0.375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline:
+      - - {x: -14, y: -12}
+        - {x: -14, y: 12.000001}
+        - {x: 14.000001, y: 12.000001}
+        - {x: 14.000001, y: -12}
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2e3e63aabc294ccfac52d76a64eda6a6
+      internalID: 21300008
+      vertices:
+      - {x: -0.5, y: 27}
+      - {x: 27.5, y: 27}
+      - {x: -0.5, y: 3}
+      - {x: 27.5, y: 3}
+      indices: 000000000100000002000000020000000100000003000000
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hair_0001_3_equip
+      rect:
+        serializedVersion: 2
+        x: 26
+        y: 52
+        width: 20
+        height: 20
+      alignment: 9
+      pivot: {x: 0.475, y: 0.6}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline:
+      - - {x: -10, y: -10}
+        - {x: -10, y: 10}
+        - {x: 10, y: 10}
+        - {x: 10, y: -10}
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1cf2c790e153499291649a9ef06ed17a
+      internalID: 21300010
+      vertices:
+      - {x: 0.5, y: 18}
+      - {x: 20.5, y: 18}
+      - {x: 0.5, y: -2}
+      - {x: 20.5, y: -2}
+      indices: 000000000100000002000000020000000100000003000000
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hair_0001_2
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 26
+        width: 26
+        height: 27
+      alignment: 9
+      pivot: {x: 0.44230768, y: 0.44444445}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline:
+      - - {x: -13, y: -13.5}
+        - {x: -13, y: 13.500001}
+        - {x: 13, y: 13.500001}
+        - {x: 13, y: -13.5}
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a6f445980cc24b5797dab8109068b44e
+      internalID: 21300012
+      vertices:
+      - {x: 1.5, y: 28.5}
+      - {x: 27.5, y: 28.5}
+      - {x: 1.5, y: 1.5}
+      - {x: 27.5, y: 1.5}
+      indices: 000000000100000002000000020000000100000003000000
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hair_0001_0_equip
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 65
+        width: 19
+        height: 17
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5294118}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline:
+      - - {x: -9.5, y: -8.5}
+        - {x: -9.5, y: 8.5}
+        - {x: 9.5, y: 8.5}
+        - {x: 9.5, y: -8.5}
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6635a38bdc334786bece5f6537c0700c
+      internalID: 21300014
+      vertices:
+      - {x: 0, y: 16.5}
+      - {x: 19, y: 16.5}
+      - {x: 0, y: -0.5}
+      - {x: 19, y: -0.5}
+      indices: 000000000100000002000000020000000100000003000000
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hair_0001_4_equip
+      rect:
+        serializedVersion: 2
+        x: 57
+        y: 0
+        width: 21
+        height: 21
+      alignment: 9
+      pivot: {x: 0.5, y: 0.61904764}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline:
+      - - {x: -10.5, y: -10.5}
+        - {x: -10.5, y: 10.5}
+        - {x: 10.5, y: 10.5}
+        - {x: 10.5, y: -10.5}
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 495cb7295a9c46cd86fedb5e6d02b61f
+      internalID: 21300016
+      vertices:
+      - {x: 0, y: 18.5}
+      - {x: 21, y: 18.5}
+      - {x: 0, y: -2.5}
+      - {x: 21, y: -2.5}
+      indices: 000000000100000002000000020000000100000003000000
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hair_0001_3
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 29
+        height: 26
+      alignment: 9
+      pivot: {x: 0.43103448, y: 0.46153846}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline:
+      - - {x: -14.5, y: -13}
+        - {x: -14.5, y: 13}
+        - {x: 14.5, y: 13}
+        - {x: 14.5, y: -13}
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 60bbfb516ecc4674a8d6a872174d3481
+      internalID: 21300018
+      vertices:
+      - {x: 2, y: 27}
+      - {x: 31, y: 27}
+      - {x: 2, y: 1}
+      - {x: 31, y: 1}
+      indices: 000000000100000002000000020000000100000003000000
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      hair_0001_0: 21300008
+      hair_0001_0_equip: 21300014
+      hair_0001_1: 21300004
+      hair_0001_1_equip: 21300002
+      hair_0001_2: 21300012
+      hair_0001_2_equip: 21300000
+      hair_0001_3: 21300018
+      hair_0001_3_equip: 21300010
+      hair_0001_4: 21300006
+      hair_0001_4_equip: 21300016
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: a1883f426fce8f45bdbcd0429d56889e
+  assetBundleVariant: 

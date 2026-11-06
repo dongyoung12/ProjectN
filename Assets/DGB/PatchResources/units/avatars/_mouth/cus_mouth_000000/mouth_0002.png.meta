@@ -1,0 +1,606 @@
+fileFormatVersion: 2
+guid: 09e30c8c6f3a7ca469eabb5940219cf2
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 21300000
+    second: mouth_0002_11
+  - first:
+      213: 21300002
+    second: mouth_0002_4
+  - first:
+      213: 21300004
+    second: mouth_0002_9
+  - first:
+      213: 21300006
+    second: mouth_0002_1
+  - first:
+      213: 21300008
+    second: mouth_0002_5
+  - first:
+      213: 21300010
+    second: mouth_0002_12
+  - first:
+      213: 21300012
+    second: mouth_0002_2
+  - first:
+      213: 21300014
+    second: mouth_0002_0
+  - first:
+      213: 21300016
+    second: mouth_0002_10
+  - first:
+      213: 21300018
+    second: mouth_0002_13
+  - first:
+      213: 21300020
+    second: mouth_0002_6
+  - first:
+      213: 21300022
+    second: mouth_0002_3
+  - first:
+      213: 21300024
+    second: mouth_0002_8
+  - first:
+      213: 21300026
+    second: mouth_0002_7
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 0
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 63
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 50
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 0
+  flipbookColumns: 0
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: mouth_0002_11
+      rect:
+        serializedVersion: 2
+        x: 7
+        y: 3
+        width: 7
+        height: 3
+      alignment: 9
+      pivot: {x: 0.5714286, y: 3}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline:
+      - - {x: -3.5, y: -1.5}
+        - {x: -3.5, y: 1.5}
+        - {x: 3.5, y: 1.5}
+        - {x: 3.5, y: -1.5}
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 96e09329aa3744b4afea1e873aee6b93
+      internalID: 21300000
+      vertices:
+      - {x: -0.5, y: -4.5}
+      - {x: 6.5, y: -4.5}
+      - {x: -0.5, y: -7.5}
+      - {x: 6.5, y: -7.5}
+      indices: 000000000100000002000000020000000100000003000000
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mouth_0002_4
+      rect:
+        serializedVersion: 2
+        x: 3
+        y: 6
+        width: 3
+        height: 4
+      alignment: 9
+      pivot: {x: 0.6666667, y: 2.25}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline:
+      - - {x: -1.5, y: -2}
+        - {x: -1.5, y: 2}
+        - {x: 1.5, y: 2}
+        - {x: 1.5, y: -2}
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8328411232134044942659787a43b8a4
+      internalID: 21300002
+      vertices:
+      - {x: -0.5, y: -3}
+      - {x: 2.5, y: -3}
+      - {x: -0.5, y: -7}
+      - {x: 2.5, y: -7}
+      indices: 000000000100000002000000020000000100000003000000
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mouth_0002_9
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 13
+        width: 3
+        height: 1
+      alignment: 9
+      pivot: {x: 0.6666667, y: 9}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline:
+      - - {x: -1.5, y: -0.5}
+        - {x: -1.5, y: 0.5}
+        - {x: 1.5, y: 0.5}
+        - {x: 1.5, y: -0.5}
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 889399e370bf4614995321e0bdc0513f
+      internalID: 21300004
+      vertices:
+      - {x: -0.5, y: -7.5}
+      - {x: 2.5, y: -7.5}
+      - {x: -0.5, y: -8.5}
+      - {x: 2.5, y: -8.5}
+      indices: 000000000100000002000000020000000100000003000000
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mouth_0002_1
+      rect:
+        serializedVersion: 2
+        x: 3
+        y: 10
+        width: 3
+        height: 1
+      alignment: 9
+      pivot: {x: 0.6666667, y: 9}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline:
+      - - {x: -1.5, y: -0.5}
+        - {x: -1.5, y: 0.5}
+        - {x: 1.5, y: 0.5}
+        - {x: 1.5, y: -0.5}
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 58b71ee8c5c14ce2a3c4311eb6b44375
+      internalID: 21300006
+      vertices:
+      - {x: -0.5, y: -7.5}
+      - {x: 2.5, y: -7.5}
+      - {x: -0.5, y: -8.5}
+      - {x: 2.5, y: -8.5}
+      indices: 000000000100000002000000020000000100000003000000
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mouth_0002_5
+      rect:
+        serializedVersion: 2
+        x: 7
+        y: 0
+        width: 7
+        height: 3
+      alignment: 9
+      pivot: {x: 0.5714286, y: 3.3333333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline:
+      - - {x: -3.5, y: -1.5}
+        - {x: -3.5, y: 1.5}
+        - {x: 3.5, y: 1.5}
+        - {x: 3.5, y: -1.5}
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 105e72d3de384df79fccd3f8a7b0003e
+      internalID: 21300008
+      vertices:
+      - {x: -0.5, y: -5.5}
+      - {x: 6.5, y: -5.5}
+      - {x: -0.5, y: -8.5}
+      - {x: 6.5, y: -8.5}
+      indices: 000000000100000002000000020000000100000003000000
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mouth_0002_12
+      rect:
+        serializedVersion: 2
+        x: 6
+        y: 8
+        width: 5
+        height: 2
+      alignment: 9
+      pivot: {x: 0.6, y: 4.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline:
+      - - {x: -2.5, y: -1}
+        - {x: -2.5, y: 1}
+        - {x: 2.5, y: 1}
+        - {x: 2.5, y: -1}
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5aa16e5409ba44f59fb3a5df80b2df73
+      internalID: 21300010
+      vertices:
+      - {x: -0.5, y: -6}
+      - {x: 4.5, y: -6}
+      - {x: -0.5, y: -8}
+      - {x: 4.5, y: -8}
+      indices: 000000000100000002000000020000000100000003000000
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mouth_0002_2
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 8
+        width: 3
+        height: 2
+      alignment: 9
+      pivot: {x: 0.6666667, y: 4.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline:
+      - - {x: -1.5, y: -1}
+        - {x: -1.5, y: 1}
+        - {x: 1.5, y: 1}
+        - {x: 1.5, y: -1}
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 634ac3ae965a4493a665d8c27c32691c
+      internalID: 21300012
+      vertices:
+      - {x: -0.5, y: -6}
+      - {x: 2.5, y: -6}
+      - {x: -0.5, y: -8}
+      - {x: 2.5, y: -8}
+      indices: 000000000100000002000000020000000100000003000000
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mouth_0002_0
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 11
+        width: 5
+        height: 2
+      alignment: 9
+      pivot: {x: 0.6, y: 4.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline:
+      - - {x: -2.5, y: -1}
+        - {x: -2.5, y: 1}
+        - {x: 2.5, y: 1}
+        - {x: 2.5, y: -1}
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f9f0f029c88845539242d1f319dbc70f
+      internalID: 21300014
+      vertices:
+      - {x: -0.5, y: -6}
+      - {x: 4.5, y: -6}
+      - {x: -0.5, y: -8}
+      - {x: 4.5, y: -8}
+      indices: 000000000100000002000000020000000100000003000000
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mouth_0002_10
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 11
+        width: 5
+        height: 3
+      alignment: 9
+      pivot: {x: 0.6, y: 3.3333333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline:
+      - - {x: -2.5, y: -1.5}
+        - {x: -2.5, y: 1.5}
+        - {x: 2.5, y: 1.5}
+        - {x: 2.5, y: -1.5}
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1016d0a29c32479a8bc367b1defcc85b
+      internalID: 21300016
+      vertices:
+      - {x: -0.5, y: -5.5}
+      - {x: 4.5, y: -5.5}
+      - {x: -0.5, y: -8.5}
+      - {x: 4.5, y: -8.5}
+      indices: 000000000100000002000000020000000100000003000000
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mouth_0002_13
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 6
+        width: 3
+        height: 5
+      alignment: 9
+      pivot: {x: 3.6666667, y: 1.6}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline:
+      - - {x: -1.5, y: -2.5}
+        - {x: -1.5, y: 2.5}
+        - {x: 1.5, y: 2.5}
+        - {x: 1.5, y: -2.5}
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9ab85c2d859b461a99c93cafba71b128
+      internalID: 21300018
+      vertices:
+      - {x: -9.5, y: -0.5}
+      - {x: -6.5, y: -0.5}
+      - {x: -9.5, y: -5.5}
+      - {x: -6.5, y: -5.5}
+      indices: 000000000100000002000000020000000100000003000000
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mouth_0002_6
+      rect:
+        serializedVersion: 2
+        x: 10
+        y: 6
+        width: 4
+        height: 2
+      alignment: 9
+      pivot: {x: 0.5, y: 4.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline:
+      - - {x: -2, y: -1}
+        - {x: -2, y: 1}
+        - {x: 2, y: 1}
+        - {x: 2, y: -1}
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f6a567c9374d4aa18de705183800a22d
+      internalID: 21300020
+      vertices:
+      - {x: 0, y: -6}
+      - {x: 4, y: -6}
+      - {x: 0, y: -8}
+      - {x: 4, y: -8}
+      indices: 000000000100000002000000020000000100000003000000
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mouth_0002_3
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 4
+        width: 7
+        height: 2
+      alignment: 9
+      pivot: {x: 0.5714286, y: 4.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline:
+      - - {x: -3.5, y: -1}
+        - {x: -3.5, y: 1}
+        - {x: 3.5, y: 1}
+        - {x: 3.5, y: -1}
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 59025dc10c8f46a7abc605daafb7beca
+      internalID: 21300022
+      vertices:
+      - {x: -0.5, y: -6}
+      - {x: 6.5, y: -6}
+      - {x: -0.5, y: -8}
+      - {x: 6.5, y: -8}
+      indices: 000000000100000002000000020000000100000003000000
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mouth_0002_8
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 7
+        height: 4
+      alignment: 9
+      pivot: {x: 0.5714286, y: 2.25}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline:
+      - - {x: -3.5, y: -2}
+        - {x: -3.5, y: 2}
+        - {x: 3.5, y: 2}
+        - {x: 3.5, y: -2}
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0ae31a35dbb64155bae567e51b8a4d8f
+      internalID: 21300024
+      vertices:
+      - {x: -0.5, y: -3}
+      - {x: 6.5, y: -3}
+      - {x: -0.5, y: -7}
+      - {x: 6.5, y: -7}
+      indices: 000000000100000002000000020000000100000003000000
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mouth_0002_7
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 13
+        width: 3
+        height: 1
+      alignment: 9
+      pivot: {x: 0.6666667, y: 9}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline:
+      - - {x: -1.5, y: -0.5}
+        - {x: -1.5, y: 0.5}
+        - {x: 1.5, y: 0.5}
+        - {x: 1.5, y: -0.5}
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 47e98aec2f034357b7b8cdc3750427d5
+      internalID: 21300026
+      vertices:
+      - {x: -0.5, y: -7.5}
+      - {x: 2.5, y: -7.5}
+      - {x: -0.5, y: -8.5}
+      - {x: 2.5, y: -8.5}
+      indices: 000000000100000002000000020000000100000003000000
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      mouth_0002_0: 21300014
+      mouth_0002_1: 21300006
+      mouth_0002_10: 21300016
+      mouth_0002_11: 21300000
+      mouth_0002_12: 21300010
+      mouth_0002_13: 21300018
+      mouth_0002_2: 21300012
+      mouth_0002_3: 21300022
+      mouth_0002_4: 21300002
+      mouth_0002_5: 21300008
+      mouth_0002_6: 21300020
+      mouth_0002_7: 21300026
+      mouth_0002_8: 21300024
+      mouth_0002_9: 21300004
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 1c2757706bbbdad175b129e507117139
+  assetBundleVariant: 

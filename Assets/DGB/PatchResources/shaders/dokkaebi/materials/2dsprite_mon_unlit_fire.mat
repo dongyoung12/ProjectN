@@ -1,0 +1,232 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: 2dsprite_mon_unlit_fire
+  m_Shader: {fileID: 4800000, guid: 3225819d494df1e4892ed896ab8fce9e, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords:
+  - COMPRESSION_ON
+  m_InvalidKeywords:
+  - SOFTRIMLIGHT_ON
+  - USE_DEBUGINFO
+  - USE_MAINLIGHT_COLOR
+  - USE_SMOOTH
+  - _ALPHATEST_ON
+  - _SHADOWDISABLE_ON
+  - _SURFACE_TYPE_TRANSPARENT
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: 3000
+  stringTagMap:
+    RenderType: Transparent
+  disabledShaderPasses: []
+  m_LockedProperties:
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+      _DyeCurveTex0:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+      _DyeCurveTex1:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+      _DyeCurveTex2:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+      _DyeHueDriftTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+      _LookupTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+      _MainTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+      _WeaponOutlineTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: {}
+    m_Floats:
+      PIVOT_ROTATION_BILLBOARD: 0
+      PIVOT_ROTATION_BILLBOARD_ON: 1
+      PixelSnap: 1
+      TestToggle: 0
+      USE_DEBUGINFO: 1
+      USE_MAINLIGHT_COLOR: 1
+      _ActorDepthDiagnosticNdcOffset: 0
+      _ActorDepthLevelScale: 0
+      _ActorDepthWorldScale: 0
+      _ActorSeatDepthNdcOffset: 0
+      _Alpha: 0.9
+      _Brightness: -0.5
+      _BumpScale: 1
+      _Cutoff: 0.5
+      _DeadDissolveDirection: 0
+      _DeadDissolveIntensity: 1
+      _DeadDissolveThickness: 0
+      _DeadFadeMaxHight: 0
+      _DeadFadePos: 0
+      _DeadFadeThickness: 0
+      _DeadValue: 0
+      _DepthOffset: 0
+      _DetailNormalMapScale: 1
+      _DisableBillboard: 0
+      _DitherAlpha: 0
+      _DivineDepthReproduction: 0
+      _DstBlend: 10
+      _DyeCurveOverride: 0
+      _DyePartCount: 3
+      _EmissiveIntensity: 0
+      _EmissiveTexLerp: 0
+      _EmissiveTexSwap: 0
+      _EmissiveValue: 0
+      _EnableExternalAlpha: 0
+      _GlobalZOrderScale: 1
+      _GlossMapScale: 0
+      _Glossiness: 0
+      _GlossyReflections: 0
+      _HitIntensity: 0
+      _HitPixelSize: 1
+      _HitTransparency: 4
+      _JumpOffset: 0
+      _Metallic: 0
+      _Mode: 0
+      _MonotoneBright: 1
+      _MonsterDistortionIntensity: 0.0002
+      _MonsterDistortionSpeed: 0.02
+      _MonsterDistortionTiling: 15
+      _NormalScale: 1.5
+      _OcclusionStrength: 1
+      _Parallax: 0.005
+      _PivotRotationBillboard: 0
+      _ReceiveCharacterShadows: 0.6
+      _ReceiveShadowBias: 0.4
+      _RimLightIntensity: 0
+      _RimLightPixelSize: 1
+      _RimLightTransparency: 4
+      _SHLightScale: 1
+      _ScanThickness: 0
+      _SeatActorClipTarget: 0
+      _SeatActorOcclusionId: 0
+      _ShadowAlpha: 0
+      _ShadowCasterAutoAdjust: 1
+      _ShadowCasterCameraStartOffset: 0
+      _ShadowCasterLift: 0
+      _ShadowCasterMinLightFacing: 0.35
+      _ShadowCasterSelfBias: 0.1
+      _ShadowCasterYaw: 0
+      _ShadowDisable: 1
+      _SkinLightnessDeltaRatio: 0
+      _SmoothnessTextureChannel: 0
+      _SpecularHighlights: 1
+      _SrcBlend: 5
+      _Test: 0
+      _UVSec: 0
+      _Use3DVehicleMeshDepth: 0
+      _UseColorGrading: 1
+      _UseCompression: 1
+      _UseDeadDissolve: 1
+      _UseDebugInfo: 1
+      _UseDepthOffset: 1
+      _UseDitherAlphaColor: 0
+      _UseEmissive: 1
+      _UseEntityActorDepth: 0
+      _UseGradientColor: 0
+      _UseMainLightColor: 1
+      _UseMonotone: 0
+      _UseMonsterDistortion: 0
+      _UsePixelSnap: 0
+      _UseRimLight: 0
+      _UseSmooth: 1
+      _UseSoftRimLight: 1
+      _UseStencil: 0
+      _VerticalEnvironmentDepthZOrder: 0
+      _VisibilityDitherAlpha: 0
+      _ZOrder: 0
+      _ZWrite: 0
+      _ditherOpacity: 0.5
+      _ditherSize: 1
+      _offset: 0.465
+      _rimIntensity: 12.5
+      _rimPixel: 3
+    m_Colors:
+      _ActorDepthPivotPos: {r: 1, g: 1, b: 1, a: 1}
+      _ActorWaterReflectionPivot: {r: 0, g: 0, b: 0, a: 0}
+      _AttachTargetPos: {r: 1, g: 1, b: 1, a: 1}
+      _BaseColor: {r: 1, g: 1, b: 1, a: 1}
+      _Color: {r: 1, g: 1, b: 1, a: 1}
+      _Color2: {r: 1, g: 1, b: 1, a: 1}
+      _ColorEnd: {r: 1, g: 1, b: 1, a: 0}
+      _CostumeGlowColor0: {r: 0, g: 0, b: 0, a: 1}
+      _CostumeGlowColor1: {r: 0, g: 0, b: 0, a: 1}
+      _CostumeGlowColor2: {r: 0, g: 0, b: 0, a: 1}
+      _CostumeGlowCurve0A: {r: 0, g: 0, b: 0, a: 0}
+      _CostumeGlowCurve0B: {r: 0, g: 0, b: 0, a: 0}
+      _CostumeGlowCurve1A: {r: 0, g: 0, b: 0, a: 0}
+      _CostumeGlowCurve1B: {r: 0, g: 0, b: 0, a: 0}
+      _CostumeGlowCurve2A: {r: 0, g: 0, b: 0, a: 0}
+      _CostumeGlowCurve2B: {r: 0, g: 0, b: 0, a: 0}
+      _CostumeGlowRange0: {r: 0, g: 0, b: 0, a: 0}
+      _CostumeGlowRange1: {r: 0, g: 0, b: 0, a: 0}
+      _CostumeGlowRange2: {r: 0, g: 0, b: 0, a: 0}
+      _DeadDissolveThicknessColor: {r: 1, g: 1, b: 1, a: 1}
+      _DitherAlphaColor: {r: 1, g: 1, b: 1, a: 1}
+      _DyeColor0: {r: 0, g: 0, b: 0, a: 0}
+      _DyeColor1: {r: 0, g: 0, b: 0, a: 0}
+      _DyeColor2: {r: 0, g: 0, b: 0, a: 0}
+      _DyeColorEnd0: {r: 0, g: 0, b: 0, a: 0}
+      _DyeColorEnd1: {r: 0, g: 0, b: 0, a: 0}
+      _DyeColorEnd2: {r: 0, g: 0, b: 0, a: 0}
+      _DyeGradAxis: {r: 0, g: 1, b: 0, a: 0}
+      _DyeLocalV: {r: 0, g: 0, b: 1, a: 0}
+      _DyeRange0: {r: 0, g: 0, b: 0, a: 0}
+      _DyeRange1: {r: 0, g: 0, b: 0, a: 0}
+      _DyeRange2: {r: 0, g: 0, b: 0, a: 0}
+      _DyeSourceL0: {r: 0, g: 0, b: 0, a: 0}
+      _DyeSourceL1: {r: 0, g: 0, b: 0, a: 0}
+      _DyeSourceL2: {r: 0, g: 0, b: 0, a: 0}
+      _DyeTone0: {r: 0.5, g: 0, b: 0, a: 0.5}
+      _DyeTone1: {r: 0.5, g: 0, b: 0, a: 0.5}
+      _DyeTone2: {r: 0.5, g: 0, b: 0, a: 0.5}
+      _DyeToneEnd0: {r: 1, g: 0.05, b: 1, a: 0}
+      _DyeToneEnd1: {r: 1, g: 0.05, b: 1, a: 0}
+      _DyeToneEnd2: {r: 1, g: 0.05, b: 1, a: 0}
+      _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
+      _EmissiveColor: {r: 1, g: 1, b: 1, a: 1}
+      _Flip: {r: 1, g: 1, b: 1, a: 1}
+      _GradientColorEnd: {r: 1, g: 1, b: 1, a: 1}
+      _GradientColorStart: {r: 0.88553774, g: 0.3160377, b: 1, a: 1}
+      _HitColor: {r: 1, g: 1, b: 1, a: 1}
+      _MonotoneColor: {r: 1, g: 1, b: 1, a: 1}
+      _OverlapColor: {r: 1, g: 1, b: 1, a: 0}
+      _Rect: {r: 1, g: 1, b: 1, a: 1}
+      _RendererColor: {r: 1, g: 1, b: 1, a: 1}
+      _RimLightColor: {r: 1, g: 1, b: 1, a: 1}
+      _ScanColor: {r: 1, g: 1, b: 1, a: 1}
+      _ShadowOffset: {r: 0, g: 0, b: 0, a: 0}
+      _SkinDyeColor: {r: 0, g: 0, b: 0, a: 0}
+      _SkinDyeColorEnd: {r: 0, g: 0, b: 0, a: 1}
+      _SkinDyeRange0: {r: 0, g: 0, b: 0, a: 0}
+      _SkinDyeTone: {r: 0, g: 0, b: 0, a: 0}
+      _SkinLightnessRange0: {r: 0, g: 0, b: 0, a: 0}
+      _StencilColor: {r: 1, g: 1, b: 1, a: 1}
+      _TilingOffset: {r: 0, g: 0, b: 0, a: 0}
+      _WeaponOutlineColor: {r: 0, g: 0, b: 0, a: 0}
+      _billboardNormal: {r: 0, g: 0, b: -1, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 0

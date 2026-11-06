@@ -1,0 +1,189 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: fboss_ghostspider
+  m_Shader: {fileID: 4800000, guid: 56b85f73190bd7c469ec3e46f036f58b, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords:
+  - _EMISSIONFLOWONOFF_ONE
+  - _EMISSIONONOFF
+  - _FRESNELOFFON
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 1
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties:
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+      _BaseMap:
+        m_Texture: {fileID: 2800000, guid: 0bb9a7dc26ea01148bcc718d88d9311b, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+      _BurningMask:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+      _BurningNoise:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+      _FlowMaskChannel1:
+        m_Texture: {fileID: 2800000, guid: 53931a3cfedaf4043a8fd767bbc070a1, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+      _FlowMaskChannel2:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+      _MaskChannel1:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+      _MaskChannel2:
+        m_Texture: {fileID: 2800000, guid: 28ac006042306994992a75164a081583, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+      _MaskChannel3:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+      _MaskChannel4:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+      _MaskChannel5:
+        m_Texture: {fileID: 2800000, guid: 19b1edd0c066f884a8be582060de8792, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+      _MaskChannel6:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+      _MetallicCubeMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: {}
+    m_Floats:
+      _ActorOutlineEnabled: 0
+      _AlphaClip: 1
+      _BOOLEAN: 0
+      _BRIGHTNESSCHECK: 0
+      _BURNINGFX: 0
+      _Blend: 0
+      _BrightIntensity: 0
+      _Brightness_1_5: 0.45
+      _Brightness_Correction: 1.2
+      _BumpScale: 1
+      _BurningIntensity: 0.5
+      _ClearCoatMask: 0
+      _ClearCoatSmoothness: 0
+      _Cull: 0
+      _Cutoff: 0.134
+      _DOTWORK: 0
+      _DeadValue: 0
+      _DeadlineThickness: 0
+      _DetailAlbedoMapScale: 1
+      _DetailNormalMapScale: 1
+      _DitherON: 0
+      _DstBlend: 1
+      _EMISSIONFLOWONOFF_ONE: 1
+      _EMISSIONFLOWONOFF_TWO: 0
+      _EMISSIONONOFF: 1
+      _EMISSIONON_OFF: 0
+      _EmissionFlowSpeed1: 0.1
+      _EmissionFlowSpeed2: 0
+      _EmissionFlowXY1: 0
+      _EmissionFlowXY2: 0
+      _EmissiveIntensity: 0
+      _EmissiveIntensity1: 0
+      _EmissiveIntensity2: 0
+      _EnableLightmap: 0
+      _EnvironmentReflections: 1
+      _FRESNELOFFON: 1
+      _Float: 0
+      _Float_1: 1.1
+      _Float_2: 0.9
+      _Float_3: 0
+      _FresnelFactor: 4
+      _GlossMapScale: 0
+      _Glossiness: 0
+      _GlossinessSource: 0
+      _GlossyReflections: 1
+      _HFLEnable: 1
+      _LIGHTEFFECTONOFF: 0
+      _METALCUBEONOFF: 0
+      _METALLICONOFF: 0
+      _MetalCubeIntensity: 0.5
+      _Metallic: 1.1
+      _MetallicIntensity: 0.5
+      _MetallicUnderThreshold: 0
+      _MetallicUpperThreshold: 1
+      _NORMALMAPONOFF: 0
+      _NormalStrength: 0.5
+      _OcclusionStrength: 1
+      _Parallax: 0.005
+      _QueueControl: 1
+      _QueueOffset: 10
+      _ReceiveShadows: 0
+      _RimLightIntensity: 0
+      _SHIMMERONOFF: 0
+      _SHOWREMAPCORRECT: 0
+      _SUBLIGHTONOFF: 0
+      _Saturation_Correction: 1
+      _SelfShadowReceiveBias: 5
+      _ShadowOpacity: 0
+      _ShimmerIntensity: 0.5
+      _ShimmerStrength: 0.5
+      _Shininess: 0
+      _Smoothness: 0.143
+      _SmoothnessSource: 1
+      _SmoothnessTextureChannel: 0
+      _SpecSource: 1
+      _SpecularHighlights: 0.005
+      _SrcBlend: 1
+      _Surface: 0
+      _WorkflowMode: 1
+      _ZWrite: 1
+      _add: 0.03
+      _mulit: 1.33
+      _xx: 0
+      _yy: 0
+    m_Colors:
+      _ActorOutlineColor: {r: 0, g: 0, b: 0, a: 1}
+      _ActorOutlineParameters: {r: 1, g: 2, b: 0, a: 1.5}
+      _AdditiveColor: {r: 0, g: 0, b: 0, a: 0}
+      _BaseColor: {r: 1, g: 1, b: 1, a: 1}
+      _BrightColor: {r: 1, g: 1, b: 1, a: 0}
+      _BurningColor: {r: 0, g: 0, b: 0, a: 0}
+      _Color: {r: 1, g: 1, b: 1, a: 1}
+      _DeadColor: {r: 0, g: 0, b: 0, a: 0}
+      _EmissionADDColor: {r: 0, g: 0, b: 0, a: 0}
+      _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
+      _EmissiveColor1: {r: 8.47419, g: 0, b: 0, a: 1}
+      _EmissiveColor2: {r: 0, g: 0, b: 0, a: 0}
+      _EmissiveColor3: {r: 0, g: 0, b: 0, a: 1}
+      _Emissive_Color: {r: 64, g: 64, b: 64, a: 0}
+      _FresnelColor: {r: 1.4980392, g: 1.4980392, b: 1.4980392, a: 0}
+      _ModelUvOffset: {r: 0, g: 0, b: 0, a: 0}
+      _RimLightColor: {r: 1, g: 1, b: 1, a: 1}
+      _RrightColorCorrection: {r: 0.67, g: 0.07, b: 0, a: 0}
+      _ShadowCenterPosition: {r: 0, g: 0, b: 0, a: 0}
+      _ShimmerMixColor: {r: 0.41149387, g: 1, b: 0.04313723, a: 0}
+      _ShimmerMixColor1: {r: 0.29999998, g: 0.7, b: 0.6, a: 1}
+      _ShimmerMixColor2: {r: 1, g: 0.9345745, b: 0, a: 0}
+      _SpecColor: {r: 0.11320751, g: 1, b: 0.16981131, a: 0.143}
+      _Tile: {r: 1, g: 1, b: 0, a: 0}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 0
