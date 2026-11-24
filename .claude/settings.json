@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(codex exec --sandbox read-only:*)",
+      "Edit(Multi-Agents/**)",
+      "Write(Multi-Agents/**)"
+    ]
+  }
+}
