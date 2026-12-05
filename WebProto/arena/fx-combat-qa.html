@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ProjectN FX · 실제 전투 검증</title>
+<style>body{margin:0;background:#111a24;color:#dae8f6;font:13px/1.5 system-ui,sans-serif}header{padding:10px 14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}button,a{padding:7px 10px;background:#26384b;color:#e1ecf8;border:1px solid #526b84;border-radius:5px;font:inherit;text-decoration:none;cursor:pointer}button:disabled{opacity:.5;cursor:wait}iframe{width:100%;height:calc(100vh - 180px);min-height:440px;border:0;display:block}output{display:block;padding:10px 14px;max-height:160px;overflow:auto;white-space:pre-wrap;font:12px/1.5 ui-monospace,monospace}.good{color:#9bffc3}.bad{color:#ff9a96}</style>
+<header><b>실제 game.js FX 회귀</b><button id="all" disabled>20종 + 부채꼴 + 정리 검사</button><button id="team" disabled>4대4 실시간 12초 측정</button><button id="soak" disabled>3분 + 10회 재시작</button><a href="./fx-lab.html">FX 비교실</a></header>
+<iframe id="game" src="./index.html" title="실제 전투" allow="pointer-lock"></iframe><output id="result">모델 로드 대기…</output>
+<script>
+const frame=document.querySelector('#game'),out=document.querySelector('#result');let ready=false;
+const errors=[];
+function show(value,ok=true){out.textContent=typeof value==='string'?value:JSON.stringify(value,null,2);out.className=ok?'good':'bad';}
+const timer=setInterval(()=>{const w=frame.contentWindow;if(!w.__G||!w.__fxStats||w.document.querySelector('#go-train')?.disabled)return;ready=true;clearInterval(timer);document.querySelectorAll('button').forEach(b=>b.disabled=false);show('준비 완료 · 실제 전투 코드와 KayKit 모델 사용');w.addEventListener('error',e=>errors.push(e.message));w.addEventListener('unhandledrejection',e=>errors.push(String(e.reason)));},250);
+document.querySelector('#all').onclick=()=>{
+ const w=frame.contentWindow,lines=[];try{
+ const all=w.__test();lines.push(...all);if(all.length!==20||all.some(s=>s.includes('ERR')))throw new Error('20종 검사 실패');
+ const probes=w.__fxProbe();for(const p of probes){lines.push((p.pass?'PASS ':'FAIL ')+p.name);if(!p.pass)throw new Error('실제 FX 이벤트 검사 '+p.name);}
+ for(const id of ['breaker','vanguard','lancer','shade','reaper']){const cone=w.__coneCheck(id);const bad=cone.filter(r=>r[2]==='no decal'||r[3]==='데칼 안'&&r[2]!=='맞음');if(bad.length)throw new Error(id+' 부채꼴 '+JSON.stringify(bad));lines.push('PASS 부채꼴 '+id+' '+cone.length+' cases (몸통 걸침 허용)');}
+ w.document.querySelector('#to-select').click();
+ const stats=w.__fxStats();if(stats.handles||stats.transient||stats.particles||stats.objects!==1)throw new Error('정리 누락 '+JSON.stringify(stats));
+ lines.push('PASS 캐릭터 선택 복귀 시 FX 핸들·잔향·입자 0');
+ lines.push('콘솔 오류 '+errors.length);if(errors.length)throw new Error(errors.join('; '));
+ const report={pass:true,checks:lines,stats};show(report);out.dataset.pass='true';console.info('COMBAT FX QA',report);
+ }catch(e){show(lines.join('\n')+'\nFAIL '+e.stack,false);out.dataset.pass='false';}
+};
+document.querySelector('#team').onclick=async()=>{
+ const w=frame.contentWindow;w.document.querySelector('#go-team').click();show('4대4 정상 루프 12초 측정 중…');document.querySelectorAll('button').forEach(b=>b.disabled=true);
+ const begin=performance.now(),samples=[];let prev=begin;
+ await new Promise(resolve=>{function sample(now){samples.push(now-prev);prev=now;if(now-begin>=12000)resolve();else requestAnimationFrame(sample);}requestAnimationFrame(sample);});
+ samples.sort((a,b)=>a-b);const stats=w.__fxStats();const report={mode:'4대4 실시간 관찰 (이 기기의 브라우저 기준)',frames:samples.length,medianMs:+samples[Math.floor(samples.length*.5)].toFixed(2),p95Ms:+samples[Math.floor(samples.length*.95)].toFixed(2),simulationTime:+w.__G.time.toFixed(2),score:w.__G.score,errors:[...errors],stats};show(report,errors.length===0);out.dataset.pass=String(errors.length===0);document.querySelectorAll('button').forEach(b=>b.disabled=false);console.info('COMBAT FX TEAM',report);
+};
+document.querySelector('#soak').onclick=async()=>{
+ const w=frame.contentWindow,records=[];document.querySelectorAll('button').forEach(b=>b.disabled=true);w.document.querySelector('#go-team').click();
+ const begin=performance.now();let lastRecord=0;
+ await new Promise(resolve=>{function sample(now){const elapsed=(now-begin)/1000;if(elapsed-lastRecord>=20){lastRecord=elapsed;records.push({seconds:+elapsed.toFixed(1),...w.__fxStats()});show('3분 4대4 지속 검사 중 '+elapsed.toFixed(0)+'/180초\n'+JSON.stringify(records[records.length-1],null,2));}if(elapsed>=180)resolve();else requestAnimationFrame(sample);}requestAnimationFrame(sample);});
+ const restarts=[];for(let i=0;i<10;i++){w.document.querySelector('#to-select').click();await new Promise(r=>requestAnimationFrame(r));const clean=w.__fxStats();w.document.querySelector('#go-team').click();await new Promise(r=>requestAnimationFrame(r));restarts.push({iteration:i+1,clean:{handles:clean.handles,objects:clean.objects,transient:clean.transient,particles:clean.particles},...w.__fxStats()});}
+ w.document.querySelector('#to-select').click();const clean=w.__fxStats();const fxCleanupPass=errors.length===0&&restarts.every(r=>r.clean.handles===0&&r.clean.objects===1&&r.clean.transient===0&&r.clean.particles===0);const resourceTrend={geometryGrowthOnRestart:restarts.at(-1).geometries-restarts[0].geometries,programGrowthOnRestart:restarts.at(-1).programs-restarts[0].programs,textureGrowthOnRestart:restarts.at(-1).textures-restarts[0].textures};const resourcesStable=Object.values(resourceTrend).every(n=>n===0);show({fxCleanupPass,resourcesStable,resourceTrend,records,restarts,final:clean,errors},fxCleanupPass&&resourcesStable);out.dataset.pass=String(fxCleanupPass&&resourcesStable);document.querySelectorAll('button').forEach(b=>b.disabled=false);console.info('COMBAT FX SOAK',{fxCleanupPass,resourcesStable,resourceTrend,records,restarts,final:clean,errors});
+};
+</script>
+</html>

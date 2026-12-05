@@ -1,0 +1,152 @@
+{
+  "date": "2026-12-05",
+  "target": "WebProto/arena 로컬 스킬 FX",
+  "reviewer": "Claude: 사전 2라운드, 구현 및 최종 diff 읽기 검토",
+  "authorization": "PD: game.js 시각 호출부 연결·검증 및 AGENTS.md 7절 기록 명시 승인",
+  "checks": {
+    "independentFx": {
+      "passed": 7,
+      "failed": 0
+    },
+    "kits": {
+      "passed": 20,
+      "failed": 0
+    },
+    "coneCases": {
+      "passed": 120,
+      "failed": 0,
+      "kits": [
+        "breaker",
+        "vanguard",
+        "lancer",
+        "shade",
+        "reaper"
+      ]
+    },
+    "integrationProbes": {
+      "passed": 9,
+      "failed": 0,
+      "cases": [
+        "hit",
+        "wall",
+        "block",
+        "dome",
+        "range",
+        "clear",
+        "absorbed",
+        "blocked",
+        "delayed_cast_color"
+      ]
+    },
+    "gameConsoleErrors": 0,
+    "gameConsoleWarnings": 0
+  },
+  "realtime12sec": {
+    "medianFrameMs": 8.3,
+    "p95FrameMs": 8.6,
+    "particlePeak": 167,
+    "particleCapacity": 384,
+    "decorationDrops": 0,
+    "note": "관찰 당시 구성·기기에 한정한 값. 모든 난전의 성능 보장은 아님."
+  },
+  "soak180sec": {
+    "fxCleanupPass": true,
+    "wholeGameResourcesStable": false,
+    "particlePeak": 155,
+    "particleCapacity": 384,
+    "decorationDrops": 0,
+    "gameErrors": [],
+    "samples": [
+      {
+        "sec": 20,
+        "geometry": 235,
+        "textures": 868,
+        "programs": 27
+      },
+      {
+        "sec": 40,
+        "geometry": 235,
+        "textures": 868,
+        "programs": 27
+      },
+      {
+        "sec": 60,
+        "geometry": 253,
+        "textures": 868,
+        "programs": 28
+      },
+      {
+        "sec": 80,
+        "geometry": 254,
+        "textures": 868,
+        "programs": 27
+      },
+      {
+        "sec": 100,
+        "geometry": 255,
+        "textures": 868,
+        "programs": 28
+      },
+      {
+        "sec": 120,
+        "geometry": 255,
+        "textures": 868,
+        "programs": 27
+      },
+      {
+        "sec": 140.1,
+        "geometry": 256,
+        "textures": 868,
+        "programs": 27
+      },
+      {
+        "sec": 160.1,
+        "geometry": 256,
+        "textures": 868,
+        "programs": 27
+      }
+    ],
+    "restarts": {
+      "count": 10,
+      "eachFxClean": {
+        "handles": 0,
+        "transient": 0,
+        "particles": 0,
+        "objects": 1
+      },
+      "geometry": 256,
+      "programs": 27,
+      "textures": [
+        926,
+        987,
+        1045,
+        1106,
+        1167,
+        1228,
+        1286,
+        1347,
+        1405,
+        1463
+      ]
+    }
+  },
+  "knownIssues": [
+    {
+      "finding": "전체 게임 Texture가 재시작마다 증가. 새 FX 모듈의 핸들·입자·잔향은 전부 정리됨.",
+      "hypothesis": "기존 모델·프리뷰 SkinnedMesh skeleton boneTexture 또는 재질 수명 정리 누락",
+      "owner": "Claude",
+      "status": "재현과 기대 결과를 AGENTS.md 7절로 인계. 원인 확정 전."
+    },
+    {
+      "finding": "은신 적이 범위 공격에 맞으면 피격 FX로 위치가 드러나는 기존 동작",
+      "owner": "PD 기획 확인",
+      "status": "기획 판단 없이 유지"
+    }
+  ],
+  "publication": {
+    "localApplied": true,
+    "artifactUpdated": false,
+    "next": "Claude가 fx.js를 포함해 게시본 갱신"
+  },
+  "icons": "PD 전달: 요청 수신 시 실제 FX의 형태·색·동작과 맞춰 제작. 기존 아이콘 덮어쓰기 없음."
+}

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ProjectN 백뷰 전투 프로토</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 전투 시험장. 장비처럼 단단하고, 결과가 바로 읽히게.
+   IDEA: 출전 대기실의 무기 진열대 → 전장 HUD.
+   PICTURE: 3D 장면 자체(선택 화면은 캐릭터 진열, 전투는 백뷰).
+   COLOUR and TYPE: 밤 청회색 바탕, 블루 #3a9cff / 레드 #ff4a3a, 금속 금빛 #ffd27a. Black Han Sans 제목, Noto Sans KR 본문.
+   LAYOUT: 선택 화면은 왼쪽 명단·가운데 캐릭터·오른쪽 설명, 전투는 아래 가운데 스킬 바·위 점수·오른쪽 위 미니맵. */
+:root{color-scheme:dark;--ink:#eef2f6;--dim:#9aa6b2;--panel:rgba(14,18,24,.78);--line:rgba(255,255,255,.12);--gold:#ffd27a;--blue:#3a9cff;--red:#ff4a3a}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#0d1116;color:var(--ink);font:15px/1.5 "Noto Sans KR",system-ui,sans-serif;overflow:hidden;user-select:none}
+#view{position:fixed;inset:0}#view canvas{width:100%;height:100%;display:block}
+#loading{position:fixed;inset:0;display:grid;place-items:center;font:28px "Black Han Sans",sans-serif;color:var(--dim);background:#0d1116;z-index:50}
+button{font:inherit;color:inherit;cursor:pointer}
+/* 선택 화면 */
+#select{position:fixed;inset:0;display:none;grid-template-columns:minmax(0,430px) minmax(0,1fr) minmax(0,380px);gap:20px;padding:24px;pointer-events:none;background:linear-gradient(90deg,rgba(10,13,18,.92) 0,rgba(10,13,18,.55) 32%,rgba(10,13,18,0) 45%,rgba(10,13,18,0) 62%,rgba(10,13,18,.85) 76%)}
+#select.on{display:grid}
+#select>*{pointer-events:auto}
+.brand h1{font:44px/1.05 "Black Han Sans",sans-serif;margin:0 0 4px;letter-spacing:.5px}
+.brand p{margin:0 0 16px;color:var(--dim);font-size:14px}
+#roster{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.card{position:relative;text-align:left;padding:10px 10px 9px;border:1px solid var(--line);border-radius:8px;background:rgba(255,255,255,.04);min-height:58px;transition:background .15s,border-color .15s}
+.card::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:3px;border-radius:2px;background:var(--c)}
+.card .ci{float:right;width:36px;height:36px;margin:-2px -2px 0 4px;border-radius:6px}
+.card b{display:block;font-weight:800;font-size:15px}.card small{display:block;color:var(--dim);font-size:12px;line-height:1.3}
+.card:hover{background:rgba(255,255,255,.09)}.card.on{background:rgba(255,210,122,.14);border-color:var(--gold)}
+.card:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+#detail{align-self:start;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px 20px 14px;backdrop-filter:blur(6px)}
+#detail h2{font:40px/1.05 "Black Han Sans",sans-serif;margin:0}
+#detail .role{color:var(--gold);margin:4px 0 2px;font-weight:600}#detail .desc{margin:0 0 12px;color:var(--dim)}
+#detail table{width:100%;border-collapse:collapse}#detail td{padding:7px 0;border-top:1px solid var(--line);vertical-align:top}
+#detail td.k{width:58px;font-weight:800;color:var(--gold);font-size:13px;padding-top:9px}
+#detail td b{display:block}#detail td span{color:var(--dim);font-size:13px}
+#detail .stat{margin:10px 0 0;color:var(--dim);font-size:13px}
+.go{display:flex;gap:10px;margin-top:16px}
+.go button{flex:1;min-height:52px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.06);font-weight:800;font-size:16px}
+.go button.main{background:var(--gold);color:#1a1408;border-color:var(--gold)}
+.go button:hover{filter:brightness(1.1)}.go button:disabled{opacity:.45;cursor:wait}
+.keys{margin-top:14px;color:var(--dim);font-size:13px;line-height:1.7}
+.keys kbd{display:inline-block;min-width:22px;padding:0 6px;border:1px solid var(--line);border-radius:4px;background:rgba(255,255,255,.06);color:var(--ink);font:12px/20px "Noto Sans KR";text-align:center}
+.note{margin-top:10px;font-size:12px;color:#7d8894}
+/* 전투 HUD */
+#hud{display:none}#hud.on{display:block}
+#tags{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.tag{position:absolute;left:0;top:0;will-change:transform}
+.tag>*{position:absolute;left:0;transform:translateX(-50%);white-space:nowrap}
+.tag b{top:-34px;font-size:12px;font-weight:700;text-shadow:0 1px 2px #000}
+.tag i{top:-16px;width:74px;height:7px;background:rgba(0,0,0,.6);border-radius:2px;overflow:hidden;outline:1px solid rgba(0,0,0,.5)}
+.tag s,.tag u{position:absolute;top:0;bottom:0;left:0;text-decoration:none}
+.tag s{background:var(--blue)}.tag.foe s{background:var(--red)}.tag.me s{background:#6fe08a}.tag u{background:#e8f6ff}
+.tag.me b{color:#bfffd0}
+.tag em{top:-52px;font-style:normal;font-size:12px;font-weight:800;color:var(--gold);text-shadow:0 1px 2px #000}
+.float{position:absolute;left:0;top:0;font-weight:800;text-shadow:0 2px 3px rgba(0,0,0,.8);white-space:nowrap;will-change:transform;margin-left:-10px}
+#cross{position:fixed;left:50%;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;pointer-events:none}
+#cross::before,#cross::after{content:"";position:absolute;background:#fff;box-shadow:0 0 2px #000}
+#cross::before{left:12px;top:3px;width:2px;height:20px}#cross::after{top:12px;left:3px;height:2px;width:20px}
+#cross.foe::before,#cross.foe::after{background:var(--red)}#cross.ally::before,#cross.ally::after{background:#7ad0ff}
+#cross.blocked{opacity:.55;transform:rotate(45deg)}
+#me{position:fixed;left:50%;top:calc(50% + 26px);transform:translateX(-50%);font-weight:800;color:var(--gold);text-shadow:0 1px 3px #000;pointer-events:none}
+#charge{position:fixed;left:50%;top:calc(50% + 50px);width:120px;height:6px;margin-left:-60px;background:rgba(0,0,0,.6);border-radius:3px;overflow:hidden}
+#charge i{display:block;height:100%;background:var(--gold)}
+#bottom{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px}
+#hp{position:relative;width:420px;max-width:80vw;height:16px;background:rgba(0,0,0,.6);border-radius:4px;overflow:hidden;outline:1px solid rgba(255,255,255,.15)}
+#hp s,#hp u{position:absolute;top:0;bottom:0;left:0;text-decoration:none}#hp s{background:linear-gradient(#7af09a,#3fbf62)}#hp u{background:#e8f6ff}
+#hp b{position:absolute;inset:0;text-align:center;font-size:12px;line-height:16px;text-shadow:0 1px 2px #000}
+#skills{display:flex;gap:6px}
+.slot{position:relative;width:78px;height:64px;border-radius:9px;background:var(--panel);border:1px solid var(--line);overflow:hidden;padding:5px 6px}
+.slot::after{content:"";position:absolute;inset:0;background:conic-gradient(rgba(0,0,0,.72) calc(var(--cd,0)*360deg),transparent 0)}
+.slot.ready{border-color:rgba(255,210,122,.55)}
+.slot.recast{border-color:#ff7ad0;box-shadow:0 0 0 2px #ff7ad0 inset}
+.slot .ic{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.92}
+.slot .k{position:relative;z-index:1;display:block;font-weight:800;font-size:12px;color:var(--gold);text-shadow:0 1px 2px #000}
+.slot .n{position:absolute;z-index:1;left:5px;right:3px;bottom:3px;font-size:11px;line-height:1.2;text-shadow:0 1px 2px #000,0 0 4px #000}
+.slot .t{position:absolute;z-index:2;inset:0;display:grid;place-items:center;font:22px "Black Han Sans";text-shadow:0 1px 3px #000}
+#stance{font-weight:800;color:#ffb07a;min-height:0}
+#score{position:fixed;top:12px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:14px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:4px 16px;font:26px "Black Han Sans"}
+#score .b{color:var(--blue)}#score .r{color:var(--red)}#score small{font:13px "Noto Sans KR";color:var(--dim)}
+#mini{position:fixed;top:12px;right:12px;width:180px;height:180px;border-radius:10px;border:1px solid var(--line);background:#000}
+#feed{position:fixed;top:202px;right:12px;display:flex;flex-direction:column;gap:4px;align-items:flex-end;font-size:13px;font-weight:600}
+#feed div{background:var(--panel);padding:3px 10px;border-radius:6px}#feed .b{color:#7ac0ff}#feed .r{color:#ff8a7a}
+#help{position:fixed;left:12px;bottom:12px;color:var(--dim);font-size:12px;line-height:1.7;background:var(--panel);padding:8px 12px;border-radius:8px;border:1px solid var(--line)}
+#help kbd{color:var(--ink);font:12px "Noto Sans KR";font-weight:700}
+#to-select{position:fixed;left:12px;top:12px;min-height:40px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--panel);font-weight:700}
+#lockhint{position:fixed;left:50%;top:32%;transform:translateX(-50%);display:none;background:var(--panel);border:1px solid var(--gold);border-radius:10px;padding:10px 18px;font-weight:700;pointer-events:none}
+#lockhint.on{display:block}
+#dead{position:fixed;left:50%;top:38%;transform:translateX(-50%);font:28px "Black Han Sans";text-shadow:0 2px 6px #000;text-align:center}
+#board{position:fixed;left:50%;top:18%;transform:translateX(-50%);display:none;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 18px;min-width:420px}
+#board.on{display:block}#board table{width:100%;border-collapse:collapse;font-size:14px}#board td{padding:4px 8px;border-top:1px solid var(--line)}#board td.n{text-align:right;font-variant-numeric:tabular-nums}
+@media (max-width:1100px){#select{grid-template-columns:minmax(0,1fr) minmax(0,340px)}#select .mid{display:none}}
+@media (prefers-reduced-motion:reduce){.card{transition:none}}
+  .pvp { margin-top: 10px; padding: 8px 10px; border: 1px solid #ffffff22; border-radius: 8px; background: #0006; }
+  .pvp .hint { opacity: .65; font-size: 12px; }
+  .pvp input { width: 150px; padding: 5px 7px; margin: 6px 4px 0 0; background: #111a; color: #fff; border: 1px solid #fff4; border-radius: 5px; }
+  .pvp button { margin: 6px 4px 0 0; }
+  #pvp-status { margin-top: 6px; }
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body>
+<div id="loading">전장을 펼치는 중…</div>
+<div id="view"></div>
+
+<section id="select" class="on">
+  <div>
+    <div class="brand"><h1>출전 준비</h1><p>백뷰 3D 전투 프로토 · 테스트 캐릭터 20종 · KayKit 3D 모델</p></div>
+    <div id="roster"></div>
+    <div class="go"><button id="go-team" class="main">4대4 난전</button><button id="go-train">허수아비 연습</button></div>
+    <div class="pvp"><b>PvP 4대4</b> <span class="hint">팀마다 사람 1명 + 봇 3명 · 방장 파랑, 참가자 빨강</span><br>
+      <input id="pvp-code" maxlength="12" placeholder="방 코드 (영문·숫자)"> <button id="pvp-host">방 만들기</button><button id="pvp-join">참가</button><button id="pvp-ready" disabled>준비</button><button id="pvp-start" class="main" style="display:none" disabled>시작</button><button id="pvp-leave" disabled>나가기</button>
+      <div id="pvp-status" class="note">같은 방 코드를 입력해 방장은 방 만들기, 상대는 참가를 누르세요. 위에서 고른 캐릭터로 들어갑니다.</div></div>
+    <div class="keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 이동 · <kbd>Shift</kbd> 달리기 · 마우스 시점·조준 · <kbd>좌클릭</kbd> 기본 공격 · <kbd>Q</kbd><kbd>E</kbd><kbd>F</kbd><kbd>R</kbd> 스킬 · <kbd>Space</kbd> 점멸 · <kbd>Tab</kbd> 점수표 · <kbd>B</kbd> 캐릭터 선택 · <kbd>Esc</kbd> 마우스 풀기</div>
+    <p class="note" id="loadnote">3D 모델 불러오는 중…</p>
+    <p class="note">수치·맵은 모두 임시입니다. 맵은 160m 정사각(대각선 약 226m).</p>
+  </div>
+  <div class="mid"></div>
+  <aside id="detail"></aside>
+</section>
+
+<section id="hud">
+  <div id="tags"></div>
+  <div id="cross"></div><div id="me"></div><div id="charge" style="display:none"><i></i></div>
+  <div id="score"></div>
+  <canvas id="mini" width="180" height="180"></canvas>
+  <div id="feed"></div>
+  <button id="to-select">캐릭터 선택 (B)</button>
+  <div id="help"><kbd>WASD</kbd> 이동 · <kbd>Shift</kbd> 달리기 · <kbd>마우스</kbd> 조준 · <kbd>좌클릭</kbd> 기본 공격<br><kbd>Q E F R</kbd> 스킬 · <kbd>Space</kbd> 점멸 · <kbd>Tab</kbd> 점수표<br>십자선 빨강 = 적 조준, 기울어짐 = 사이에 벽</div>
+  <div id="lockhint">화면을 클릭하면 마우스가 고정됩니다 (마우스가 안 잡히면 우클릭을 누른 채 시점 조작)</div>
+  <div id="dead" style="display:none">쓰러졌습니다<br><b></b>초 뒤 기지에서 부활</div>
+  <div id="board"><table id="boardT"></table></div>
+  <div id="bottom"><div id="stance"></div><div id="hp"><s></s><u></u><b></b></div><div id="skills"></div></div>
+</section>
+
+<script type="module">
+import './game.js';
+document.getElementById('loading').remove();
+</script>
+</body>
+</html>

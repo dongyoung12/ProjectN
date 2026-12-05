@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "webproto",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["WebProto/serve.js"],
+      "port": 5173
+    }
+  ]
+}

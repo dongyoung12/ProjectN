@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ProjectN · FX 검수실</title>
+<style>
+:root{color-scheme:dark;font-family:system-ui,"Malgun Gothic",sans-serif;color:#e9f1fa;background:#0c1420}*{box-sizing:border-box}body{margin:0;overflow:hidden}canvas{display:block}header{position:fixed;top:0;left:0;right:0;padding:22px 28px;background:linear-gradient(#0b1423ee,#0b142300);pointer-events:none}h1{font-size:22px;margin:0 0 5px;font-weight:650;letter-spacing:.04em}header p{font-size:13px;color:#a0b6ce;margin:0}nav{position:fixed;bottom:25px;left:50%;transform:translateX(-50%);display:flex;gap:7px;padding:8px;background:#0b1423ed;border:1px solid #35465a;border-radius:12px;white-space:nowrap}button{background:#152437;color:#c5d5e6;border:1px solid #40536b;border-radius:7px;padding:10px 14px;font:inherit;font-size:13px;cursor:pointer}button[aria-pressed=true]{color:#fff0d1;border-color:#dfb96f;background:#3b3325}button:hover{filter:brightness(1.2)}button:focus-visible{outline:2px solid #a4dcff;outline-offset:3px}#labels{position:fixed;inset:0;pointer-events:none}.label{position:absolute;text-align:center;font-size:12px;color:#c1cfde;transform:translate(-50%,-50%);text-shadow:0 1px 5px #000;background:#101b29b8;padding:3px 7px;border-radius:4px}aside{position:fixed;right:24px;top:24px;font-size:12px;text-align:right;color:#9eb4c9}#result{position:fixed;top:105px;left:28px;max-width:550px;padding:13px 16px;border:1px solid #526b87;border-radius:8px;background:#101d2fec;white-space:pre-line;font:12px/1.8 ui-monospace,monospace;display:none}footer{position:fixed;left:24px;bottom:108px;font-size:12px;line-height:1.7;color:#8297ae;pointer-events:none}@media(max-width:900px){nav{bottom:12px;gap:3px}button{padding:8px;font-size:11px}aside{top:85px}header{padding:16px}footer{bottom:83px}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
+<header><h1>PROJECT N / FX 검수실</h1><p id="caption">밝은 코어 · 재질별 움직임 · 짧게 남는 궤적</p></header>
+<aside><div id="stats"></div><div id="draw"></div></aside>
+<div id="labels"></div><output id="result" aria-live="polite"></output>
+<footer>새 FX 모듈의 독립 검수 화면<br>전투 수치·판정은 기존 코드 기준</footer>
+<nav aria-label="FX 보기"><button data-view="projectiles" aria-pressed="true">투사체 14종</button><button data-view="zones" aria-pressed="false">장판·방벽</button><button data-view="areas" aria-pressed="false">참격·폭발</button><button data-view="status" aria-pressed="false">보호막·상태</button><button id="test">자동 검증</button><button id="pause" aria-pressed="false">일시정지</button></nav>
+<script type="module">
+import * as THREE from 'three';
+import { createFx, PROJECTILE_LOOKS, ZONE_LOOKS } from './fx.js';
+import { KITS } from './kits.js';
+const renderer = new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));document.body.prepend(renderer.domElement);
+renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x101d2b);scene.fog=new THREE.Fog(0x101d2b,30,80);
+scene.add(new THREE.HemisphereLight(0xc3e0ff,0x404250,2));const sun=new THREE.DirectionalLight(0xffddb1,2);sun.position.set(5,15,8);scene.add(sun);
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(150,150),new THREE.MeshStandardMaterial({color:0x25333c,roughness:.9}));floor.rotation.x=-Math.PI/2;scene.add(floor);
+const grid=new THREE.GridHelper(100,100,0x486079,0x31434e);grid.position.y=.015;scene.add(grid);
+const camera=new THREE.PerspectiveCamera(48,1,.1,150),fx=createFx(scene),labels=document.querySelector('#labels');
+let mode='projectiles',time=0,last=performance.now(),acc=0,paused=false,decor=[],entries=[],lastPulse=-1;
+const G={projs:[],zones:[],areas:[],units:[],player:{team:0,x:0,z:0}};
+const labelNames={bolt:'사냥꾼 · 볼트',arrow:'궁수 · 화살',orb:'마력 구체',orbBig:'중력 구체',chain:'사슬 · 갈고리',beam:'관통 저격',bomb:'폭탄 · 도화선',disc:'회전 방패',tornado:'무희 · 회오리',spark:'기관사 · 전기',soul:'사신 · 영혼',heal:'치유탄',ice:'얼음 창',rock:'바위 탄환',fire:'화염',smoke:'연막 (기존 밀도 유지)',dome:'투사체 방벽',vortex:'흡입 나선',totem:'부활 토템',rain:'화살비',haze:'환영 장판',default:'둔화 장판',none:'회전 베기 (비표시 유지)'};
+function label(text,x,y,z){const el=document.createElement('div');el.className='label';el.textContent=text;labels.append(el);entries.push({el,x,y,z});}
+function owner(id='gravitist',team=0){return {kit:KITS.find(k=>k.id===id),team,x:0,z:0,y:0,scale:1,stance:'fire'};}
+function unit(x,z,i){const kit=KITS[i%KITS.length];return {kit,x,z,y:0,yaw:0,scale:1,scaleNow:1,alive:true,team:0,st:{},shields:[],charge:null};}
+function mannequin(u){const g=new THREE.Group(),mat=new THREE.MeshStandardMaterial({color:0x63788c,metalness:.3,roughness:.6});const torso=new THREE.Mesh(new THREE.CapsuleGeometry(.3,.7,3,8),mat);torso.position.y=1.05;g.add(torso);const head=new THREE.Mesh(new THREE.SphereGeometry(.23,12,8),mat);head.position.y=1.85;g.add(head);g.position.set(u.x,0,u.z);scene.add(g);decor.push(g);}
+function reset(view){fx.clear();decor.forEach(g=>{g.removeFromParent();g.traverse(m=>{m.geometry?.dispose();m.material?.dispose();});});decor=[];entries=[];labels.replaceChildren();Object.assign(G,{projs:[],zones:[],areas:[],units:[]});time=0;lastPulse=-1;mode=view;
+ document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===view)));
+ document.querySelector('#result').style.display='none';
+ if(view==='projectiles'){
+ const cols=innerWidth<900?4:7,rows=Math.ceil(PROJECTILE_LOOKS.length/cols);camera.position.set(0,cols===4?15:9,cols===4?21:16);camera.lookAt(0,.5,0);
+ PROJECTILE_LOOKS.forEach((look,i)=>{const x=(i%cols-(cols-1)/2)*3.5,z=(Math.floor(i/cols)-(rows-1)/2)*4,r=['orbBig','tornado'].includes(look)?.8:look==='bomb'?.45:.4;const p={x,y:1.15,z,dx:0,dz:1,op:{look,r,speed:20,range:25},owner:owner(),team:0,baseZ:z};G.projs.push(p);label(labelNames[look],x,.1,z+1.3);});
+ }else if(view==='zones'){
+ const cols=innerWidth<900?3:5,rows=Math.ceil(10/cols);camera.position.set(0,cols===3?29:21,cols===3?29:26);camera.lookAt(0,0,0);
+ ZONE_LOOKS.filter(k=>k!=='none').forEach((look,i)=>{const x=(i%cols-(cols-1)/2)*6.3,z=(Math.floor(i/cols)-(rows-1)/2)*6.8;G.zones.push({x,z,r:2.5,t:0,dur:8,op:{look,heal:['heal','totem'].includes(look)},owner:owner(),team:i%2});label(look==='ice'?'서리·눈보라':look==='heal'?'회복장':labelNames[look],x,.1,z+3);});
+ }else if(view==='areas'){
+ camera.position.set(0,15,20);camera.lookAt(0,0,0);
+ label('파쇄자 · 참격',-8,0,4);label('창술사 · 직선',0,0,4);label('폭탄마 · 대폭발',8,0,4);label('지맥술사 · 지진',-6,0,-6);label('원소술사 · 서리',2,0,-6);label('지연 예고 · 선형 진행',9,0,-6);
+ }else{
+ camera.position.set(0,7,12);camera.lookAt(0,1,0);
+ const names=['보호막','정면 막기','기절','속박','표식','차징'];names.forEach((name,i)=>{const u=unit((i-2.5)*2.3,0,i);if(i===0)u.shields=[{v:200,t:3}];if(i===1)u.st={block:2,blockKind:'front'};if(i===2)u.st.stun=2;if(i===3)u.st.root=2;if(i===4)u.st.mark=2;if(i===5)u.charge={t:.8,spec:{charge:1.2}};G.units.push(u);mannequin(u);label(name,u.x,.1,1.3);});
+ }
+ document.querySelector('#caption').textContent={projectiles:'밝은 코어 · 재질별 움직임 · 짧게 남는 궤적',zones:'팀색 경계 · 내부의 원소별 움직임 · 투명한 방벽',areas:'판정 안쪽의 참격 잔상 · 발동 순간의 충격파 · 선형 예고',status:'몸에 붙는 보호막 · 머리 위 상태 신호 · 차징 집중'}[view];
+ fx.update(G);
+}
+function pulses(){
+ const a=(x,z,shape,id,extra={})=>({x,z,dx:0,dz:1,owner:owner(id),op:{shape,r:3,ang:110,len:6,w:1.6,...extra}});
+ fx.area(a(-8,0,'cone','breaker'));fx.area(a(0,-2,'line','lancer'));fx.area(a(8,0,'circle','bomber',{r:3.1}));fx.area(a(-6,-8,'circle','geomancer',{r:2.7}));const frost=a(2,-8,'circle','elementalist',{r:2.7});frost.visualCol=0xbfefff;fx.area(frost);
+ fx.hit({x:-8,z:2,y:0,scale:1},120,0xffa56b,true,{x:-8,z:0});
+}
+function tick(dt){time+=dt;G.projs.forEach(p=>p.z=p.baseZ+Math.sin(time*1.8)*.6);G.zones.forEach(z=>z.t=time%7.7);if(mode==='areas'){
+ const cycle=time%2.8;if(cycle<1.8){if(!G.areas.length)G.areas.push({x:9,z:-8,dx:0,dz:1,t:cycle,delay:1.8,op:{shape:'circle',r:2.4},decal:{o:{col:0xff4a3a}}});G.areas[0].t=cycle;}else G.areas=[];
+ if(Math.floor(time/2.8)!==lastPulse){lastPulse=Math.floor(time/2.8);pulses();}}
+ fx.step(dt);}
+const tmp=new THREE.Vector3();
+function frame(now){requestAnimationFrame(frame);const dt=Math.min(.1,(now-last)/1000);last=now;if(!paused){acc+=dt;let n=0;while(acc>=1/60&&n++<6){tick(1/60);acc-=1/60;}}fx.update(G,dt);renderer.render(scene,camera);
+ for(const e of entries){tmp.set(e.x,e.y,e.z).project(camera);e.el.style.left=(tmp.x+1)*innerWidth/2+'px';e.el.style.top=(1-tmp.y)*innerHeight/2+'px';}
+ const s=fx.inspect();document.querySelector('#stats').textContent=`FX ${s.handles} · 파티클 ${s.particles}/${s.capacity}`;document.querySelector('#draw').textContent=`draw ${renderer.info.render.calls} · geometry ${renderer.info.memory.geometries}`;
+}
+function resize(){renderer.setSize(innerWidth,innerHeight);camera.aspect=innerWidth/innerHeight;camera.zoom=Math.min(1,camera.aspect);camera.updateProjectionMatrix();fx.setViewport(renderer.domElement.height*camera.zoom,48);}addEventListener('resize',resize);resize();
+document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>reset(b.dataset.view));
+document.querySelector('#pause').onclick=e=>{paused=!paused;e.target.setAttribute('aria-pressed',String(paused));e.target.textContent=paused?'계속 재생':'일시정지';};
+document.querySelector('#test').onclick=()=>{
+ const results=[],check=(name,test)=>{try{if(!test())throw new Error('조건 불일치');results.push('PASS '+name);}catch(e){results.push('FAIL '+name+': '+e.message);}};
+ reset('projectiles');
+ check('14종 투사체 생성·상태 불변',()=>{const before=JSON.stringify(G);fx.update(G);for(let i=0;i<60;i++)fx.step(1/60);return JSON.stringify(G)===before&&fx.inspect().handles===14;});
+ check('모든 zone look 생성·추적 해제',()=>{reset('zones');fx.update(G);const n=fx.inspect().handles;G.zones=[];fx.update(G);return n===10&&fx.inspect().handles===0;});
+ check('20종 모든 area/zone/proj + 태세 분기',()=>{
+ fx.clear();Object.assign(G,{projs:[],zones:[],areas:[],units:[]});
+ const walk=(op,o)=>{if(op.t==='proj')G.projs.push({x:0,y:1.2,z:0,dx:0,dz:1,op,owner:o,team:0});if(op.t==='zone')G.zones.push({x:0,z:0,r:op.r,t:0,dur:op.dur,op,owner:o,team:0});if(op.t==='area'||op.shape)fx.area({x:0,z:0,dx:0,dz:1,op,owner:o});for(const k of ['land','then','boom','stick','shell','zone','emerge','area'])if(op[k])walk(op[k],o);};
+ for(const kit of KITS)for(const spec of [kit.basic,...kit.sk])for(const s of spec?.stance?Object.values(spec.stance):[spec])for(const op of s?.ops||[])walk(op,{kit,team:0,stance:'fire'});
+ const before=JSON.stringify(G);fx.update(G);fx.step(1/60);renderer.render(scene,camera);return before===JSON.stringify(G);
+ });
+ check('은신 적의 상태 신호 숨김',()=>{fx.clear();Object.assign(G,{projs:[],zones:[],areas:[],units:[]});const u=unit(20,20,0);u.team=1;u.st={stealth:2,stun:1};G.units=[u];fx.update(G);return fx.inspect().handles===0;});
+ check('파티클 포화 시 피격·예고 우선 유지',()=>{for(let i=0;i<500;i++)fx.sparkle(0,1,0,0xffaa66);fx.hit({x:0,z:0,scale:1},200,0xffaa66,true);G.areas=[{x:0,z:0,dx:0,dz:1,t:.5,delay:1,op:{shape:'circle',r:3},decal:{o:{col:0xff4a3a}}}];fx.update(G);const s=fx.inspect();return s.particles<=s.capacity&&s.dropped>0&&s.importantParticles>=14&&s.warnings===1;});
+ check('잔향 포화 시 발동·연결선 우선 유지',()=>{for(let i=0;i<100;i++)fx.ring(0,0,1,0xaaaaaa,.5,1);fx.area({x:0,z:0,dx:0,dz:1,op:{shape:'circle',r:2},owner:owner()});fx.beam({x:0,z:0},{x:2,z:2},0x88eaff);const s=fx.inspect();return s.transient===80&&s.importantTransients>=2;});
+ check('100회 생성·정리 후 핸들/잔향/노드 0',()=>{for(let i=0;i<100;i++){fx.hit({x:0,z:0,scale:1},80);fx.update(G);renderer.render(scene,camera);fx.clear();}const s=fx.inspect();return s.handles===0&&s.particles===0&&s.transient===0&&s.objects===1;});
+ reset('projectiles');const out=document.querySelector('#result');out.style.display='block';out.textContent=results.join('\n');out.dataset.pass=String(!results.some(r=>r.startsWith('FAIL')));console.info('FX QA',results);renderer.render(scene,camera);
+};
+reset('projectiles');requestAnimationFrame(frame);
+</script>
+</html>
