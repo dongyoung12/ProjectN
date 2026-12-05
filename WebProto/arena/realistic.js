@@ -3,20 +3,19 @@
 import * as THREE from 'three';
 
 export const REALISTIC = !/[?&]realistic=0\b/.test(location.search);
-// 게시본은 공개 저장소 dongyoung12/ProjectN을 jsDelivr로(커밋 고정), 로컬은 assets/ 폴더.
-// jsDelivr는 저장소(커밋)당 50MB 제한이 있어 모델만 담은 가지 cdn-realistic-1~3으로 나눠 올렸다(12-05).
-// 모델을 고치면 같은 방식으로 새 커밋을 만들어 아래 해시를 바꾸고 다시 게시한다.
-const CDN_GROUPS = [
-  ['d210e4e8f35149ecb9ad6ce9e075447b7ea81cfb', 'engineer healer geomancer gravitist breaker shieldbearer'],
-  ['2720070b589ac73a318b4a2921916a3be69a9163', 'archer hunter dancer gunner binder reaper vanguard'],
-  ['43e45c81550c953331f692ceb372e7f1af3901d6', 'elementalist warden illusionist bomber colossus shade lancer'],
-];
-const LOCAL = /^(localhost|127.0.0.1|\[::1\])$/.test(location.hostname) && !/[?&]cdn/.test(location.search);
-const urlOf = (id) => {
-  if (LOCAL) return './assets/realistic/' + id + '.glb';
-  const g = CDN_GROUPS.find(([, ids]) => ids.split(' ').includes(id));
-  return 'https://cdn.jsdelivr.net/gh/dongyoung12/ProjectN@' + g[0] + '/' + id + '.glb';
+// 로컬은 assets/ 폴더. 게시 사이트(아티팩트)는 외부 주소 fetch가 막혀 있고 GLB를 페이지 파일로 받지 않아,
+// 아티팩트 에셋(/_blob/)으로 올렸다(12-05, main 62949cb의 검증본). 모델을 바꾸면 다시 올리고 아래 id를 바꾼다.
+const BLOB = {
+  hunter: 'cff5c725288a4340bf1125a14f89436b', vanguard: '5ee25b14883069fbb3274aa698625bd7', breaker: 'd25dad6dd4b83f2049f4f38446bf426c',
+  warden: '5c74c8fb2f3b671fa2fa17ef00913c86', archer: '5886a059cd273a0aed4e7f7361f74bb2', shade: '28d3fee3d1baea445d7106c791b32c5d',
+  gunner: 'b68c866bb7e68bfe48bfc852fe4153e6', binder: '34aee77a063662b06a76ed3671065a87', colossus: '7398c72213827f6aed552dc413ce5bb2',
+  dancer: 'c6fcf1459f6cb5aa64e8a4151a557c51', gravitist: '2aff92b30d0d93278c58454588aedb85', engineer: '8ea5e6218ce0a958b77a071eaa528e0f',
+  elementalist: 'c4868393f28ac308377245ccc8ce94f5', reaper: 'eaa54dd75422a839546675cea3d11d1b', shieldbearer: '28f57f5c3bd811ac4c32c297dbf43c49',
+  healer: '9a7db6a80b99df90a4006b5c9bfba4f4', bomber: '8aa12a17ea7f370571acdece1f4239b6', lancer: '09948fd2d2021fd6bc9bbcf7cb522729',
+  illusionist: 'b8699e0764b9933b3841bd2fb862a7c1', geomancer: 'b7eb0801c388536418680421740de14a',
 };
+const LOCAL = /^(localhost|127.0.0.1|\[::1\])$/.test(location.hostname);
+const urlOf = (id) => (LOCAL ? './assets/realistic/' + id + '.glb' : '/_blob/' + BLOB[id]);
 export const REAL_IDS = ['hunter', 'vanguard', 'breaker', 'warden', 'archer', 'shade', 'gunner', 'binder', 'colossus', 'dancer',
   'gravitist', 'engineer', 'elementalist', 'reaper', 'shieldbearer', 'healer', 'bomber', 'lancer', 'illusionist', 'geomancer'];
 

@@ -70,3 +70,5 @@
 - [2026-12-05] Claude: Codex 실사풍 20종 로컬 적용(?realistic=1, realistic.js 신규·model.js 분기·game.js 로딩 문구/__animCheck 이동클립 목록). 정점·발 재생속도 실측 보정, __test 20/20, 재시작 Texture 고정, 4대4 CPU 동일(6.9ms)·draw call +28, 콘솔 0. 게시는 98MiB 외부 경로 PD 결정 대기. 커밋 없음
 - [2026-12-05] Claude: PD 지시로 Codex에 실사풍 20종 무기 손에 쥐기 전면 수정 요청(AGENTS 7절, 캐릭터별 재생 클립·완료 기준 포함). codex CLI 불가로 PD 전달 필요
 - [2026-12-05] Claude: ProjectN 공개 전환(PD) 후 실사 모델 푸시, jsDelivr 50MB 제한으로 cdn-realistic-1~3 가지 분할, 게시본 실사 기본 적용(1796470441-b1dc). 무기 수정은 Codex 요청 중
+- [2026-12-05] Claude: PD 지시로 AGENTS.md 7절 간략화(31항목 원문은 AGENTS-Archive.md 끝으로, 무기 요청 원문은 Multi-Agents/2026-12-05.md로). 30.7KB→6.5KB
+- [2026-12-05] Claude: 게시 사이트가 외부 fetch(jsDelivr)를 막아 KayKit까지 실패하던 문제 수정. 실사 GLB 20개(main 62949cb 검증본)를 아티팩트 에셋으로 올리고 realistic.js가 /_blob/로 불러오게 함, KayKit 실패는 캐릭터별 임시 인체형 대체. 게시 1796471156-0a56. cdn-realistic 가지는 미사용

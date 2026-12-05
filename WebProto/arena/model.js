@@ -48,9 +48,10 @@ export async function loadModels(onProgress) {
   const loader = new GLTFLoader();
   const local = /^(localhost|127.0.0.1|[::1])$/.test(location.hostname) && !/[?&]cdn/.test(location.search);
   const url = (f, w) => (local ? BASE + (w ? 'weapons/' + f + '.embedded.gltf' : f + '.glb') : cdnUrl(f, w));
-  const all = [...FILES.map((f) => [f, url(f, false)]), ...WEAPONS.map((f) => [f, url(f, true)])];
+  // 게시 사이트는 외부 주소 fetch가 막혀 KayKit(jsDelivr)을 못 받는다. 실사 모드에서는 로컬에서만 KayKit을 예비로 받는다.
+  const all = !REALISTIC || local ? [...FILES.map((f) => [f, url(f, false)]), ...WEAPONS.map((f) => [f, url(f, true)])] : [];
   let done = 0; const total = all.length + (REALISTIC ? REAL_IDS.length : 0);
-  const kaykit = Promise.all(all.map(([name, url]) => loader.loadAsync(url).then((g) => {
+  const kaykit = Promise.allSettled(all.map(([name, url]) => loader.loadAsync(url).then((g) => {
     g.scene.updateMatrixWorld(true);
     const box = new THREE.Box3().setFromObject(g.scene);
     SRC[name] = { scene: g.scene, clips: Object.fromEntries((g.animations || []).map((c) => [c.name, c])), height: box.max.y - box.min.y };
@@ -58,7 +59,11 @@ export async function loadModels(onProgress) {
   })));
   // 실사 모델은 실패해도 해당 캐릭터만 KayKit으로 남는다.
   const real = REALISTIC ? loadRealistic(loader, SRC, () => onProgress?.(++done, total)) : Promise.resolve([]);
-  await kaykit; realFails = await real;
+  const kk = await kaykit; realFails = await real;
+  const kayFails = kk.filter((r) => r.status === 'rejected').length;
+  if (kayFails) console.warn('[모델] KayKit 일부 불러오기 실패', kayFails);
+  // 실사·KayKit 모두 하나도 없으면 실패로 알려 임시 인체형을 쓰게 한다.
+  if (!Object.keys(SRC).length) throw new Error('모델을 하나도 불러오지 못함');
   ready = true;
 }
 let realFails = [];
@@ -95,6 +100,7 @@ export function makeModel(kit) {
   const L = resolveCharacterVisual(kit.id, LOOK[kit.id] || LOOK.vanguard);
   if (SRC['real:' + kit.id]) return makeRealistic(kit, L, SRC['real:' + kit.id]);
   const src = resolveVisualSource(L.file, SRC);
+  if (!src || (L.extra && !resolveVisualSource(L.extra, SRC))) return null; // 이 캐릭터 모델 없음 → game.js가 임시 인체형 사용
   const root = new THREE.Group();
   const obj = SkeletonUtils.clone(src.scene);
   const mats = [];

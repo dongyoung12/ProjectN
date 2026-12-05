@@ -116,8 +116,8 @@ function makeUnit(kit, team, x, z, o = {}) {
   u.faceYaw = u.yaw;
   if (kit === TURRET) {
     u.mesh = buildTurret(team); scene.add(u.mesh);
-  } else if (modelReady() && LOOK[kit.id]) {
-    u.model = makeModel(kit); scene.add(u.model.root);
+  } else if (modelReady() && LOOK[kit.id] && (u.model = makeModel(kit))) {
+    scene.add(u.model.root);
   } else {
     u.rig = buildRig(kit); u.rig.teamMat.color.setHex(TEAMCOL[team]); u.rig.teamMat.emissive.setHex(TEAMCOL[team]);
     scene.add(u.rig.root);
@@ -1181,7 +1181,8 @@ function renderPick() {
   [...d.querySelectorAll('tr')].forEach((tr, i) => { tr.querySelector('.k').textContent = rows[i][0]; tr.querySelector('b').textContent = rows[i][1]; tr.querySelector('span').textContent = rows[i][2]; });
   d.querySelector('.stat').textContent = `체력 ${k.hp} · 이동 속도 ${k.speed} m/s`;
   dropPreview();
-  if (modelReady() && LOOK[k.id]) { preview = { model: makeModel(k), kit: k, rig: { root: new THREE.Group() } }; scene.add(preview.model.root); preview.model.root.position.set(BASES[0].x + 6, 0.45, BASES[0].z - 6); }
+  const pm = modelReady() && LOOK[k.id] ? makeModel(k) : null;
+  if (pm) { preview = { model: pm, kit: k, rig: { root: new THREE.Group() } }; scene.add(preview.model.root); preview.model.root.position.set(BASES[0].x + 6, 0.45, BASES[0].z - 6); }
   else { preview = { rig: buildRig(k), kit: k, i: 0 }; preview.rig.teamMat.color.setHex(TEAMCOL[0]); preview.rig.teamMat.emissive.setHex(TEAMCOL[0]); }
   preview.rig.root.position.set(BASES[0].x + 6, 0.45, BASES[0].z - 6); scene.add(preview.rig.root); previewT = 0;
 }
