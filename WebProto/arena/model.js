@@ -5,6 +5,7 @@ import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
 // 애니메이션 블렌딩·외형 보강은 Codex 모듈(ANIMATION.md, 12-05 PD 결정으로 연결은 Claude). 동작 이름·정점 표는 animation-profiles.js
 import { createAnimationController } from './animation-controller.js';
 import { resolveCharacterVisual, resolveVisualSource, enhanceModelPresentation, disposeModelPresentation } from './model-presentation.js';
+import { REALISTIC, loadRealistic, REAL_PROFILE, REAL_IDS, realIdle, realCadence } from './realistic.js';
 
 const BASE = './assets/kaykit/';
 const FILES = ['Barbarian', 'Knight', 'Mage', 'Rogue', 'Rogue_Hooded', 'Skeleton_Mage', 'Skeleton_Warrior'];
@@ -48,15 +49,20 @@ export async function loadModels(onProgress) {
   const local = /^(localhost|127.0.0.1|[::1])$/.test(location.hostname) && !/[?&]cdn/.test(location.search);
   const url = (f, w) => (local ? BASE + (w ? 'weapons/' + f + '.embedded.gltf' : f + '.glb') : cdnUrl(f, w));
   const all = [...FILES.map((f) => [f, url(f, false)]), ...WEAPONS.map((f) => [f, url(f, true)])];
-  let done = 0;
-  await Promise.all(all.map(([name, url]) => loader.loadAsync(url).then((g) => {
+  let done = 0; const total = all.length + (REALISTIC ? REAL_IDS.length : 0);
+  const kaykit = Promise.all(all.map(([name, url]) => loader.loadAsync(url).then((g) => {
     g.scene.updateMatrixWorld(true);
     const box = new THREE.Box3().setFromObject(g.scene);
     SRC[name] = { scene: g.scene, clips: Object.fromEntries((g.animations || []).map((c) => [c.name, c])), height: box.max.y - box.min.y };
-    onProgress?.(++done, all.length);
+    onProgress?.(++done, total);
   })));
+  // 실사 모델은 실패해도 해당 캐릭터만 KayKit으로 남는다.
+  const real = REALISTIC ? loadRealistic(loader, SRC, () => onProgress?.(++done, total)) : Promise.resolve([]);
+  await kaykit; realFails = await real;
   ready = true;
 }
+let realFails = [];
+export const realisticInfo = () => ({ on: REALISTIC, loaded: REAL_IDS.filter((id) => SRC['real:' + id]), failed: realFails });
 
 // 유닛·미리보기를 지울 때: 복제 재질·뼈대 텍스처(skeleton.boneTexture)·믹서 캐시 해제. 원본과 공유하는 geometry·텍스처는 지우지 않는다.
 export function disposeModel(M) {
@@ -67,8 +73,28 @@ export function disposeModel(M) {
   for (const mt of M.mats) mt.dispose();
   M.mats.length = 0;
 }
+// 실사 모델: PBR 재질은 색 입히기·금속/거칠기 덮어쓰기 없이 복제만(번쩍임·투명도 연출용). 크기 재조정 없음(이미 1.85m).
+function makeRealistic(kit, L, src) {
+  const root = new THREE.Group(), obj = SkeletonUtils.clone(src.scene), mats = [];
+  obj.traverse((o) => {
+    if (!o.isMesh) return;
+    o.castShadow = true; o.frustumCulled = false;
+    o.material = Array.isArray(o.material) ? o.material.map((m) => m.clone()) : o.material.clone();
+    for (const m of [].concat(o.material)) { m.userData.baseTransparent = m.transparent; mats.push(m); }
+  });
+  root.add(obj);
+  const mixer = new THREE.AnimationMixer(obj), idle = realIdle(L.style);
+  // enhanceModelPresentation은 M.mats의 거칠기·금속값을 바꾸므로 빈 목록으로 부른 뒤 재질을 넣는다.
+  const M = { root, obj, mixer, clips: src.clips, acts: {}, w: {}, style: L.style, mats: [], flash: 0, opacity: 1, idle, realistic: true };
+  const profile = enhanceModelPresentation(M, kit, { ...L, attachments: [], animation: { ...REAL_PROFILE, locomotion: { ...REAL_PROFILE.locomotion, idle, cadence: realCadence(kit.speed) } } }, SRC);
+  M.mats.push(...mats);
+  M.controller = createAnimationController(M, profile);
+  return M;
+}
 export function makeModel(kit) {
-  const L = resolveCharacterVisual(kit.id, LOOK[kit.id] || LOOK.vanguard), src = resolveVisualSource(L.file, SRC);
+  const L = resolveCharacterVisual(kit.id, LOOK[kit.id] || LOOK.vanguard);
+  if (SRC['real:' + kit.id]) return makeRealistic(kit, L, SRC['real:' + kit.id]);
+  const src = resolveVisualSource(L.file, SRC);
   const root = new THREE.Group();
   const obj = SkeletonUtils.clone(src.scene);
   const mats = [];

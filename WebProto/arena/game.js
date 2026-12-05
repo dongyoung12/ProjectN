@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { KITS, TURRET } from './kits.js';
 import { buildMap, HALF, BASES } from './map.js';
 import { buildRig, poseRig, setRigFx } from './rig.js';
-import { loadModels, modelReady, makeModel, disposeModel, animateModel, setModelFx, LOOK } from './model.js';
+import { loadModels, modelReady, makeModel, disposeModel, animateModel, setModelFx, LOOK, realisticInfo } from './model.js';
 import { createFx } from './fx.js';
 import { createPvp } from './pvp.js';
 
@@ -11,7 +11,7 @@ const $ = (s) => document.querySelector(s);
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const rand = (a = 0, b = 1) => a + Math.random() * (b - a);
 const HOME_LEASH = 1.0; // 임시 수치(PD 12-05, 1.5→1.0): 유도 투사체가 따라가는 대상 이동 한계(발사 순간 위치 기준, m)
-const SPRINT = 1.5; // 임시 수치(PD 12-05): Shift 누르는 동안 이동 속도 배율
+const SPRINT = 1.3; // 임시 수치(PD 12-05): Shift 누르는 동안 이동 속도 배율
 const DT = 1 / 60, GRAV = 30, TEAMCOL = [0x3a9cff, 0xff4a3a];
 
 // ───────── 렌더러·장면 ─────────
@@ -1278,7 +1278,7 @@ requestAnimationFrame(frame);
   const btns = [$('#go-team'), $('#go-train')], note = $('#loadnote');
   btns.forEach((b) => (b.disabled = true));
   loadModels((d, n) => { note.textContent = `3D 모델 불러오는 중 ${d}/${n}`; })
-    .then(() => { note.textContent = '3D 모델: KayKit (CC0, Kay Lousberg)'; renderPick(); })
+    .then(() => { const R = realisticInfo(); note.textContent = R.on ? `3D 모델: 실사풍 ${R.loaded.length}/20종 (로컬 시험, ?realistic=1)${R.failed.length ? ' · 실패 ' + R.failed.join(',') : ''} · 나머지 KayKit` : '3D 모델: KayKit (CC0, Kay Lousberg)'; renderPick(); })
     .catch((e) => { console.warn('모델 불러오기 실패, 임시 인체형 사용', e); note.textContent = '3D 모델을 불러오지 못해 임시 인체형으로 표시합니다'; })
     .finally(() => btns.forEach((b) => (b.disabled = false)));
 }
@@ -1318,7 +1318,7 @@ window.__fxProbe = () => {
 // 검증: 근접 기본 공격의 데칼(그려진 부채꼴)과 실제 판정 비교. 더미 중심이 데칼 위에 있는지 위에서 광선으로 확인
 // 동작 점검: 캐릭터별 기본 공격·스킬 4종을 쓰고, 이동·대기가 아닌 동작 클립이 실제로 재생됐는지(최대 가중치) 기록
 window.__animCheck = (from = 0, to = KITS.length) => {
-  const LOCO = /^(Idle|2H_Melee_Idle|Unarmed_Idle|Running_A|Walking_A|Walking_Backwards|Running_Strafe_Right|Running_Strafe_Left|Hit_A)$/;
+  const LOCO = /^(Idle|2H_Melee_Idle|Unarmed_Idle|Running_A|Walking_A|Walking_Backwards|Running_Strafe_Right|Running_Strafe_Left|Hit_A|Idle_Loop|Sword_Idle|Walk_Loop|Jog_Fwd_Loop|Walk_Back|Hit_Chest)$/; // 뒤쪽 6개는 실사 모델(?realistic=1) 이동 클립
   const out = [];
   for (let k = from; k < to; k++) {
     pickIdx = k; startMatch('train');

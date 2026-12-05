@@ -3,7 +3,8 @@
 - 게시: https://claude.ai/artifact/VNPLa7HYHjSpHWcwwQnU8D
 - 로컬: `node WebProto/serve.js` → http://localhost:5173/arena/index.html
 - 파일: `kits.js`(20종 스킬 데이터, 수치 임시) · `game.js`(규칙 코어 60Hz·AI·카메라·HUD) · `model.js`(KayKit 모델·애니메이션 연결, 20종 외형 배정 LOOK) · `rig.js`(모델을 못 불러올 때 쓰는 임시 인체형) · `map.js`(160m 정사각 3레인 맵)
-- 조작: WASD 이동(이동 방향을 바라봄, 공격·스킬 때만 조준 방향), Shift 달리기(이동 속도 1.5배, 임시), 마우스 시점·조준(클릭해 고정, 안 되면 우클릭 누른 채), 좌클릭 기본 공격, Q E F R 스킬, Space 점멸(공용 스펠), Tab 점수표, B 캐릭터 선택
+- 조작: WASD 이동(이동 방향을 바라봄, 공격·스킬 때만 조준 방향), Shift 달리기(이동 속도 1.3배, 임시), 마우스 시점·조준(클릭해 고정, 안 되면 우클릭 누른 채), 좌클릭 기본 공격, Q E F R 스킬, Space 점멸(공용 스펠), Tab 점수표, B 캐릭터 선택
+- 실사풍 모델(로컬 시험): 주소 끝에 `?realistic=1`을 붙이면 Codex 실사풍 20종(assets/realistic)으로 바뀐다. 연결 코드 `realistic.js`. 기본 게임·게시본은 KayKit. 동작이 부족한 부분은 가까운 클립으로 대신 보여 준다(뒷걸음은 걷기 역재생, 옆걸음은 달리기, 방어는 검 대기 자세 등).
 
 ## 임시 규칙 (PD 확인 대상)
 - 쓰러지면 6초 뒤 기지 부활. 자기 팀 기지 발판(반경 13m) 위에서 초당 최대 체력 20% 회복.
