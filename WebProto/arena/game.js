@@ -158,8 +158,6 @@ function speedOf(u) {
   if (u.st.mech > 0) s *= 0.9;
   if (u.st.moveMulT > 0) s *= u.st.moveMul;
   if (u.sprint) s *= SPRINT; // Shift 달리기(사람 조작 캐릭터만)
-  if (u.act && !u.act.fired) s *= u.act.move ?? 0.35;
-  if (u.charge) s *= 0.45;
   return s;
 }
 
@@ -403,7 +401,8 @@ function runOp(u, op, aim) {
 // ───────── 공용 스펠: 점멸 (수치 임시, PD 확인 대상) ─────────
 const SPELL = { id: 'blink', name: '점멸', key: 'Space', cd: 15, dist: 4.5 };
 function tryBlink(u, dx, dz) {
-  if (!u.alive || u.summon || (u.spellCd || 0) > 0 || isCC(u) || u.dash || u.st.burrow) return false;
+  // 12-05 PD: 점멸은 공격·스킬 시전·차징·돌진·도약 중에도 쓸 수 있다(이동 불가의 예외). 돌진·도약은 끊고 그 자리에서 점멸.
+  if (!u.alive || u.summon || (u.spellCd || 0) > 0 || u.st.stun > 0 || u.st.fear > 0 || (u.y > 0.05 && !u.leap) || u.st.burrow) return false;
   const l = Math.hypot(dx, dz); if (l < 1e-4) return false; dx /= l; dz /= l;
   // 벽 너머로도 넘어가되, 도착 지점이 막혀 있으면 갈 수 있는 가장 먼 곳에 선다
   let tx = u.x, tz = u.z;
@@ -413,6 +412,7 @@ function tryBlink(u, dx, dz) {
     if (Math.hypot(p.x - ox, p.z - oz) < 0.6) { tx = p.x; tz = p.z; break; }
   }
   if (Math.hypot(tx - u.x, tz - u.z) < 0.4) return false;
+  u.dash = null; if (u.leap) { u.leap = null; u.y = 0; }
   NET.emit?.(['b', u.id, Math.round(u.x * 10), Math.round(u.z * 10), Math.round(tx * 10), Math.round(tz * 10)]);
   if (NET.puppet && u === G.player) NET.act('b', 0, G.aim, dx, dz);
   const col = u.kit.col?.glow ?? 0xffffff;
@@ -696,7 +696,10 @@ function stepUnit(u, dt) {
   let wx = u.wx, wz = u.wz;
   if (u.st.fear > 0) { const dx = u.x - u.st.fearX, dz = u.z - u.st.fearZ, d = Math.hypot(dx, dz) || 1; wx = dx / d; wz = dz / d; }
   const mobile = u.st.stun <= 0 || !u.st.stun;
-  const can = mobile && !(u.st.root > 0) && u.y <= 0.05 && !(u.act?.move === 0 && !u.act.fired);
+  // 12-05 PD: 공격·스킬 시전(예비 동작~후딜)과 차징 중에는 이동 불가. 돌진·도약은 스킬이 직접 움직인다.
+  const casting = !!u.act || !!u.charge;
+  const can = mobile && !(u.st.root > 0) && u.y <= 0.05 && !casting;
+  if (casting && u.y <= 0.05) { u.vx = 0; u.vz = 0; }
   const sp = can ? speedOf(u) : 0, wl = Math.hypot(wx, wz);
   const tvx = wl > 0.01 ? wx / wl * sp : 0, tvz = wl > 0.01 ? wz / wl * sp : 0;
   const acc = 1 - Math.exp(-dt * (u.y > 0.05 ? 2 : 14));
