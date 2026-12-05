@@ -226,14 +226,12 @@ def main():
     else:
         from equipment import equip
         equip(config,body,rig,[steel,brass,leather,cloth])
+    clips=bake_ual(rig)
+    from grips import prepare, bake as bake_grips
+    grip_spec=prepare(config,body,rig)
     meshes=[o for o in bpy.context.scene.objects if o.type=='MESH']
-    if identifier=='hunter':
-        for obj in meshes:
-            if obj.name.startswith('Rifle_'):
-                marker=obj.vertex_groups.new(name='ProjectN_Rifle')
-                marker.add(list(range(len(obj.data.vertices))),1,'REPLACE')
     # Preserve character proportions; normalize only the exported visual root.
-    vertices=[o.matrix_world@v.co for o in meshes for v in o.data.vertices]
+    vertices=[o.matrix_world@v.co for o in meshes if not any(g.name.startswith('ProjectN_Grip_') for g in o.vertex_groups) for v in o.data.vertices]
     min_z=min(v.z for v in vertices);max_z=max(v.z for v in vertices)
     factor=1.85/body['authoring_height']
     # Preserve heads and fingers; simplify covered cloth/boots and small gear.
@@ -257,12 +255,13 @@ def main():
         keep=weights[:4];total=sum(weight for _,weight in keep)
         for group,_ in weights[4:]:bone_groups[group].remove([vertex.index])
         for group,weight in keep:bone_groups[group].add([vertex.index],weight/total,'REPLACE')
-    clips=bake_ual(rig)
-    timing=hold_hunter_rifle(body,rig) if identifier=='hunter' else None
+    grip_report,sockets=bake_grips(body,rig,grip_spec)
+    timing=None
     rig.scale=(factor,)*3
     rig.location.z=-min_z*factor
     bpy.context.scene.frame_set(0)
-    idle=bpy.data.actions['Realistic_Idle_Loop']
+    melee=identifier in ['vanguard','breaker','warden','shade','binder','dancer','engineer','reaper','shieldbearer','lancer','geomancer']
+    idle=bpy.data.actions['Realistic_Sword_Idle' if melee else 'Realistic_Idle_Loop']
     rig.animation_data.action=idle
     if idle.slots:rig.animation_data.action_slot=idle.slots[0]
     bpy.context.view_layer.update()
@@ -271,6 +270,7 @@ def main():
     bpy.ops.object.select_all(action='DESELECT')
     rig.select_set(True)
     for obj in meshes:obj.select_set(True)
+    for obj in sockets:obj.select_set(True)
     bpy.context.view_layer.objects.active=rig
     bpy.ops.export_scene.gltf(filepath=str(OUT/(identifier+'.glb')),export_format='GLB',use_selection=True,
         export_animations=True,export_animation_mode='ACTIONS',export_all_influences=False,
@@ -284,10 +284,12 @@ def main():
         'source':'MakeHuman CC0 core/system assets; RehmanPolanski/Donitz/MatCreator/grinsegold/javherre CC0 clothes as used; original ProjectN equipment and surfaces',
         'animationSource':'Quaternius official Universal Animation Library Standard, upload 17958403',
         'animationSourceSha256':'69591853d817488edaa8fd9bf8fc1d821eaeaf789f8627b3cd23b41c4ed67997',
-        'equipmentPose':'provisional_right_hand_grip' if identifier=='hunter' else 'carried',
+        'equipmentPose':'hand_bound_baked_grips',
+        'grip':grip_report,
         'timingMeasurement':timing,
-        'limitations':['Hunter right-palm grip is provisional; left foregrip/shoulder contact not verified' if identifier=='hunter' else 'Equipment displayed in carried pose; combat grip and weapon sockets not yet verified',
-                        'Retarget and visual quality awaiting rendered inspection; no gameplay connection']}
+        'limitations':['Runtime blending contact and primary-only visual peak mapping require Claude verification',
+                        'Pistol family remains a visual substitute for bow and bomb actions; no new weapon-specific clips',
+                        'Foot contact and extreme garment intersections need combat review']}
     (OUT/(identifier+'-report.json')).write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf8')
     set_stage(rig,name=identifier,render='--no-render' not in sys.argv)
     bpy.context.preferences.filepaths.file_preview_type='NONE'

@@ -154,6 +154,7 @@ def equip(config, body, rig, mats):
         shield('Round_ward' if kind=='ward' else 'Tower_shield',wide=.16 if kind=='ward' else .21,
             tall=.17 if kind=='ward' else .35,round_shape=kind=='ward')
         if kind=='ward':ring('Ward_focus',(.14,-.11,.72),.07)
+        else:blade('Shieldbearer_sword',(.14,.14,.50),(.14,.14,.91),.025)
     elif kind=='bow':
         points=[]
         for i in range(23):
@@ -201,6 +202,11 @@ def equip(config, body, rig, mats):
             bpy.ops.object.transform_apply(location=True,rotation=True,scale=True)
             assign(obj,steel);bind_rigid(obj,rig,'spine_03')
             rod('Bomb_fuse',(x,-.12,z+.03),(x+.012,-.12,z+.055),.003,leather)
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=16,ring_count=10,radius=h*.027,location=p(0,-.20,.65))
+        obj=bpy.context.object;obj.name='Held_bomb'
+        bpy.ops.object.transform_apply(location=True,rotation=True,scale=True)
+        assign(obj,steel);bind_rigid(obj,rig,'spine_03')
+        rod('Held_fuse',(0,-.20,.675),(.01,-.20,.70),.003,leather)
     elif kind=='stonehammer':
         stone=material('Weathered_sandstone',(.16,.12,.075),metal=0,rough=.94)
         from surfaces import add_surface
