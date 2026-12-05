@@ -1,9 +1,22 @@
-// 실사풍 캐릭터(Codex 제작, assets/realistic/README.md) 연결. 주소에 ?realistic=1 이 있을 때만 켜진다.
-// 기본 게임은 KayKit 그대로. 수치·판정·시전 시간은 바꾸지 않고, 보이는 모델과 동작 이름만 바꾼다.
+// 실사풍 캐릭터(Codex 제작, assets/realistic/README.md) 연결. 12-05 PD 결정으로 기본 모델. ?realistic=0 이면 KayKit.
+// 수치·판정·시전 시간은 바꾸지 않고, 보이는 모델과 동작 이름만 바꾼다.
 import * as THREE from 'three';
 
-export const REALISTIC = /[?&]realistic=1\b/.test(location.search);
-const BASE = './assets/realistic/';
+export const REALISTIC = !/[?&]realistic=0\b/.test(location.search);
+// 게시본은 공개 저장소 dongyoung12/ProjectN을 jsDelivr로(커밋 고정), 로컬은 assets/ 폴더.
+// jsDelivr는 저장소(커밋)당 50MB 제한이 있어 모델만 담은 가지 cdn-realistic-1~3으로 나눠 올렸다(12-05).
+// 모델을 고치면 같은 방식으로 새 커밋을 만들어 아래 해시를 바꾸고 다시 게시한다.
+const CDN_GROUPS = [
+  ['d210e4e8f35149ecb9ad6ce9e075447b7ea81cfb', 'engineer healer geomancer gravitist breaker shieldbearer'],
+  ['2720070b589ac73a318b4a2921916a3be69a9163', 'archer hunter dancer gunner binder reaper vanguard'],
+  ['43e45c81550c953331f692ceb372e7f1af3901d6', 'elementalist warden illusionist bomber colossus shade lancer'],
+];
+const LOCAL = /^(localhost|127.0.0.1|\[::1\])$/.test(location.hostname) && !/[?&]cdn/.test(location.search);
+const urlOf = (id) => {
+  if (LOCAL) return './assets/realistic/' + id + '.glb';
+  const g = CDN_GROUPS.find(([, ids]) => ids.split(' ').includes(id));
+  return 'https://cdn.jsdelivr.net/gh/dongyoung12/ProjectN@' + g[0] + '/' + id + '.glb';
+};
 export const REAL_IDS = ['hunter', 'vanguard', 'breaker', 'warden', 'archer', 'shade', 'gunner', 'binder', 'colossus', 'dancer',
   'gravitist', 'engineer', 'elementalist', 'reaper', 'shieldbearer', 'healer', 'bomber', 'lancer', 'illusionist', 'geomancer'];
 
@@ -33,7 +46,7 @@ function clipTable(animations) {
 
 export async function loadRealistic(loader, SRC, onEach) {
   const fails = [];
-  await Promise.all(REAL_IDS.map((id) => loader.loadAsync(BASE + id + '.glb').then((g) => {
+  await Promise.all(REAL_IDS.map((id) => loader.loadAsync(urlOf(id)).then((g) => {
     // GLB가 이미 인체 키 1.85m로 맞춰져 있다(무기 끝·투구 포함 상자로 다시 맞추지 않음).
     SRC['real:' + id] = { scene: g.scene, clips: clipTable(g.animations || []), height: 1.85, realistic: true };
     onEach?.();

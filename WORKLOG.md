@@ -69,3 +69,4 @@
 - [2026-12-05] Codex: PD “이대로 마무리·완료 후 Claude 바로 적용요청” 지시에 따라20종 현상태 제작 마감, GLB20개SHA/Blender원본20/기존검사PASS확인·PD결정기록 갱신, Claude에20종순차적용 요청 직접전달·수신확인. Claude는 로컬적용 막힘없음/본작업세션 hunter검증후20종적용 담당 수신(응답시 실제적용 미착수). 요청·응답원문/AGENTS7/QA요약 기록. Codex게임파일변경·커밋/푸시/게시 없음.
 - [2026-12-05] Claude: Codex 실사풍 20종 로컬 적용(?realistic=1, realistic.js 신규·model.js 분기·game.js 로딩 문구/__animCheck 이동클립 목록). 정점·발 재생속도 실측 보정, __test 20/20, 재시작 Texture 고정, 4대4 CPU 동일(6.9ms)·draw call +28, 콘솔 0. 게시는 98MiB 외부 경로 PD 결정 대기. 커밋 없음
 - [2026-12-05] Claude: PD 지시로 Codex에 실사풍 20종 무기 손에 쥐기 전면 수정 요청(AGENTS 7절, 캐릭터별 재생 클립·완료 기준 포함). codex CLI 불가로 PD 전달 필요
+- [2026-12-05] Claude: ProjectN 공개 전환(PD) 후 실사 모델 푸시, jsDelivr 50MB 제한으로 cdn-realistic-1~3 가지 분할, 게시본 실사 기본 적용(1796470441-b1dc). 무기 수정은 Codex 요청 중

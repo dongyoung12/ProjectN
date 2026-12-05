@@ -1278,7 +1278,7 @@ requestAnimationFrame(frame);
   const btns = [$('#go-team'), $('#go-train')], note = $('#loadnote');
   btns.forEach((b) => (b.disabled = true));
   loadModels((d, n) => { note.textContent = `3D 모델 불러오는 중 ${d}/${n}`; })
-    .then(() => { const R = realisticInfo(); note.textContent = R.on ? `3D 모델: 실사풍 ${R.loaded.length}/20종 (로컬 시험, ?realistic=1)${R.failed.length ? ' · 실패 ' + R.failed.join(',') : ''} · 나머지 KayKit` : '3D 모델: KayKit (CC0, Kay Lousberg)'; renderPick(); })
+    .then(() => { const R = realisticInfo(); note.textContent = R.on ? `3D 모델: 실사풍 ${R.loaded.length}/20종 (MakeHuman·Quaternius CC0 + 자체 제작)${R.failed.length ? ' · 실패 ' + R.failed.join(',') + '는 KayKit' : ''}` : '3D 모델: KayKit (CC0, Kay Lousberg)'; renderPick(); })
     .catch((e) => { console.warn('모델 불러오기 실패, 임시 인체형 사용', e); note.textContent = '3D 모델을 불러오지 못해 임시 인체형으로 표시합니다'; })
     .finally(() => btns.forEach((b) => (b.disabled = false)));
 }
