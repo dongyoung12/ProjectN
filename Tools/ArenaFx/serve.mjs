@@ -1,0 +1,8 @@
+import http from 'node:http';import fs from 'node:fs/promises';import path from 'node:path';
+const root=path.resolve('WebProto/arena'),types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.json':'application/json; charset=utf-8','.glb':'model/gltf-binary','.png':'image/png','.svg':'image/svg+xml','.jpg':'image/jpeg','.md':'text/plain; charset=utf-8'};
+http.createServer(async(req,res)=>{try{
+ if(req.method==='POST'&&['/hitfx-report','/hitfx-combat-report'].includes(req.url)){
+  const chunks=[];let size=0;for await(const c of req){size+=c.length;if(size>2*1048576){res.writeHead(413).end();return;}chunks.push(c);}const report=JSON.parse(Buffer.concat(chunks).toString('utf8'));if(!['PASS','FAIL'].includes(report.status)||!Array.isArray(report.results)){res.writeHead(400).end();return;}await fs.writeFile(path.resolve(req.url==='/hitfx-report'?'PlaytestLogs/arena-hitfx-2026-12-06.json':'PlaytestLogs/arena-hitfx-combat-2026-12-06.json'),JSON.stringify(report,null,2));res.writeHead(200,{'Content-Type':'application/json'}).end('{"saved":true}');return;
+ }
+ const pathname=decodeURIComponent(new URL(req.url,'http://localhost').pathname),file=path.resolve(root,'.'+(pathname==='/'?'/fx-lab.html':pathname));if(!file.startsWith(root+path.sep)){res.writeHead(403).end();return;}const bytes=await fs.readFile(file);res.writeHead(200,{'Content-Type':types[path.extname(file)]||'application/octet-stream','Cache-Control':'no-store'});res.end(bytes);
+}catch{res.writeHead(404).end('Not found');}}).listen(Number(process.argv[2]||8100),'127.0.0.1',()=>console.log('http://127.0.0.1:'+(process.argv[2]||8100)+'/fx-lab.html'));

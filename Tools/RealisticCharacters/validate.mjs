@@ -4,6 +4,7 @@ import {createHash} from 'node:crypto';
 const root=path.resolve('WebProto/arena/assets/realistic');
 const roster=JSON.parse(await fs.readFile('Tools/RealisticCharacters/roster.json','utf8'));
 const available=process.argv.includes('--available');
+const previousManifest=JSON.parse(await fs.readFile(path.join(root,'manifest.json'),'utf8'));
 const characters=[],results=[];
 function assert(ok,message){if(!ok)throw Error(message);}
 for(const row of roster){
@@ -16,17 +17,17 @@ for(const row of roster){
   assert(bytes.toString('ascii',0,4)==='glTF'&&bytes.readUInt32LE(4)===2,'Invalid GLB '+row.id);
   assert(bytes.readUInt32LE(8)===bytes.length,'Invalid GLB length');
   const size=bytes.readUInt32LE(12),gltf=JSON.parse(bytes.toString('utf8',20,20+size));
-  // Enforce clip alpha in the shipped model, not only the preview renderer.
-  gltf.asset.extras={...gltf.asset.extras,project:'ProjectN',characterId:row.id,stage:'local_draft',bodyHeightMeters:1.85,combatReady:false};
-  for(const material of gltf.materials)if(/Hair_CC0|Eyebrows_CC0/.test(material.name)){material.alphaMode='MASK';material.alphaCutoff=.5;material.doubleSided=true;}
-  let json=Buffer.from(JSON.stringify(gltf));json=Buffer.concat([json,Buffer.alloc((4-json.length%4)%4,32)]);
-  const rest=bytes.subarray(20+size),header=Buffer.alloc(20);header.write('glTF');header.writeUInt32LE(2,4);header.writeUInt32LE(20+json.length+rest.length,8);header.writeUInt32LE(json.length,12);header.write('JSON',16);
-  bytes=Buffer.concat([header,json,rest]);await fs.writeFile(file,bytes);
+  // Inspect delivered bytes without rewriting them during verification.
+  assert(gltf.asset.extras?.characterId===row.id&&gltf.asset.extras?.bodyHeightMeters===1.85,row.id+': asset contract');
+  for(const material of gltf.materials)if(/Hair_CC0|Eyebrows_CC0/.test(material.name))assert(material.alphaMode==='MASK'&&material.alphaCutoff===.5&&material.doubleSided,row.id+': hair alpha contract');
+  const rest=bytes.subarray(20+size);
   const binary=rest.subarray(8);
   function accessor(index){const a=gltf.accessors[index],v=gltf.bufferViews[a.bufferView];const components={SCALAR:1,VEC2:2,VEC3:3,VEC4:4,MAT4:16}[a.type],componentBytes={5120:1,5121:1,5122:2,5123:2,5125:4,5126:4}[a.componentType];const read={5121:'readUInt8',5123:'readUInt16LE',5125:'readUInt32LE',5126:'readFloatLE'}[a.componentType];assert(read,'Unsupported accessor');const stride=v.byteStride||componentBytes*components,offset=(v.byteOffset||0)+(a.byteOffset||0);return Array.from({length:a.count},(_,i)=>Array.from({length:components},(_,j)=>{let value=binary[read](offset+i*stride+j*componentBytes);if(a.normalized&&a.componentType===5121)value/=255;if(a.normalized&&a.componentType===5123)value/=65535;assert(Number.isFinite(value),row.id+': nonfinite accessor');return value;}));}
   assert(gltf.skins.length===1&&gltf.skins[0].joints.length===53,row.id+': rig mismatch');
-  assert(gltf.animations.length===18,row.id+': clip count');
-  assert(new Set(gltf.animations.map(a=>a.name)).size===18,row.id+': duplicate clip');
+  const expected=18+(existingReport.authoredClips?.length||0);
+  assert(gltf.animations.length===expected,row.id+': clip count');
+  assert(new Set(gltf.animations.map(a=>a.name)).size===expected,row.id+': duplicate clip');
+  for(const authored of existingReport.authoredClips||[])assert(gltf.animations.some(a=>a.name==='Realistic_'+authored.name),row.id+': missing authored clip');
   let vertices=0,triangles=0,maxWeightError=0;
   for(const mesh of gltf.meshes)for(const primitive of mesh.primitives){
     const positions=accessor(primitive.attributes.POSITION),weights=accessor(primitive.attributes.WEIGHTS_0),joints=accessor(primitive.attributes.JOINTS_0);
@@ -46,12 +47,13 @@ for(const row of roster){
     'Quaternius official UAL Standard upload17958403, 18 retargeted clips'];
   assert(report.clips.every(c=>c.maxCorrectedXAxisErrorDegrees!==undefined&&c.bakedPelvisHorizontalM<=.120001),row.id+': missing/current retarget validation');
   report.bytes=bytes.length;report.sha256=createHash('sha256').update(bytes).digest('hex');
+  if(report.grip){const old=previousManifest.characters.find(c=>c.id===row.id);report.grip.previousAsset??={sha256:old?.sha256,bytes:old?.bytes};report.grip.byteDeltaFromPrevious=report.bytes-(report.grip.previousAsset.bytes||0);}
   report.staticChecks='PASS';report.materials=gltf.materials.length;
   report.provisionalBudget={triangles25000:triangles<=25000,materials3:gltf.materials.length<=3,bytes8MiB:bytes.length<=8*1048576};
   await fs.writeFile(path.join(root,row.id+'-report.json'),JSON.stringify(report,null,2));characters.push(report);
   results.push({id:row.id,vertices,triangles,bytes:bytes.length,materials:gltf.materials.length,clips:gltf.animations.length,maxWeightError,maxAxisError:Math.max(...report.clips.map(c=>Math.max(c.maxBoneAxisErrorDegrees,c.maxCorrectedXAxisErrorDegrees))),maxHorizontal:Math.max(...report.clips.map(c=>c.bakedPelvisHorizontalM)),alphaModes:gltf.materials.map(m=>({name:m.name,mode:m.alphaMode||'OPAQUE'}))});
 }
-const manifest={title:'ProjectN 실사풍 캐릭터 초벌',date:'2026-12-05',combatReady:false,characters};
+const manifest={...previousManifest,title:'ProjectN 실사풍 캐릭터 / 손 그립 수정',date:'2026-12-06',combatReady:false,characters};
 await fs.writeFile(path.join(root,'manifest.json'),JSON.stringify(manifest,null,2));
-await fs.writeFile(path.resolve('PlaytestLogs/arena-realistic-static-2026-12-05.json'),JSON.stringify({status:'PASS',scope:'GLB structure, skin weights, finite geometry and animation, normalized quaternions, calibrated axis and horizontal displacement',count:results.length,results},null,2));
+await fs.writeFile(path.resolve('PlaytestLogs/arena-realistic-static-2026-12-06.json'),JSON.stringify({status:'PASS',scope:'GLB structure, skin weights, finite geometry and animation, normalized quaternions, calibrated axis and horizontal displacement',count:results.length,results},null,2));
 console.log(JSON.stringify({status:'PASS',characters:characters.length,totalMiB:characters.reduce((s,r)=>s+r.bytes,0)/1048576,triangles:results.map(r=>[r.id,r.triangles])}));

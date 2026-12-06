@@ -1,7 +1,7 @@
 {
   "id": "lancer",
   "name": "창술사",
-  "stage": "local_draft_unreviewed",
+  "stage": "flinch19_resources_verified_pending_Claude_game_application",
   "signature": "가느다란 전신·긴 창·세로 등깃",
   "triangles": 28000,
   "meshes": 1,
@@ -69,8 +69,8 @@
       "bones": 53,
       "maxBoneAxisErrorDegrees": 0.02967351172840696,
       "maxCorrectedXAxisErrorDegrees": 0.03147351209113066,
-      "rawPelvisHorizontalM": 0.040451100797384926,
-      "bakedPelvisHorizontalM": 0.040451100797384926
+      "rawPelvisHorizontalM": 0.033092273031246885,
+      "bakedPelvisHorizontalM": 0.033092273031246885
     },
     {
       "name": "Walk_Loop",
@@ -79,8 +79,8 @@
       "bones": 53,
       "maxBoneAxisErrorDegrees": 0.029878867205666064,
       "maxCorrectedXAxisErrorDegrees": 0.032805301619918265,
-      "rawPelvisHorizontalM": 0.04156087253806984,
-      "bakedPelvisHorizontalM": 0.04156087253806984
+      "rawPelvisHorizontalM": 0.03400015609799105,
+      "bakedPelvisHorizontalM": 0.03400015609799105
     },
     {
       "name": "Jog_Fwd_Loop",
@@ -89,8 +89,8 @@
       "bones": 53,
       "maxBoneAxisErrorDegrees": 0.02967351172840696,
       "maxCorrectedXAxisErrorDegrees": 0.032051055913528075,
-      "rawPelvisHorizontalM": 0.021084989786776212,
-      "bakedPelvisHorizontalM": 0.021084989786776212
+      "rawPelvisHorizontalM": 0.017249227465526932,
+      "bakedPelvisHorizontalM": 0.017249227465526932
     },
     {
       "name": "Sprint_Loop",
@@ -99,8 +99,8 @@
       "bones": 53,
       "maxBoneAxisErrorDegrees": 0.03127863101232768,
       "maxCorrectedXAxisErrorDegrees": 0.031278627784669236,
-      "rawPelvisHorizontalM": 0.03243549180070124,
-      "bakedPelvisHorizontalM": 0.03243549180070124
+      "rawPelvisHorizontalM": 0.026534856392362152,
+      "bakedPelvisHorizontalM": 0.026534856392362152
     },
     {
       "name": "Pistol_Aim_Neutral",
@@ -109,8 +109,8 @@
       "bones": 53,
       "maxBoneAxisErrorDegrees": 0.027646662190838743,
       "maxCorrectedXAxisErrorDegrees": 0.025096104327401593,
-      "rawPelvisHorizontalM": 0.03836303726064434,
-      "bakedPelvisHorizontalM": 0.03836303726064434
+      "rawPelvisHorizontalM": 0.031384068129468846,
+      "bakedPelvisHorizontalM": 0.031384068129468846
     },
     {
       "name": "Pistol_Shoot",
@@ -119,8 +119,8 @@
       "bones": 53,
       "maxBoneAxisErrorDegrees": 0.03258320722691176,
       "maxCorrectedXAxisErrorDegrees": 0.0304615536575229,
-      "rawPelvisHorizontalM": 0.03836303726064434,
-      "bakedPelvisHorizontalM": 0.03836303726064434
+      "rawPelvisHorizontalM": 0.031384068129468846,
+      "bakedPelvisHorizontalM": 0.031384068129468846
     },
     {
       "name": "Pistol_Reload",
@@ -129,8 +129,8 @@
       "bones": 53,
       "maxBoneAxisErrorDegrees": 0.03038618474770813,
       "maxCorrectedXAxisErrorDegrees": 0.033542591487495554,
-      "rawPelvisHorizontalM": 0.03836303726064434,
-      "bakedPelvisHorizontalM": 0.03836303726064434
+      "rawPelvisHorizontalM": 0.031384068129468846,
+      "bakedPelvisHorizontalM": 0.031384068129468846
     },
     {
       "name": "Sword_Idle",
@@ -139,8 +139,8 @@
       "bones": 53,
       "maxBoneAxisErrorDegrees": 0.02967351172840696,
       "maxCorrectedXAxisErrorDegrees": 0.030486635221571266,
-      "rawPelvisHorizontalM": 0.08660405143139357,
-      "bakedPelvisHorizontalM": 0.08660405143139357
+      "rawPelvisHorizontalM": 0.07084912052047541,
+      "bakedPelvisHorizontalM": 0.07084912052047541
     },
     {
       "name": "Sword_Attack",
@@ -149,8 +149,8 @@
       "bones": 53,
       "maxBoneAxisErrorDegrees": 0.030486635221571266,
       "maxCorrectedXAxisErrorDegrees": 0.031931595726181775,
-      "rawPelvisHorizontalM": 0.08893365685522976,
-      "bakedPelvisHorizontalM": 0.08893365685522976
+      "rawPelvisHorizontalM": 0.07275492622714347,
+      "bakedPelvisHorizontalM": 0.07275492622714347
     },
     {
       "name": "Punch_Jab",
@@ -159,8 +159,8 @@
       "bones": 53,
       "maxBoneAxisErrorDegrees": 0.031278627784669236,
       "maxCorrectedXAxisErrorDegrees": 0.030486635221571266,
-      "rawPelvisHorizontalM": 0.09745559838031242,
-      "bakedPelvisHorizontalM": 0.09745559838031242
+      "rawPelvisHorizontalM": 0.07972656383762321,
+      "bakedPelvisHorizontalM": 0.07972656383762321
     },
     {
       "name": "Punch_Cross",
@@ -169,8 +169,8 @@
       "bones": 53,
       "maxBoneAxisErrorDegrees": 0.030909908079810745,
       "maxCorrectedXAxisErrorDegrees": 0.033542591487495554,
-      "rawPelvisHorizontalM": 0.03800066806083197,
-      "bakedPelvisHorizontalM": 0.03800066806083197
+      "rawPelvisHorizontalM": 0.03108762080759323,
+      "bakedPelvisHorizontalM": 0.03108762080759323
     },
     {
       "name": "Spell_Simple_Shoot",
@@ -179,8 +179,8 @@
       "bones": 53,
       "maxBoneAxisErrorDegrees": 0.030209592718317867,
       "maxCorrectedXAxisErrorDegrees": 0.029048736233228786,
-      "rawPelvisHorizontalM": 0.0644274216173854,
-      "bakedPelvisHorizontalM": 0.0644274216173854
+      "rawPelvisHorizontalM": 0.05270684319670252,
+      "bakedPelvisHorizontalM": 0.05270684319670252
     },
     {
       "name": "Roll",
@@ -189,8 +189,8 @@
       "bones": 53,
       "maxBoneAxisErrorDegrees": 0.032805301619918265,
       "maxCorrectedXAxisErrorDegrees": 0.03426402009603798,
-      "rawPelvisHorizontalM": 0.19620835661543665,
-      "bakedPelvisHorizontalM": 0.12000000394832325
+      "rawPelvisHorizontalM": 0.16051430937943825,
+      "bakedPelvisHorizontalM": 0.12000000155239285
     },
     {
       "name": "Jump_Start",
@@ -199,8 +199,8 @@
       "bones": 53,
       "maxBoneAxisErrorDegrees": 0.032805301619918265,
       "maxCorrectedXAxisErrorDegrees": 0.0300128681397095,
-      "rawPelvisHorizontalM": 0.12496977783103293,
-      "bakedPelvisHorizontalM": 0.11999999728065147
+      "rawPelvisHorizontalM": 0.10223538858319917,
+      "bakedPelvisHorizontalM": 0.10223538858319917
     },
     {
       "name": "Jump_Loop",
@@ -209,8 +209,8 @@
       "bones": 53,
       "maxBoneAxisErrorDegrees": 0.031278627784669236,
       "maxCorrectedXAxisErrorDegrees": 0.033905224647599166,
-      "rawPelvisHorizontalM": 0.05420099929274637,
-      "bakedPelvisHorizontalM": 0.05420099929274637
+      "rawPelvisHorizontalM": 0.044340802396110233,
+      "bakedPelvisHorizontalM": 0.044340802396110233
     },
     {
       "name": "Jump_Land",
@@ -219,8 +219,8 @@
       "bones": 53,
       "maxBoneAxisErrorDegrees": 0.033542591487495554,
       "maxCorrectedXAxisErrorDegrees": 0.031278627784669236,
-      "rawPelvisHorizontalM": 0.13312629789203562,
-      "bakedPelvisHorizontalM": 0.12000000444433366
+      "rawPelvisHorizontalM": 0.10890808187269782,
+      "bakedPelvisHorizontalM": 0.10890808187269782
     },
     {
       "name": "Hit_Chest",
@@ -229,8 +229,8 @@
       "bones": 53,
       "maxBoneAxisErrorDegrees": 0.028677998783204352,
       "maxCorrectedXAxisErrorDegrees": 0.027976455118293345,
-      "rawPelvisHorizontalM": 0.03894312311121094,
-      "bakedPelvisHorizontalM": 0.03894312311121094
+      "rawPelvisHorizontalM": 0.03185862528539559,
+      "bakedPelvisHorizontalM": 0.03185862528539559
     },
     {
       "name": "Death01",
@@ -239,26 +239,836 @@
       "bones": 53,
       "maxBoneAxisErrorDegrees": 0.030885170253656207,
       "maxCorrectedXAxisErrorDegrees": 0.032805301619918265,
-      "rawPelvisHorizontalM": 0.5480150601206526,
-      "bakedPelvisHorizontalM": 0.12000000452716056
+      "rawPelvisHorizontalM": 0.4483206547476751,
+      "bakedPelvisHorizontalM": 0.12000000344824867
     }
   ],
   "visualHeight": 1.85,
-  "bytes": 2935248,
+  "bytes": 4378200,
   "source": "MakeHuman CC0 core/system data; selected RehmanPolanski/Donitz/grinsegold/javherre CC0 clothes as used; original ProjectN equipment and surfaces",
   "animationSource": "Quaternius official Universal Animation Library Standard, upload 17958403",
   "animationSourceSha256": "69591853d817488edaa8fd9bf8fc1d821eaeaf789f8627b3cd23b41c4ed67997",
-  "limitations": [
-    "Equipment displayed in carried pose; combat grip and weapon sockets not yet verified",
-    "Retarget and visual quality awaiting rendered inspection; no gameplay connection"
-  ],
-  "sha256": "0b5af19bac26790a61c36813ec4205e1d8327e06abe7a4416110c387d6a28487",
-  "staticChecks": "PASS",
-  "provisionalBudget": {
-    "triangles25000": false,
-    "materials3": false,
-    "bytes8MiB": true
+  "equipmentPose": "hand_bound_baked_grips",
+  "grip": {
+    "version": 1,
+    "frameRate": 240,
+    "twoHand": true,
+    "contactClips": [
+      "Hit_Flinch",
+      "Idle_Loop",
+      "Jog_Fwd_Loop",
+      "Pistol_Aim_Neutral",
+      "Pistol_Reload",
+      "Pistol_Shoot",
+      "Sprint_Loop",
+      "Sword_Attack",
+      "Sword_Idle",
+      "Walk_Loop"
+    ],
+    "releasedClips": [
+      "Death01",
+      "Hit_Chest",
+      "Jump_Land",
+      "Jump_Loop",
+      "Jump_Start",
+      "Punch_Cross",
+      "Punch_Jab",
+      "Roll",
+      "Spell_Simple_Shoot"
+    ],
+    "lengthChangeFraction": 0,
+    "clips": [
+      {
+        "name": "Death01",
+        "frames": 577,
+        "supportContactRequired": false,
+        "maxSupportErrorM": 0,
+        "maxUnreachableM": 0,
+        "maxPrimaryDisplacementM": 0,
+        "protectedMatrixMaxError": 0,
+        "maxPrimaryRotationCorrectionDegrees": 0,
+        "offhandShieldCorrection": false,
+        "poleCapFrames": 0,
+        "maxSourceElbowDifferenceAtCapM": 0,
+        "maxSolvedJointGapM": 0,
+        "maxLocalArmTranslationM": 0,
+        "maxApproximateFrontPlaneRelaxationM": 0,
+        "trajectoryDirectionMeanCosine": 0.9999999996196535,
+        "originalPrimarySpeedPeakFrame": 238,
+        "correctedPrimarySpeedPeakFrame": 238,
+        "originalPrimarySpeedPeakSeconds": 0.9916666666666667,
+        "correctedPrimarySpeedPeakSeconds": 0.9916666666666667,
+        "correctedPrimarySpeedPeakNormalized": 0.4131944444444444,
+        "primaryMaxSpeedMps": 8.74718128880015,
+        "supportMaxSpeedMps": 6.295737215596596,
+        "maxWeaponTipChangeM": 0,
+        "weaponTipChangeAtOriginalSpeedPeakM": 0,
+        "maxElbowStepM": 0,
+        "baselineMeasurementFPS": 120
+      },
+      {
+        "name": "Hit_Chest",
+        "frames": 81,
+        "supportContactRequired": false,
+        "maxSupportErrorM": 0,
+        "maxUnreachableM": 0,
+        "maxPrimaryDisplacementM": 0,
+        "protectedMatrixMaxError": 0,
+        "maxPrimaryRotationCorrectionDegrees": 0,
+        "offhandShieldCorrection": false,
+        "poleCapFrames": 0,
+        "maxSourceElbowDifferenceAtCapM": 0,
+        "maxSolvedJointGapM": 0,
+        "maxLocalArmTranslationM": 0,
+        "maxApproximateFrontPlaneRelaxationM": 0,
+        "trajectoryDirectionMeanCosine": 1.0000000064035262,
+        "originalPrimarySpeedPeakFrame": 12,
+        "correctedPrimarySpeedPeakFrame": 12,
+        "originalPrimarySpeedPeakSeconds": 0.05,
+        "correctedPrimarySpeedPeakSeconds": 0.05,
+        "correctedPrimarySpeedPeakNormalized": 0.15,
+        "primaryMaxSpeedMps": 1.2967009214174468,
+        "supportMaxSpeedMps": 1.262039440896014,
+        "maxWeaponTipChangeM": 0,
+        "weaponTipChangeAtOriginalSpeedPeakM": 0,
+        "maxElbowStepM": 0,
+        "baselineMeasurementFPS": 120
+      },
+      {
+        "name": "Idle_Loop",
+        "frames": 601,
+        "supportContactRequired": true,
+        "maxSupportErrorM": 9.871333795417505e-7,
+        "maxUnreachableM": 0,
+        "maxPrimaryDisplacementM": 0.5399825105853708,
+        "protectedMatrixMaxError": 0,
+        "maxPrimaryRotationCorrectionDegrees": 92.60154642725516,
+        "offhandShieldCorrection": false,
+        "poleCapFrames": 0,
+        "maxSourceElbowDifferenceAtCapM": 0,
+        "maxSolvedJointGapM": 3.924639898670329e-7,
+        "maxLocalArmTranslationM": 0.00001816786793423753,
+        "maxApproximateFrontPlaneRelaxationM": 0,
+        "trajectoryDirectionMeanCosine": null,
+        "originalPrimarySpeedPeakFrame": 236,
+        "correctedPrimarySpeedPeakFrame": 594,
+        "originalPrimarySpeedPeakSeconds": 0.9833333333333333,
+        "correctedPrimarySpeedPeakSeconds": 2.475,
+        "correctedPrimarySpeedPeakNormalized": 0.99,
+        "primaryMaxSpeedMps": 1.445104675801717,
+        "supportMaxSpeedMps": 0.7844441797463985,
+        "maxWeaponTipChangeM": 1.7617832469326458,
+        "weaponTipChangeAtOriginalSpeedPeakM": 1.723189217629313,
+        "maxElbowStepM": 0.0027030750951092656,
+        "baselineMeasurementFPS": 120,
+        "maxContactRefinementShiftM": 7.510145051613026e-8,
+        "refinedMaxWristDegrees": {
+          "r": 28.434094590236008,
+          "l": 17.9378491945431
+        },
+        "maxRefinementWeaponAxisErrorDegrees": 0,
+        "primaryDisplacementIsConservativeBound": true,
+        "locomotionCarry": "existing comfortable grip, torso relative; original body and legs retained",
+        "maxCarryStabilizationShiftM": 0.06362184256671488,
+        "minimumHeadShaftLineClearanceM": 0.20352959368440496,
+        "maxHeadClearanceGripShiftM": 0.0000034629161131980158
+      },
+      {
+        "name": "Jog_Fwd_Loop",
+        "frames": 225,
+        "supportContactRequired": true,
+        "maxSupportErrorM": 0.0000010255825433176486,
+        "maxUnreachableM": 0,
+        "maxPrimaryDisplacementM": 0.4828698072805909,
+        "protectedMatrixMaxError": 0,
+        "maxPrimaryRotationCorrectionDegrees": 46.797058401186376,
+        "offhandShieldCorrection": false,
+        "poleCapFrames": 0,
+        "maxSourceElbowDifferenceAtCapM": 0,
+        "maxSolvedJointGapM": 4.36869949232191e-7,
+        "maxLocalArmTranslationM": 0.000027212021948461182,
+        "maxApproximateFrontPlaneRelaxationM": 0,
+        "trajectoryDirectionMeanCosine": null,
+        "originalPrimarySpeedPeakFrame": 130,
+        "correctedPrimarySpeedPeakFrame": 128,
+        "originalPrimarySpeedPeakSeconds": 0.5416666666666666,
+        "correctedPrimarySpeedPeakSeconds": 0.5333333333333333,
+        "correctedPrimarySpeedPeakNormalized": 0.5714285714285714,
+        "primaryMaxSpeedMps": 3.1577255485928744,
+        "supportMaxSpeedMps": 2.818899559812152,
+        "maxWeaponTipChangeM": 0.8889599535127706,
+        "weaponTipChangeAtOriginalSpeedPeakM": 0.8181154676811134,
+        "maxElbowStepM": 0.010477430296813493,
+        "baselineMeasurementFPS": 120,
+        "maxContactRefinementShiftM": 7.510145051613026e-8,
+        "refinedMaxWristDegrees": {
+          "r": 20.004852267591136,
+          "l": 11.579559501833824
+        },
+        "maxRefinementWeaponAxisErrorDegrees": 0,
+        "primaryDisplacementIsConservativeBound": true,
+        "locomotionCarry": "existing comfortable grip, torso relative; original body and legs retained",
+        "maxCarryStabilizationShiftM": 0.14333889188438817,
+        "minimumHeadShaftLineClearanceM": 0.2000133026837545,
+        "maxHeadClearanceGripShiftM": 0.00000346909028179343
+      },
+      {
+        "name": "Jump_Land",
+        "frames": 305,
+        "supportContactRequired": false,
+        "maxSupportErrorM": 0,
+        "maxUnreachableM": 0,
+        "maxPrimaryDisplacementM": 0,
+        "protectedMatrixMaxError": 0,
+        "maxPrimaryRotationCorrectionDegrees": 0,
+        "offhandShieldCorrection": false,
+        "poleCapFrames": 0,
+        "maxSourceElbowDifferenceAtCapM": 0,
+        "maxSolvedJointGapM": 0,
+        "maxLocalArmTranslationM": 0,
+        "maxApproximateFrontPlaneRelaxationM": 0,
+        "trajectoryDirectionMeanCosine": 1.0000000067165589,
+        "originalPrimarySpeedPeakFrame": 18,
+        "correctedPrimarySpeedPeakFrame": 18,
+        "originalPrimarySpeedPeakSeconds": 0.075,
+        "correctedPrimarySpeedPeakSeconds": 0.075,
+        "correctedPrimarySpeedPeakNormalized": 0.05921052631578947,
+        "primaryMaxSpeedMps": 7.6963304334817915,
+        "supportMaxSpeedMps": 8.462345170271234,
+        "maxWeaponTipChangeM": 0,
+        "weaponTipChangeAtOriginalSpeedPeakM": 0,
+        "maxElbowStepM": 0,
+        "baselineMeasurementFPS": 120
+      },
+      {
+        "name": "Jump_Loop",
+        "frames": 601,
+        "supportContactRequired": false,
+        "maxSupportErrorM": 0,
+        "maxUnreachableM": 0,
+        "maxPrimaryDisplacementM": 0,
+        "protectedMatrixMaxError": 0,
+        "maxPrimaryRotationCorrectionDegrees": 0,
+        "offhandShieldCorrection": false,
+        "poleCapFrames": 0,
+        "maxSourceElbowDifferenceAtCapM": 0,
+        "maxSolvedJointGapM": 0,
+        "maxLocalArmTranslationM": 0,
+        "maxApproximateFrontPlaneRelaxationM": 0,
+        "trajectoryDirectionMeanCosine": 0.9999999985579289,
+        "originalPrimarySpeedPeakFrame": 138,
+        "correctedPrimarySpeedPeakFrame": 138,
+        "originalPrimarySpeedPeakSeconds": 0.575,
+        "correctedPrimarySpeedPeakSeconds": 0.575,
+        "correctedPrimarySpeedPeakNormalized": 0.23,
+        "primaryMaxSpeedMps": 0.10181554095596793,
+        "supportMaxSpeedMps": 0.09093664715297478,
+        "maxWeaponTipChangeM": 0,
+        "weaponTipChangeAtOriginalSpeedPeakM": 0,
+        "maxElbowStepM": 0,
+        "baselineMeasurementFPS": 120
+      },
+      {
+        "name": "Jump_Start",
+        "frames": 321,
+        "supportContactRequired": false,
+        "maxSupportErrorM": 0,
+        "maxUnreachableM": 0,
+        "maxPrimaryDisplacementM": 0,
+        "protectedMatrixMaxError": 0,
+        "maxPrimaryRotationCorrectionDegrees": 0,
+        "offhandShieldCorrection": false,
+        "poleCapFrames": 0,
+        "maxSourceElbowDifferenceAtCapM": 0,
+        "maxSolvedJointGapM": 0,
+        "maxLocalArmTranslationM": 0,
+        "maxApproximateFrontPlaneRelaxationM": 0,
+        "trajectoryDirectionMeanCosine": 0.99999999718869,
+        "originalPrimarySpeedPeakFrame": 10,
+        "correctedPrimarySpeedPeakFrame": 10,
+        "originalPrimarySpeedPeakSeconds": 0.041666666666666664,
+        "correctedPrimarySpeedPeakSeconds": 0.041666666666666664,
+        "correctedPrimarySpeedPeakNormalized": 0.03125,
+        "primaryMaxSpeedMps": 12.421706957556532,
+        "supportMaxSpeedMps": 12.987826637883423,
+        "maxWeaponTipChangeM": 0,
+        "weaponTipChangeAtOriginalSpeedPeakM": 0,
+        "maxElbowStepM": 0,
+        "baselineMeasurementFPS": 120
+      },
+      {
+        "name": "Pistol_Aim_Neutral",
+        "frames": 41,
+        "supportContactRequired": true,
+        "maxSupportErrorM": 7.354463024529442e-7,
+        "maxUnreachableM": 0,
+        "maxPrimaryDisplacementM": 0.11139587031429614,
+        "protectedMatrixMaxError": 0,
+        "maxPrimaryRotationCorrectionDegrees": 104.66824037070725,
+        "offhandShieldCorrection": false,
+        "poleCapFrames": 0,
+        "maxSourceElbowDifferenceAtCapM": 0,
+        "maxSolvedJointGapM": 4.160653893042154e-7,
+        "maxLocalArmTranslationM": 0.00003059259921676678,
+        "maxApproximateFrontPlaneRelaxationM": 0,
+        "trajectoryDirectionMeanCosine": 1,
+        "originalPrimarySpeedPeakFrame": 2,
+        "correctedPrimarySpeedPeakFrame": 15,
+        "originalPrimarySpeedPeakSeconds": 0.008333333333333333,
+        "correctedPrimarySpeedPeakSeconds": 0.0625,
+        "correctedPrimarySpeedPeakNormalized": 0.375,
+        "primaryMaxSpeedMps": 1.1435036617251468,
+        "supportMaxSpeedMps": 0.9429869042773207,
+        "maxWeaponTipChangeM": 1.564237755385187,
+        "weaponTipChangeAtOriginalSpeedPeakM": 1.5607551709456096,
+        "maxElbowStepM": 0.006828000391709479,
+        "baselineMeasurementFPS": 120,
+        "maxContactRefinementShiftM": 3.642955448412977e-8,
+        "refinedMaxWristDegrees": {
+          "r": 112.03359171029234,
+          "l": 30.255525041865404
+        },
+        "maxRefinementWeaponAxisErrorDegrees": 0,
+        "primaryDisplacementIsConservativeBound": true,
+        "minimumHeadShaftLineClearanceM": 0.20004544956217724,
+        "maxHeadClearanceGripShiftM": 0.0000025863059515972508
+      },
+      {
+        "name": "Pistol_Reload",
+        "frames": 401,
+        "supportContactRequired": true,
+        "maxSupportErrorM": 9.282390595169879e-7,
+        "maxUnreachableM": 0,
+        "maxPrimaryDisplacementM": 0.1704431412202403,
+        "protectedMatrixMaxError": 0,
+        "maxPrimaryRotationCorrectionDegrees": 104.66845893676069,
+        "offhandShieldCorrection": false,
+        "poleCapFrames": 0,
+        "maxSourceElbowDifferenceAtCapM": 0,
+        "maxSolvedJointGapM": 4.863720653378145e-7,
+        "maxLocalArmTranslationM": 0.00004477411897975935,
+        "maxApproximateFrontPlaneRelaxationM": 0,
+        "trajectoryDirectionMeanCosine": 0.36930417826801504,
+        "originalPrimarySpeedPeakFrame": 208,
+        "correctedPrimarySpeedPeakFrame": 329,
+        "originalPrimarySpeedPeakSeconds": 0.8666666666666667,
+        "correctedPrimarySpeedPeakSeconds": 1.3708333333333333,
+        "correctedPrimarySpeedPeakNormalized": 0.8225,
+        "primaryMaxSpeedMps": 1.590832989718728,
+        "supportMaxSpeedMps": 1.2852706737581268,
+        "maxWeaponTipChangeM": 1.5642374111019557,
+        "weaponTipChangeAtOriginalSpeedPeakM": 1.4440121869495715,
+        "maxElbowStepM": 0.006498299817431468,
+        "baselineMeasurementFPS": 120,
+        "maxContactRefinementShiftM": 1.4685222895336968e-7,
+        "refinedMaxWristDegrees": {
+          "r": 112.03377612539992,
+          "l": 30.25543624940619
+        },
+        "maxRefinementWeaponAxisErrorDegrees": 0,
+        "primaryDisplacementIsConservativeBound": true,
+        "minimumHeadShaftLineClearanceM": 0.20002523387954696,
+        "maxHeadClearanceGripShiftM": 0.00000390884196670944
+      },
+      {
+        "name": "Pistol_Shoot",
+        "frames": 153,
+        "supportContactRequired": true,
+        "maxSupportErrorM": 7.650748528926864e-7,
+        "maxUnreachableM": 0,
+        "maxPrimaryDisplacementM": 0.10891795211110279,
+        "protectedMatrixMaxError": 0,
+        "maxPrimaryRotationCorrectionDegrees": 104.66859554054409,
+        "offhandShieldCorrection": false,
+        "poleCapFrames": 0,
+        "maxSourceElbowDifferenceAtCapM": 0,
+        "maxSolvedJointGapM": 4.902840178245016e-7,
+        "maxLocalArmTranslationM": 0.00005721844304056757,
+        "maxApproximateFrontPlaneRelaxationM": 0,
+        "trajectoryDirectionMeanCosine": 0.03016732052754855,
+        "originalPrimarySpeedPeakFrame": 6,
+        "correctedPrimarySpeedPeakFrame": 132,
+        "originalPrimarySpeedPeakSeconds": 0.025,
+        "correctedPrimarySpeedPeakSeconds": 0.55,
+        "correctedPrimarySpeedPeakNormalized": 0.868421052631579,
+        "primaryMaxSpeedMps": 1.2721648059540749,
+        "supportMaxSpeedMps": 1.3311009724168066,
+        "maxWeaponTipChangeM": 1.5642373159125216,
+        "weaponTipChangeAtOriginalSpeedPeakM": 1.5361567370134286,
+        "maxElbowStepM": 0.004093612547133785,
+        "baselineMeasurementFPS": 120,
+        "maxContactRefinementShiftM": 1.4571821793651907e-7,
+        "refinedMaxWristDegrees": {
+          "r": 112.3731818856362,
+          "l": 32.5472310933231
+        },
+        "maxRefinementWeaponAxisErrorDegrees": 0,
+        "primaryDisplacementIsConservativeBound": true,
+        "minimumHeadShaftLineClearanceM": 0.20003323801142084,
+        "maxHeadClearanceGripShiftM": 0.000003310482522049433
+      },
+      {
+        "name": "Punch_Cross",
+        "frames": 241,
+        "supportContactRequired": false,
+        "maxSupportErrorM": 0,
+        "maxUnreachableM": 0,
+        "maxPrimaryDisplacementM": 0,
+        "protectedMatrixMaxError": 0,
+        "maxPrimaryRotationCorrectionDegrees": 0,
+        "offhandShieldCorrection": false,
+        "poleCapFrames": 0,
+        "maxSourceElbowDifferenceAtCapM": 0,
+        "maxSolvedJointGapM": 0,
+        "maxLocalArmTranslationM": 0,
+        "maxApproximateFrontPlaneRelaxationM": 0,
+        "trajectoryDirectionMeanCosine": 1.0000000119806445,
+        "originalPrimarySpeedPeakFrame": 48,
+        "correctedPrimarySpeedPeakFrame": 48,
+        "originalPrimarySpeedPeakSeconds": 0.2,
+        "correctedPrimarySpeedPeakSeconds": 0.2,
+        "correctedPrimarySpeedPeakNormalized": 0.2,
+        "primaryMaxSpeedMps": 12.374792469889686,
+        "supportMaxSpeedMps": 4.626140552468776,
+        "maxWeaponTipChangeM": 0,
+        "weaponTipChangeAtOriginalSpeedPeakM": 0,
+        "maxElbowStepM": 0,
+        "baselineMeasurementFPS": 120
+      },
+      {
+        "name": "Punch_Jab",
+        "frames": 209,
+        "supportContactRequired": false,
+        "maxSupportErrorM": 0,
+        "maxUnreachableM": 0,
+        "maxPrimaryDisplacementM": 0,
+        "protectedMatrixMaxError": 0,
+        "maxPrimaryRotationCorrectionDegrees": 0,
+        "offhandShieldCorrection": false,
+        "poleCapFrames": 0,
+        "maxSourceElbowDifferenceAtCapM": 0,
+        "maxSolvedJointGapM": 0,
+        "maxLocalArmTranslationM": 0,
+        "maxApproximateFrontPlaneRelaxationM": 0,
+        "trajectoryDirectionMeanCosine": 1.0000000037538002,
+        "originalPrimarySpeedPeakFrame": 42,
+        "correctedPrimarySpeedPeakFrame": 42,
+        "originalPrimarySpeedPeakSeconds": 0.175,
+        "correctedPrimarySpeedPeakSeconds": 0.175,
+        "correctedPrimarySpeedPeakNormalized": 0.20192307692307693,
+        "primaryMaxSpeedMps": 6.6893730633612645,
+        "supportMaxSpeedMps": 14.754354394360476,
+        "maxWeaponTipChangeM": 0,
+        "weaponTipChangeAtOriginalSpeedPeakM": 0,
+        "maxElbowStepM": 0,
+        "baselineMeasurementFPS": 120
+      },
+      {
+        "name": "Roll",
+        "frames": 353,
+        "supportContactRequired": false,
+        "maxSupportErrorM": 0,
+        "maxUnreachableM": 0,
+        "maxPrimaryDisplacementM": 0,
+        "protectedMatrixMaxError": 0,
+        "maxPrimaryRotationCorrectionDegrees": 0,
+        "offhandShieldCorrection": false,
+        "poleCapFrames": 0,
+        "maxSourceElbowDifferenceAtCapM": 0,
+        "maxSolvedJointGapM": 0,
+        "maxLocalArmTranslationM": 0,
+        "maxApproximateFrontPlaneRelaxationM": 0,
+        "trajectoryDirectionMeanCosine": 1.0000000023083775,
+        "originalPrimarySpeedPeakFrame": 12,
+        "correctedPrimarySpeedPeakFrame": 12,
+        "originalPrimarySpeedPeakSeconds": 0.05,
+        "correctedPrimarySpeedPeakSeconds": 0.05,
+        "correctedPrimarySpeedPeakNormalized": 0.03409090909090909,
+        "primaryMaxSpeedMps": 17.2645445442271,
+        "supportMaxSpeedMps": 13.136078243216632,
+        "maxWeaponTipChangeM": 0,
+        "weaponTipChangeAtOriginalSpeedPeakM": 0,
+        "maxElbowStepM": 0,
+        "baselineMeasurementFPS": 120
+      },
+      {
+        "name": "Spell_Simple_Shoot",
+        "frames": 121,
+        "supportContactRequired": false,
+        "maxSupportErrorM": 0,
+        "maxUnreachableM": 0,
+        "maxPrimaryDisplacementM": 0,
+        "protectedMatrixMaxError": 0,
+        "maxPrimaryRotationCorrectionDegrees": 0,
+        "offhandShieldCorrection": false,
+        "poleCapFrames": 0,
+        "maxSourceElbowDifferenceAtCapM": 0,
+        "maxSolvedJointGapM": 0,
+        "maxLocalArmTranslationM": 0,
+        "maxApproximateFrontPlaneRelaxationM": 0,
+        "trajectoryDirectionMeanCosine": 0.9999999966413928,
+        "originalPrimarySpeedPeakFrame": 14,
+        "correctedPrimarySpeedPeakFrame": 14,
+        "originalPrimarySpeedPeakSeconds": 0.058333333333333334,
+        "correctedPrimarySpeedPeakSeconds": 0.058333333333333334,
+        "correctedPrimarySpeedPeakNormalized": 0.11666666666666667,
+        "primaryMaxSpeedMps": 0.25890573592654387,
+        "supportMaxSpeedMps": 0.9936322120211262,
+        "maxWeaponTipChangeM": 0,
+        "weaponTipChangeAtOriginalSpeedPeakM": 0,
+        "maxElbowStepM": 0,
+        "baselineMeasurementFPS": 120
+      },
+      {
+        "name": "Sprint_Loop",
+        "frames": 161,
+        "supportContactRequired": true,
+        "maxSupportErrorM": 0.000001074517483675159,
+        "maxUnreachableM": 0,
+        "maxPrimaryDisplacementM": 0.4845232126958451,
+        "protectedMatrixMaxError": 0,
+        "maxPrimaryRotationCorrectionDegrees": 46.78100381417117,
+        "offhandShieldCorrection": false,
+        "poleCapFrames": 0,
+        "maxSourceElbowDifferenceAtCapM": 0,
+        "maxSolvedJointGapM": 3.344273018282471e-7,
+        "maxLocalArmTranslationM": 0.00006331277528907303,
+        "maxApproximateFrontPlaneRelaxationM": 0,
+        "trajectoryDirectionMeanCosine": null,
+        "originalPrimarySpeedPeakFrame": 94,
+        "correctedPrimarySpeedPeakFrame": 91,
+        "originalPrimarySpeedPeakSeconds": 0.39166666666666666,
+        "correctedPrimarySpeedPeakSeconds": 0.37916666666666665,
+        "correctedPrimarySpeedPeakNormalized": 0.56875,
+        "primaryMaxSpeedMps": 3.808784520007064,
+        "supportMaxSpeedMps": 3.2325824481584977,
+        "maxWeaponTipChangeM": 0.888962142722454,
+        "weaponTipChangeAtOriginalSpeedPeakM": 0.7890287698238991,
+        "maxElbowStepM": 0.015028602538105996,
+        "baselineMeasurementFPS": 120,
+        "maxContactRefinementShiftM": 7.510145051613026e-8,
+        "refinedMaxWristDegrees": {
+          "r": 34.81628140730387,
+          "l": 30.366860540431194
+        },
+        "maxRefinementWeaponAxisErrorDegrees": 0,
+        "primaryDisplacementIsConservativeBound": true,
+        "locomotionCarry": "existing comfortable grip, torso relative; original body and legs retained",
+        "maxCarryStabilizationShiftM": 0.14332981910664847,
+        "minimumHeadShaftLineClearanceM": 0.20009659489438317,
+        "maxHeadClearanceGripShiftM": 0.000003207921700601343
+      },
+      {
+        "name": "Sword_Attack",
+        "frames": 369,
+        "supportContactRequired": true,
+        "maxSupportErrorM": 0.0000010226668798676779,
+        "maxUnreachableM": 0,
+        "maxPrimaryDisplacementM": 1.645090439172815,
+        "protectedMatrixMaxError": 0,
+        "maxPrimaryRotationCorrectionDegrees": 132.72278795158374,
+        "offhandShieldCorrection": false,
+        "poleCapFrames": 27,
+        "maxSourceElbowDifferenceAtCapM": 0.4958597641313046,
+        "maxSolvedJointGapM": 4.860308712829591e-7,
+        "maxLocalArmTranslationM": 0.00007817060472369715,
+        "maxApproximateFrontPlaneRelaxationM": 0,
+        "trajectoryDirectionMeanCosine": 0.579314228090651,
+        "originalPrimarySpeedPeakFrame": 92,
+        "correctedPrimarySpeedPeakFrame": 109,
+        "originalPrimarySpeedPeakSeconds": 0.38333333333333336,
+        "correctedPrimarySpeedPeakSeconds": 0.45416666666666666,
+        "correctedPrimarySpeedPeakNormalized": 0.296195652173913,
+        "primaryMaxSpeedMps": 13.354287682794375,
+        "supportMaxSpeedMps": 21.216302780219337,
+        "maxWeaponTipChangeM": 2.3838015857256254,
+        "weaponTipChangeAtOriginalSpeedPeakM": 2.3485797470440852,
+        "maxElbowStepM": 0.06964368385327416,
+        "baselineMeasurementFPS": 120,
+        "maxContactRefinementShiftM": 8.196649758929198e-8,
+        "refinedMaxWristDegrees": {
+          "r": 98.0149153067863,
+          "l": 70.64382696274149
+        },
+        "maxRefinementWeaponAxisErrorDegrees": 0,
+        "primaryDisplacementIsConservativeBound": true,
+        "minimumHeadShaftLineClearanceM": 0.20021557286981573,
+        "maxHeadClearanceGripShiftM": 0.4313537109882744,
+        "peakMeasurementStage": "final delivered GLB240Hz; static clip only, Claude must remeasure game layers"
+      },
+      {
+        "name": "Sword_Idle",
+        "frames": 401,
+        "supportContactRequired": true,
+        "maxSupportErrorM": 9.187635475527098e-7,
+        "maxUnreachableM": 0,
+        "maxPrimaryDisplacementM": 0.510715545663626,
+        "protectedMatrixMaxError": 0,
+        "maxPrimaryRotationCorrectionDegrees": 111.0552832249039,
+        "offhandShieldCorrection": false,
+        "poleCapFrames": 0,
+        "maxSourceElbowDifferenceAtCapM": 0,
+        "maxSolvedJointGapM": 3.7946237730525604e-7,
+        "maxLocalArmTranslationM": 0.00009239953872105807,
+        "maxApproximateFrontPlaneRelaxationM": 0,
+        "trajectoryDirectionMeanCosine": null,
+        "originalPrimarySpeedPeakFrame": 270,
+        "correctedPrimarySpeedPeakFrame": 273,
+        "originalPrimarySpeedPeakSeconds": 1.125,
+        "correctedPrimarySpeedPeakSeconds": 1.1375,
+        "correctedPrimarySpeedPeakNormalized": 0.6825,
+        "primaryMaxSpeedMps": 1.113760996961772,
+        "supportMaxSpeedMps": 0.19240820321822086,
+        "maxWeaponTipChangeM": 1.9021959042881982,
+        "weaponTipChangeAtOriginalSpeedPeakM": 1.8000505363318702,
+        "maxElbowStepM": 0.0008652968331052511,
+        "baselineMeasurementFPS": 120,
+        "maxContactRefinementShiftM": 7.300127321850179e-8,
+        "refinedMaxWristDegrees": {
+          "r": 18.84011206125991,
+          "l": 11.20111664916999
+        },
+        "maxRefinementWeaponAxisErrorDegrees": 0,
+        "primaryDisplacementIsConservativeBound": true,
+        "locomotionCarry": "existing comfortable grip, torso relative; original body and legs retained",
+        "maxCarryStabilizationShiftM": 0.016965446841196635,
+        "minimumHeadShaftLineClearanceM": 0.20360595376170218,
+        "maxHeadClearanceGripShiftM": 0.0000036128219752218982
+      },
+      {
+        "name": "Walk_Loop",
+        "frames": 321,
+        "supportContactRequired": true,
+        "maxSupportErrorM": 0.0000011494177526314999,
+        "maxUnreachableM": 0,
+        "maxPrimaryDisplacementM": 0.6347348193191171,
+        "protectedMatrixMaxError": 0,
+        "maxPrimaryRotationCorrectionDegrees": 106.55135403335994,
+        "offhandShieldCorrection": false,
+        "poleCapFrames": 0,
+        "maxSourceElbowDifferenceAtCapM": 0,
+        "maxSolvedJointGapM": 3.807716245899285e-7,
+        "maxLocalArmTranslationM": 0.00010179459146753884,
+        "maxApproximateFrontPlaneRelaxationM": 0,
+        "trajectoryDirectionMeanCosine": null,
+        "originalPrimarySpeedPeakFrame": 56,
+        "correctedPrimarySpeedPeakFrame": 314,
+        "originalPrimarySpeedPeakSeconds": 0.23333333333333334,
+        "correctedPrimarySpeedPeakSeconds": 1.3083333333333333,
+        "correctedPrimarySpeedPeakNormalized": 0.98125,
+        "primaryMaxSpeedMps": 1.3330433735071978,
+        "supportMaxSpeedMps": 0.6228135605499521,
+        "maxWeaponTipChangeM": 2.0298793327258893,
+        "weaponTipChangeAtOriginalSpeedPeakM": 1.366018372365315,
+        "maxElbowStepM": 0.0038822636722099847,
+        "baselineMeasurementFPS": 120,
+        "maxContactRefinementShiftM": 8.145896021654645e-8,
+        "refinedMaxWristDegrees": {
+          "r": 88.90997261483584,
+          "l": 30.946931431167453
+        },
+        "maxRefinementWeaponAxisErrorDegrees": 0,
+        "primaryDisplacementIsConservativeBound": true,
+        "locomotionCarry": "existing comfortable grip, torso relative; original body and legs retained",
+        "maxCarryStabilizationShiftM": 0.11651784300439466,
+        "minimumHeadShaftLineClearanceM": 0.20103920746832793,
+        "maxHeadClearanceGripShiftM": 0.0000031710980330674988
+      },
+      {
+        "name": "Hit_Flinch",
+        "duration": 0.4,
+        "frames": 97,
+        "authoredKeys": 98,
+        "authoredSampleHz": 240,
+        "source": "Original ProjectN Blender-authored frontal flinch",
+        "style": "spear brace",
+        "baselineIdle": "Sword_Idle",
+        "pitchDegrees": 18,
+        "twistDegrees": -3,
+        "sideLeanDegrees": 2,
+        "armGatherDegrees": 6,
+        "maxFootDisplacementM": 0,
+        "maxSupportErrorM": 8.404496392665401e-7,
+        "peakHeadDisplacementNormalized": 0.3,
+        "peakHeadDisplacementM": 0.15973683262912766,
+        "existingActionsUnchanged": true,
+        "lowerBodyConstant": true,
+        "rootPelvisHorizontalAddedM": 0,
+        "supportContactRequired": true
+      }
+    ],
+    "attachments": [
+      {
+        "label": "primary",
+        "hand": "hand_r",
+        "marker": "ProjectN_Grip_primary",
+        "handLocalGrip": [
+          -0.023336097598075867,
+          0.08705715090036392,
+          0.007693279534578323
+        ],
+        "handLocalAxis": [
+          0.8101435899734497,
+          0.34912118315696716,
+          0.470937043428421
+        ],
+        "radiusAuthoring": 0.018161396026611328,
+        "rigidVertices": 818,
+        "bindSurfaceSamplesBlender": [
+          [
+            -0.760626494884491,
+            0.40512925386428833,
+            0.5067645907402039
+          ],
+          [
+            -0.05132842808961868,
+            -1.0363221168518066,
+            1.3046551942825317
+          ],
+          [
+            -0.05946435034275055,
+            -1.043292760848999,
+            1.2990150451660156
+          ],
+          [
+            -0.7393503189086914,
+            0.4196041226387024,
+            0.5146598815917969
+          ],
+          [
+            -0.7447540163993835,
+            0.40583932399749756,
+            0.4942336082458496
+          ],
+          [
+            -0.05132842808961868,
+            -1.0363221168518066,
+            1.3046551942825317
+          ]
+        ],
+        "handLocalSurfaceSamples": [
+          [
+            -0.6709495186805725,
+            -0.18271520733833313,
+            -0.37980490922927856
+          ],
+          [
+            0.7817366719245911,
+            0.42793938517570496,
+            0.4771196246147156
+          ],
+          [
+            0.7794086337089539,
+            0.4390437602996826,
+            0.4728926122188568
+          ],
+          [
+            -0.6690434217453003,
+            -0.20574897527694702,
+            -0.36600834131240845
+          ],
+          [
+            -0.6807669401168823,
+            -0.1837601214647293,
+            -0.36214160919189453
+          ],
+          [
+            0.7817366719245911,
+            0.42793938517570496,
+            0.4771196246147156
+          ]
+        ]
+      }
+    ],
+    "poleHint": "retain source elbow bend plane; use previous elbow projected perpendicular to shoulder-target direction",
+    "contactRefinement": "240Hz, weapon axes preserved; minimum twist to keep wrist <=115deg; unstretched arm IK",
+    "supportRotationContract": "preserve current hand_l world rotation; Grip_support is a position target, Grip_supportPalm gives current world contact offset",
+    "previousAsset": {
+      "sha256": "0b5af19bac26790a61c36813ec4205e1d8327e06abe7a4416110c387d6a28487",
+      "bytes": 2935248
+    },
+    "byteDeltaFromPrevious": 1442952,
+    "carryPoseSource": {
+      "clip": "Sword_Idle",
+      "frame": 300,
+      "seconds": 1.25,
+      "wristDegrees": {
+        "r": 15.328086846647297,
+        "l": 10.932738026112679
+      },
+      "armExtensionRatio": {
+        "r": 0.4927522454707788,
+        "l": 0.8251735175064162
+      }
+    },
+    "locomotionCarryStabilized": true,
+    "longWeaponHeadClearance": "contact clips: shaft-line distance from animated head-bone midpoint >=0.195m; original world shaft axis preserved",
+    "carryTargetNodes": [
+      "Grip_carry_r_Wrist",
+      "Grip_carry_r_X",
+      "Grip_carry_r_Y",
+      "Grip_carry_r_Elbow",
+      "Grip_carry_l_Wrist",
+      "Grip_carry_l_X",
+      "Grip_carry_l_Y",
+      "Grip_carry_l_Elbow"
+    ],
+    "requiresRuntimeContactAdapter": true,
+    "validation": {
+      "status": "PASS",
+      "runtime": "three.js 0.170.0",
+      "maxKeyM": 9.284393204233732e-7,
+      "maxBetweenKeysM": 9.274571569263329e-7,
+      "maxWristDegrees": 114.99990703193487,
+      "rawMaxKeyM": 0.000004646139762266313,
+      "rawMaxBetweenKeysM": 0.08870907690271763,
+      "maxPrimaryIKShiftM": 0.05942759019083948,
+      "requiresArtAdapter": true,
+      "adapterSha256": "5dc0e77170840ca899648a01ef676eaf8eec96e29d95d0672266c4bb419975dd",
+      "weightedApi": {
+        "status": "PASS",
+        "cases": [
+          {
+            "contactWeight": 0,
+            "afterM": null
+          },
+          {
+            "contactWeight": 0.5,
+            "afterM": 0.04515761217214839
+          },
+          {
+            "contactWeight": 1,
+            "afterM": 2.1098295696793187e-7
+          },
+          {
+            "contactWeight": 1,
+            "carryWeight": 0,
+            "transformed": true,
+            "afterM": 2.519108844904302e-7
+          },
+          {
+            "contactWeight": 1,
+            "carryWeight": 0.5,
+            "transformed": true,
+            "afterM": 2.3638007213053995e-7
+          },
+          {
+            "contactWeight": 1,
+            "carryWeight": 1,
+            "transformed": true,
+            "afterM": 2.8134585177518915e-7
+          }
+        ]
+      },
+      "maxBendPlaneStepDegrees": 4.130675664087066
+    }
   },
+  "timingMeasurement": null,
+  "limitations": [
+    "Runtime blending contact and primary-only visual peak mapping require Claude verification",
+    "Pistol family remains a visual substitute for bow and bomb actions; no new weapon-specific clips",
+    "Foot contact and extreme garment intersections need combat review"
+  ],
   "sourceAssets": [
     "MakeHuman base mesh, phenotype, game_engine rig, middleage_african_male, eyes, eyebrows",
     "RehmanPolanski Viking pants and boots",
@@ -266,5 +1076,326 @@
     "grinsegold Corinthian helmet",
     "Original ProjectN spear equipment and procedural PBR maps",
     "Quaternius official UAL Standard upload17958403, 18 retargeted clips"
-  ]
+  ],
+  "sha256": "96f0f2d5e0a640b10a95b0094ee9c0c9cd49c4352bb0ff2a0357fff667508011",
+  "staticChecks": "PASS",
+  "provisionalBudget": {
+    "triangles25000": false,
+    "materials3": false,
+    "bytes8MiB": true
+  },
+  "attackSnapRepair": {
+    "clip": "Sword_Attack",
+    "detectedFrames": [
+      92,
+      108,
+      200,
+      206
+    ],
+    "beforePrimaryGripMaxStepM": 0.3677011790669802,
+    "afterHandMaxStepM": 0.055643269540545395,
+    "sampleHz": 240,
+    "maxContactErrorM": 0.0000010376029909742722,
+    "minimumHeadShaftLineClearanceM": 0.20159171507437465,
+    "unrelatedActionsUnchanged": true,
+    "protectedAttackChannelsUnchanged": true,
+    "method": "global temporal path selection through reachable head-safe candidates, convex reach projection, unstretched 2-bone IK; original shaft directions and non-arm channels retained",
+    "cause": "baked arm goals discontinuous; distant-frontmost reach fallback and discrete head-clearance candidate changes are suspected contributors, not uniquely isolated",
+    "headLocalMidpoint": [
+      0,
+      0.07079102098941803,
+      0
+    ],
+    "deliveredTrajectoryMetrics": [
+      {
+        "hz": 240,
+        "ik": false,
+        "maxStepM": 0.05564286534497656,
+        "atSeconds": 0.45416666666666666,
+        "minShaftHeadM": 0.20159140407722473
+      },
+      {
+        "hz": 240,
+        "ik": true,
+        "maxStepM": 0.05564288910818783,
+        "atSeconds": 0.45416666666666666,
+        "minShaftHeadM": 0.2015913287481155
+      },
+      {
+        "hz": 60,
+        "ik": false,
+        "maxStepM": 0.14001107683460498,
+        "atSeconds": 0.8333333333333334,
+        "minShaftHeadM": 0.20159140407722473
+      },
+      {
+        "hz": 60,
+        "ik": true,
+        "maxStepM": 0.1400110509935577,
+        "atSeconds": 0.8333333333333334,
+        "minShaftHeadM": 0.2015913287481155
+      },
+      {
+        "hz": 480,
+        "ik": false,
+        "maxStepM": 0.028468577349176155,
+        "atSeconds": 0.8458333333333333,
+        "minShaftHeadM": 0.20159140407722473
+      },
+      {
+        "hz": 480,
+        "ik": true,
+        "maxStepM": 0.028468582005770415,
+        "atSeconds": 0.8458333333333333,
+        "minShaftHeadM": 0.2015913287481155
+      }
+    ]
+  },
+  "authoredClips": [
+    {
+      "name": "Hit_Flinch",
+      "duration": 0.4,
+      "frames": 97,
+      "authoredKeys": 98,
+      "authoredSampleHz": 240,
+      "source": "Original ProjectN Blender-authored frontal flinch",
+      "style": "spear brace",
+      "baselineIdle": "Sword_Idle",
+      "pitchDegrees": 18,
+      "twistDegrees": -3,
+      "sideLeanDegrees": 2,
+      "armGatherDegrees": 6,
+      "maxFootDisplacementM": 0,
+      "maxSupportErrorM": 8.404496392665401e-7,
+      "peakHeadDisplacementNormalized": 0.3,
+      "peakHeadDisplacementM": 0.15973683262912766,
+      "existingActionsUnchanged": true,
+      "lowerBodyConstant": true,
+      "rootPelvisHorizontalAddedM": 0,
+      "supportContactRequired": true
+    }
+  ],
+  "animationClipCount": 19,
+  "flinch": {
+    "status": "resources_verified_pending_Claude_game_application",
+    "contract": "full-body frontal reaction, .4s, peak~.3, first/last match style idle0, feet/lower body constant, no added Root/pelvis horizontal travel; equipped props retained",
+    "clip": {
+      "name": "Hit_Flinch",
+      "duration": 0.4,
+      "frames": 97,
+      "authoredKeys": 98,
+      "authoredSampleHz": 240,
+      "source": "Original ProjectN Blender-authored frontal flinch",
+      "style": "spear brace",
+      "baselineIdle": "Sword_Idle",
+      "pitchDegrees": 18,
+      "twistDegrees": -3,
+      "sideLeanDegrees": 2,
+      "armGatherDegrees": 6,
+      "maxFootDisplacementM": 0,
+      "maxSupportErrorM": 8.404496392665401e-7,
+      "peakHeadDisplacementNormalized": 0.3,
+      "peakHeadDisplacementM": 0.15973683262912766,
+      "existingActionsUnchanged": true,
+      "lowerBodyConstant": true,
+      "rootPelvisHorizontalAddedM": 0,
+      "supportContactRequired": true
+    },
+    "validation": {
+      "id": "lancer",
+      "sha256": "96f0f2d5e0a640b10a95b0094ee9c0c9cd49c4352bb0ff2a0357fff667508011",
+      "clipCount": 19,
+      "duration": 0.4000000059604645,
+      "baseline": "Realistic_Sword_Idle",
+      "endpointPositionM": 0,
+      "endpointAngleRadians": 5.960464477539063e-8,
+      "footDriftM": 0,
+      "horizontalDriftM": 0,
+      "maxHeadM": 0.15973230085300288,
+      "peakNormalized": 0.3020833333333333,
+      "maxContactM": 3.5453732806341206e-7,
+      "attack": [
+        {
+          "hz": 240,
+          "ik": false,
+          "maxStepM": 0.05564286534497656,
+          "atSeconds": 0.45416666666666666,
+          "minShaftHeadM": 0.20159140407722473
+        },
+        {
+          "hz": 240,
+          "ik": true,
+          "maxStepM": 0.05564288910818783,
+          "atSeconds": 0.45416666666666666,
+          "minShaftHeadM": 0.2015913287481155
+        },
+        {
+          "hz": 60,
+          "ik": false,
+          "maxStepM": 0.14001107683460498,
+          "atSeconds": 0.8333333333333334,
+          "minShaftHeadM": 0.20159140407722473
+        },
+        {
+          "hz": 60,
+          "ik": true,
+          "maxStepM": 0.1400110509935577,
+          "atSeconds": 0.8333333333333334,
+          "minShaftHeadM": 0.2015913287481155
+        },
+        {
+          "hz": 480,
+          "ik": false,
+          "maxStepM": 0.028468577349176155,
+          "atSeconds": 0.8458333333333333,
+          "minShaftHeadM": 0.20159140407722473
+        },
+        {
+          "hz": 480,
+          "ik": true,
+          "maxStepM": 0.028468582005770415,
+          "atSeconds": 0.8458333333333333,
+          "minShaftHeadM": 0.2015913287481155
+        }
+      ],
+      "trajectoryScan": [
+        {
+          "clip": "Idle_Loop",
+          "hz": 240,
+          "raw": {
+            "maxStepM": 0.0005904866443765211,
+            "suspects": []
+          },
+          "ik": {
+            "maxStepM": 0.0005333792975401444,
+            "suspects": []
+          }
+        },
+        {
+          "clip": "Sword_Idle",
+          "hz": 240,
+          "raw": {
+            "maxStepM": 0.011976673955661137,
+            "suspects": []
+          },
+          "ik": {
+            "maxStepM": 0.0007255101026530133,
+            "suspects": []
+          }
+        },
+        {
+          "clip": "Sword_Attack",
+          "hz": 240,
+          "raw": {
+            "maxStepM": 0.05564286534497656,
+            "suspects": [
+              {
+                "atSeconds": 1.2291666666666667,
+                "stepM": 0.015313127580496884,
+                "neighborMedianM": 0.003015126738306619,
+                "ratio": 5.078767464712668
+              }
+            ]
+          },
+          "ik": {
+            "maxStepM": 0.05564288910818783,
+            "suspects": [
+              {
+                "atSeconds": 1.2291666666666667,
+                "stepM": 0.015313114827002098,
+                "neighborMedianM": 0.0030151414917367184,
+                "ratio": 5.078738383909725
+              }
+            ]
+          }
+        },
+        {
+          "clip": "Pistol_Aim_Neutral",
+          "hz": 240,
+          "raw": {
+            "maxStepM": 0.008758775218341681,
+            "suspects": []
+          },
+          "ik": {
+            "maxStepM": 0.008758762379236389,
+            "suspects": []
+          }
+        },
+        {
+          "clip": "Pistol_Shoot",
+          "hz": 240,
+          "raw": {
+            "maxStepM": 0.015087052172777237,
+            "suspects": []
+          },
+          "ik": {
+            "maxStepM": 0.015087038466193218,
+            "suspects": []
+          }
+        },
+        {
+          "clip": "Pistol_Reload",
+          "hz": 240,
+          "raw": {
+            "maxStepM": 0.016568865118325275,
+            "suspects": [
+              {
+                "atSeconds": 1.5583333333333333,
+                "stepM": 0.016568865118325275,
+                "neighborMedianM": 0.0030770495173986986,
+                "ratio": 5.384659890794477
+              }
+            ]
+          },
+          "ik": {
+            "maxStepM": 0.016568839034760748,
+            "suspects": [
+              {
+                "atSeconds": 1.5583333333333333,
+                "stepM": 0.016568839034760748,
+                "neighborMedianM": 0.0030770531776001925,
+                "ratio": 5.384645008859697
+              }
+            ]
+          }
+        },
+        {
+          "clip": "Walk_Loop",
+          "hz": 240,
+          "raw": {
+            "maxStepM": 0.01490373927269627,
+            "suspects": []
+          },
+          "ik": {
+            "maxStepM": 0.002093798316250933,
+            "suspects": []
+          }
+        },
+        {
+          "clip": "Jog_Fwd_Loop",
+          "hz": 240,
+          "raw": {
+            "maxStepM": 0.024568069896418493,
+            "suspects": []
+          },
+          "ik": {
+            "maxStepM": 0.015272848814658877,
+            "suspects": []
+          }
+        },
+        {
+          "clip": "Sprint_Loop",
+          "hz": 240,
+          "raw": {
+            "maxStepM": 0.02434364163643427,
+            "suspects": []
+          },
+          "ik": {
+            "maxStepM": 0.014328154072827205,
+            "suspects": []
+          }
+        }
+      ]
+    }
+  }
 }

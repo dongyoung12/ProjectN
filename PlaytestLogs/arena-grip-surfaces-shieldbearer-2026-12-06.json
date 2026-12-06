@@ -1,0 +1,1273 @@
+{
+  "id": "shieldbearer",
+  "scope": "native surface BVH overlap; excludes hands/arms; 5 poses in all18 clips; triangle-pair counts are triage, not penetration depth",
+  "results": [
+    {
+      "clip": "Realistic_Death01",
+      "timeFraction": 0,
+      "surfaceIntersectionPairs": 63,
+      "headIntersectionPairs": 0,
+      "minimumWeaponFloorHeightM": 0.22816668450832367,
+      "floorByAttachment": {
+        "ProjectN_Grip_shield": 0.22816668450832367,
+        "ProjectN_Grip_primary": 0.7987085580825806,
+        "ProjectN_Grip_shield_handle": 0.8025026917457581
+      },
+      "regions": {
+        "pelvis": 88,
+        "spine_01": 136
+      }
+    },
+    {
+      "clip": "Realistic_Death01",
+      "timeFraction": 0.25,
+      "surfaceIntersectionPairs": 57,
+      "headIntersectionPairs": 0,
+      "minimumWeaponFloorHeightM": 0.25872814655303955,
+      "floorByAttachment": {
+        "ProjectN_Grip_shield": 0.25872814655303955,
+        "ProjectN_Grip_primary": 0.6968043446540833,
+        "ProjectN_Grip_shield_handle": 0.665364146232605
+      },
+      "regions": {
+        "pelvis": 144,
+        "spine_03": 84
+      }
+    },
+    {
+      "clip": "Realistic_Death01",
+      "timeFraction": 0.5,
+      "surfaceIntersectionPairs": 0,
+      "headIntersectionPairs": 0,
+      "minimumWeaponFloorHeightM": -0.07500328123569489,
+      "floorByAttachment": {
+        "ProjectN_Grip_shield": 0.3560544550418854,
+        "ProjectN_Grip_primary": -0.07500328123569489,
+        "ProjectN_Grip_shield_handle": 0.5615854859352112
+      },
+      "regions": {}
+    },
+    {
+      "clip": "Realistic_Death01",
+      "timeFraction": 0.75,
+      "surfaceIntersectionPairs": 203,
+      "headIntersectionPairs": 0,
+      "minimumWeaponFloorHeightM": 0.08331529051065445,
+      "floorByAttachment": {
+        "ProjectN_Grip_shield": 0.2836853563785553,
+        "ProjectN_Grip_primary": 0.08331529051065445,
+        "ProjectN_Grip_shield_handle": 0.5525011420249939
+      },
+      "regions": {
+        "pelvis": 69,
+        "spine_01": 665
+      }
+    },
+    {
+      "clip": "Realistic_Death01",
+      "timeFraction": 1,
+      "surfaceIntersectionPairs": 200,
+      "headIntersectionPairs": 0,
+      "minimumWeaponFloorHeightM": 0.08294840157032013,
+      "floorByAttachment": {
+        "ProjectN_Grip_shield": 0.2845405638217926,
+        "ProjectN_Grip_primary": 0.08294840157032013,
+        "ProjectN_Grip_shield_handle": 0.5522840023040771
+      },
+      "regions": {
+        "pelvis": 66,
+        "spine_01": 660
+      }
+    },
+    {
+      "clip": "Realistic_Hit_Chest",
+      "timeFraction": 0,
+      "surfaceIntersectionPairs": 10,
+      "headIntersectionPairs": 0,
+      "minimumWeaponFloorHeightM": 0.3121480941772461,
+      "floorByAttachment": {
+        "ProjectN_Grip_shield": 0.3121480941772461,
+        "ProjectN_Grip_primary": 0.8182334303855896,
+        "ProjectN_Grip_shield_handle": 0.9163195490837097
+      },
+      "regions": {
+        "spine_03": 32,
+        "spine_02": 8
+      }
+    },
+    {
+      "clip": "Realistic_Hit_Chest",
+      "timeFraction": 0.25,
+      "surfaceIntersectionPairs": 0,
+      "headIntersectionPairs": 0,
+      "minimumWeaponFloorHeightM": 0.3284250795841217,
+      "floorByAttachment": {
+        "ProjectN_Grip_shield": 0.3284250795841217,
+        "ProjectN_Grip_primary": 0.8600351810455322,
+        "ProjectN_Grip_shield_handle": 0.9362720251083374
+      },
+      "regions": {}
+    },
+    {
+      "clip": "Realistic_Hit_Chest",
+      "timeFraction": 0.5,
+      "surfaceIntersectionPairs": 0,
+      "headIntersectionPairs": 0,
+      "minimumWeaponFloorHeightM": 0.28804224729537964,
+      "floorByAttachment": {
+        "ProjectN_Grip_shield": 0.28804224729537964,
+        "ProjectN_Grip_primary": 0.8389841914176941,
+        "ProjectN_Grip_shield_handle": 0.8768358826637268
+      },
+      "regions": {}
+    },
+    {
+      "clip": "Realistic_Hit_Chest",
+      "timeFraction": 0.75,
+      "surfaceIntersectionPairs": 294,
+      "headIntersectionPairs": 0,
+      "minimumWeaponFloorHeightM": 0.26260432600975037,
+      "floorByAttachment": {
+        "ProjectN_Grip_shield": 0.26260432600975037,
+        "ProjectN_Grip_primary": 0.8015637397766113,
+        "ProjectN_Grip_shield_handle": 0.8250980973243713
+      },
+      "regions": {
+        "pelvis": 353,
+        "spine_01": 711
+      }
+    },
+    {
+      "clip": "Realistic_Hit_Chest",
+      "timeFraction": 1,
+      "surfaceIntersectionPairs": 282,
+      "headIntersectionPairs": 0,
+      "minimumWeaponFloorHeightM": 0.25062867999076843,
+      "floorByAttachment": {
+        "ProjectN_Grip_shield": 0.25062867999076843,
+        "ProjectN_Grip_primary": 0.7970660924911499,
+        "ProjectN_Grip_shield_handle": 0.808745801448822
+      },
+      "regions": {
+        "pelvis": 336,
+        "spine_01": 681
+      }
+    },
+    {
+      "clip": "Realistic_Idle_Loop",
+      "timeFraction": 0,
+      "surfaceIntersectionPairs": 227,
+      "headIntersectionPairs": 0,
+      "minimumWeaponFloorHeightM": 0.24599070847034454,
+      "floorByAttachment": {
+        "ProjectN_Grip_shield": 0.24599070847034454,
+        "ProjectN_Grip_primary": 0.8001505136489868,
+        "ProjectN_Grip_shield_handle": 0.8122109770774841
+      },
+      "regions": {
+        "pelvis": 307,
+        "spine_01": 502
+      }
+    },
+    {
+      "clip": "Realistic_Idle_Loop",
+      "timeFraction": 0.25,
+      "surfaceIntersectionPairs": 57,
+      "headIntersectionPairs": 0,
+      "minimumWeaponFloorHeightM": 0.23566456139087677,
+      "floorByAttachment": {
+        "ProjectN_Grip_shield": 0.23566456139087677,
+        "ProjectN_Grip_primary": 0.7769704461097717,
+        "ProjectN_Grip_shield_handle": 0.7956522703170776
+      },
+      "regions": {
+        "pelvis": 109,
+        "spine_01": 92
+      }
+    },
+    {
+      "clip": "Realistic_Idle_Loop",
+      "timeFraction": 0.5,
+      "surfaceIntersectionPairs": 215,
+      "headIntersectionPairs": 0,
+      "minimumWeaponFloorHeightM": 0.24536176025867462,
+      "floorByAttachment": {
+        "ProjectN_Grip_shield": 0.24536176025867462,
+        "ProjectN_Grip_primary": 0.8007095456123352,
+        "ProjectN_Grip_shield_handle": 0.8128488063812256
+      },
+      "regions": {
+        "pelvis": 292,
+        "spine_01": 470
+      }
+    },
+    {
+      "clip": "Realistic_Idle_Loop",
+      "timeFraction": 0.75,
+      "surfaceIntersectionPairs": 64,
+      "headIntersectionPairs": 0,
+      "minimumWeaponFloorHeightM": 0.23541565239429474,
+      "floorByAttachment": {
+        "ProjectN_Grip_shield": 0.23541565239429474,
+        "ProjectN_Grip_primary": 0.7773256897926331,
+        "ProjectN_Grip_shield_handle": 0.7957491874694824
+      },
+      "regions": {
+        "pelvis": 115,
+        "spine_01": 112
+      }
+    },
+    {
+      "clip": "Realistic_Idle_Loop",
+      "timeFraction": 1,
+      "surfaceIntersectionPairs": 208,
+      "headIntersectionPairs": 0,
+      "minimumWeaponFloorHeightM": 0.24603170156478882,
+      "floorByAttachment": {
+        "ProjectN_Grip_shield": 0.24603170156478882,
+        "ProjectN_Grip_primary": 0.8003818988800049,
+        "ProjectN_Grip_shield_handle": 0.8131887316703796
+      },
+      "regions": {
+        "pelvis": 286,
+        "spine_01": 454
+      }
+    },
+    {
+      "clip": "Realistic_Jog_Fwd_Loop",
+      "timeFraction": 0,
+      "surfaceIntersectionPairs": 104,
+      "headIntersectionPairs": 0,
+      "minimumWeaponFloorHeightM": 0.6338256597518921,
+      "floorByAttachment": {
+        "ProjectN_Grip_shield": 0.6338256597518921,
+        "ProjectN_Grip_primary": 0.9497837424278259,
+        "ProjectN_Grip_shield_handle": 1.002888798713684
+      },
+      "regions": {
+        "spine_01": 209,
+        "pelvis": 147,
+        "spine_02": 18
+      }
+    },
+    {
+      "clip": "Realistic_Jog_Fwd_Loop",
+      "timeFraction": 0.25,
+      "surfaceIntersectionPairs": 8,
+      "headIntersectionPairs": 0,
+      "minimumWeaponFloorHeightM": 0.5347706079483032,
+      "floorByAttachment": {
+        "ProjectN_Grip_shield": 0.5347706079483032,
+        "ProjectN_Grip_primary": 1.0173914432525635,
+        "ProjectN_Grip_shield_handle": 0.8466076850891113
+      },
+      "regions": {
+        "pelvis": 32
+      }
+    },
+    {
+      "clip": "Realistic_Jog_Fwd_Loop",
+      "timeFraction": 0.5,
+      "surfaceIntersectionPairs": 22,
+      "headIntersectionPairs": 0,
+      "minimumWeaponFloorHeightM": 0.4981890916824341,
+      "floorByAttachment": {
+        "ProjectN_Grip_shield": 0.4981890916824341,
+        "ProjectN_Grip_primary": 0.9687440395355225,
+        "ProjectN_Grip_shield_handle": 0.9133238196372986
+      },
+      "regions": {
+        "pelvis": 88
+      }
+    },
+    {
+      "clip": "Realistic_Jog_Fwd_Loop",
+      "timeFraction": 0.75,
+      "surfaceIntersectionPairs": 0,
+      "headIntersectionPairs": 0,
+      "minimumWeaponFloorHeightM": 0.6833884716033936,
+      "floorByAttachment": {
+        "ProjectN_Grip_shield": 0.6833884716033936,
+        "ProjectN_Grip_primary": 0.9061781167984009,
+        "ProjectN_Grip_shield_handle": 1.0847716331481934
+      },
+      "regions": {}
+    },
+    {
+      "clip": "Realistic_Jog_Fwd_Loop",
+      "timeFraction": 1,
+      "surfaceIntersectionPairs": 104,
+      "headIntersectionPairs": 0,
+      "minimumWeaponFloorHeightM": 0.6310697793960571,
+      "floorByAttachment": {
+        "ProjectN_Grip_shield": 0.6310697793960571,
+        "ProjectN_Grip_primary": 0.9497837424278259,
+        "ProjectN_Grip_shield_handle": 1.0001327991485596
+      },
+      "regions": {
+        "spine_01": 208,
+        "pelvis": 148,
+        "spine_02": 18
+      }
+    },
+    {
+      "clip": "Realistic_Jump_Land",
+      "timeFraction": 0,
+      "surfaceIntersectionPairs": 0,
+      "headIntersectionPairs": 0,
+      "minimumWeaponFloorHeightM": 0.5947492718696594,
+      "floorByAttachment": {
+        "ProjectN_Grip_shield": 0.5947492718696594,
+        "ProjectN_Grip_primary": 1.2340177297592163,
+        "ProjectN_Grip_shield_handle": 1.0781992673873901
+      },
+      "regions": {}
+    },
+    {
+      "clip": "Realistic_Jump_Land",
+      "timeFraction": 0.25,
+      "surfaceIntersectionPairs": 0,
+      "headIntersectionPairs": 0,
+      "minimumWeaponFloorHeightM": 0.1291961669921875,
+      "floorByAttachment": {
+        "ProjectN_Grip_shield": 0.1291961669921875,
+        "ProjectN_Grip_primary": 0.2536725699901581,
+        "ProjectN_Grip_shield_handle": 0.1614374816417694
+      },
+      "regions": {}
+    },
+    {
+      "clip": "Realistic_Jump_Land",
+      "timeFraction": 0.5,
+      "surfaceIntersectionPairs": 0,
+      "headIntersectionPairs": 0,
+      "minimumWeaponFloorHeightM": 0.4186765253543854,
+      "floorByAttachment": {
+        "ProjectN_Grip_shield": 0.4186765253543854,
+        "ProjectN_Grip_primary": 0.5575472712516785,
+        "ProjectN_Grip_shield_handle": 0.5213748216629028
+      },
+      "regions": {}
+    },
+    {
+      "clip": "Realistic_Jump_Land",
+      "timeFraction": 0.75,
+      "surfaceIntersectionPairs": 0,
+      "headIntersectionPairs": 0,
+      "minimumWeaponFloorHeightM": 0.31780344247817993,
+      "floorByAttachment": {
+        "ProjectN_Grip_shield": 0.31780344247817993,
+        "ProjectN_Grip_primary": 0.7698988914489746,
+        "ProjectN_Grip_shield_handle": 0.7677962779998779
+      },
+      "regions": {}
+    },
+    {
+      "clip": "Realistic_Jump_Land",
+      "timeFraction": 1,
+      "surfaceIntersectionPairs": 10,
+      "headIntersectionPairs": 0,
+      "minimumWeaponFloorHeightM": 0.2435431331396103,
+      "floorByAttachment": {
+        "ProjectN_Grip_shield": 0.2435431331396103,
+        "ProjectN_Grip_primary": 0.8151548504829407,
+        "ProjectN_Grip_shield_handle": 0.8178791999816895
+      },
+      "regions": {
+        "pelvis": 40
+      }
+    },
+    {
+      "clip": "Realistic_Jump_Loop",
+      "timeFraction": 0,
+      "surfaceIntersectionPairs": 0,
+      "headIntersectionPairs": 0,
+      "minimumWeaponFloorHeightM": 0.5408981442451477,
+      "floorByAttachment": {
+        "ProjectN_Grip_shield": 0.5408981442451477,
+        "ProjectN_Grip_primary": 1.249807596206665,
+        "ProjectN_Grip_shield_handle": 1.0453780889511108
+      },
+      "regions": {}
+    },
+    {
+      "clip": "Realistic_Jump_Loop",
+      "timeFraction": 0.25,
+      "surfaceIntersectionPairs": 0,
+      "headIntersectionPairs": 0,
+      "minimumWeaponFloorHeightM": 0.5669161677360535,
+      "floorByAttachment": {
+        "ProjectN_Grip_shield": 0.5669161677360535,
+        "ProjectN_Grip_primary": 1.1875125169754028,
+        "ProjectN_Grip_shield_handle": 1.067033052444458
+      },
+      "regions": {}
+    },
+    {
+      "clip": "Realistic_Jump_Loop",
+      "timeFraction": 0.5,
+      "surfaceIntersectionPairs": 0,
+      "headIntersectionPairs": 0,
+      "minimumWeaponFloorHeightM": 0.5812662243843079,
+      "floorByAttachment": {
+        "ProjectN_Grip_shield": 0.5812662243843079,
+        "ProjectN_Grip_primary": 1.1680530309677124,
+        "ProjectN_Grip_shield_handle": 1.0797861814498901
+      },
+      "regions": {}
+    },
+    {
+      "clip": "Realistic_Jump_Loop",
+      "timeFraction": 0.75,
+      "surfaceIntersectionPairs": 0,
+      "headIntersectionPairs": 0,
+      "minimumWeaponFloorHeightM": 0.5557126402854919,
+      "floorByAttachment": {
+        "ProjectN_Grip_shield": 0.5557126402854919,
+        "ProjectN_Grip_primary": 1.2253657579421997,
+        "ProjectN_Grip_shield_handle": 1.0587286949157715
+      },
+      "regions": {}
+    },
+    {
+      "clip": "Realistic_Jump_Loop",
+      "timeFraction": 1,
+      "surfaceIntersectionPairs": 0,
+      "headIntersectionPairs": 0,
+      "minimumWeaponFloorHeightM": 0.5409044027328491,
+      "floorByAttachment": {
+        "ProjectN_Grip_shield": 0.5409044027328491,
+        "ProjectN_Grip_primary": 1.249807596206665,
+        "ProjectN_Grip_shield_handle": 1.045384168624878
+      },
+      "regions": {}
+    },
+    {
+      "clip": "Realistic_Jump_Start",
+      "timeFraction": 0,
+      "surfaceIntersectionPairs": 0,
+      "headIntersectionPairs": 0,
+      "minimumWeaponFloorHeightM": 0.08827799558639526,
+      "floorByAttachment": {
+        "ProjectN_Grip_shield": 0.08827799558639526,
+        "ProjectN_Grip_primary": 0.28063756227493286,
+        "ProjectN_Grip_shield_handle": 0.2511908710002899
+      },
+      "regions": {}
+    },
+    {
+      "clip": "Realistic_Jump_Start",
+      "timeFraction": 0.25,
+      "surfaceIntersectionPairs": 0,
+      "headIntersectionPairs": 0,
+      "minimumWeaponFloorHeightM": 0.46643808484077454,
+      "floorByAttachment": {
+        "ProjectN_Grip_shield": 0.46643808484077454,
+        "ProjectN_Grip_primary": 1.248644232749939,
+        "ProjectN_Grip_shield_handle": 0.9570062160491943
+      },
+      "regions": {}
+    },
+    {
+      "clip": "Realistic_Jump_Start",
+      "timeFraction": 0.5,
+      "surfaceIntersectionPairs": 0,
+      "headIntersectionPairs": 0,
+      "minimumWeaponFloorHeightM": 0.5878146290779114,
+      "floorByAttachment": {
+        "ProjectN_Grip_shield": 0.5878146290779114,
+        "ProjectN_Grip_primary": 1.4195748567581177,
+        "ProjectN_Grip_shield_handle": 1.004221796989441
+      },
+      "regions": {}
+    },
+    {
+      "clip": "Realistic_Jump_Start",
+      "timeFraction": 0.75,
+      "surfaceIntersectionPairs": 36,
+      "headIntersectionPairs": 36,
+      "minimumWeaponFloorHeightM": 0.5633450150489807,
+      "floorByAttachment": {
+        "ProjectN_Grip_shield": 0.5633450150489807,
+        "ProjectN_Grip_primary": 1.3479965925216675,
+        "ProjectN_Grip_shield_handle": 1.0377540588378906
+      },
+      "regions": {
+        "head": 144
+      }
+    },
+    {
+      "clip": "Realistic_Jump_Start",
+      "timeFraction": 1,
+      "surfaceIntersectionPairs": 0,
+      "headIntersectionPairs": 0,
+      "minimumWeaponFloorHeightM": 0.5409079790115356,
+      "floorByAttachment": {
+        "ProjectN_Grip_shield": 0.5409079790115356,
+        "ProjectN_Grip_primary": 1.249807596206665,
+        "ProjectN_Grip_shield_handle": 1.045387864112854
+      },
+      "regions": {}
+    },
+    {
+      "clip": "Realistic_Pistol_Aim_Neutral",
+      "timeFraction": 0,
+      "surfaceIntersectionPairs": 0,
+      "headIntersectionPairs": 0,
+      "minimumWeaponFloorHeightM": 0.688591718673706,
+      "floorByAttachment": {
+        "ProjectN_Grip_shield": 0.688591718673706,
+        "ProjectN_Grip_primary": 1.421640396118164,
+        "ProjectN_Grip_shield_handle": 1.2627623081207275
+      },
+      "regions": {}
+    },
+    {
+      "clip": "Realistic_Pistol_Aim_Neutral",
+      "timeFraction": 0.25,
+      "surfaceIntersectionPairs": 0,
+      "headIntersectionPairs": 0,
+      "minimumWeaponFloorHeightM": 0.6885919570922852,
+      "floorByAttachment": {
+        "ProjectN_Grip_shield": 0.6885919570922852,
+        "ProjectN_Grip_primary": 1.421640396118164,
+        "ProjectN_Grip_shield_handle": 1.262762427330017
+      },
+      "regions": {}
+    },
+    {
+      "clip": "Realistic_Pistol_Aim_Neutral",
+      "timeFraction": 0.5,
+      "surfaceIntersectionPairs": 0,
+      "headIntersectionPairs": 0,
+      "minimumWeaponFloorHeightM": 0.6885919570922852,
+      "floorByAttachment": {
+        "ProjectN_Grip_shield": 0.6885919570922852,
+        "ProjectN_Grip_primary": 1.421640396118164,
+        "ProjectN_Grip_shield_handle": 1.262762427330017
+      },
+      "regions": {}
+    },
+    {
+      "clip": "Realistic_Pistol_Aim_Neutral",
+      "timeFraction": 0.75,
+      "surfaceIntersectionPairs": 0,
+      "headIntersectionPairs": 0,
+      "minimumWeaponFloorHeightM": 0.688591718673706,
+      "floorByAttachment": {
+        "ProjectN_Grip_shield": 0.688591718673706,
+        "ProjectN_Grip_primary": 1.421640396118164,
+        "ProjectN_Grip_shield_handle": 1.2627623081207275
+      },
+      "regions": {}
+    },
+    {
+      "clip": "Realistic_Pistol_Aim_Neutral",
+      "timeFraction": 1,
+      "surfaceIntersectionPairs": 0,
+      "headIntersectionPairs": 0,
+      "minimumWeaponFloorHeightM": 0.6885913014411926,
+      "floorByAttachment": {
+        "ProjectN_Grip_shield": 0.6885913014411926,
+        "ProjectN_Grip_primary": 1.421640396118164,
+        "ProjectN_Grip_shield_handle": 1.2627618312835693
+      },
+      "regions": {}
+    },
+    {
+      "clip": "Realistic_Pistol_Reload",
+      "timeFraction": 0,
+      "surfaceIntersectionPairs": 0,
+      "headIntersectionPairs": 0,
+      "minimumWeaponFloorHeightM": 0.6885914206504822,
+      "floorByAttachment": {
+        "ProjectN_Grip_shield": 0.6885914206504822,
+        "ProjectN_Grip_primary": 1.421640396118164,
+        "ProjectN_Grip_shield_handle": 1.2627619504928589
+      },
+      "regions": {}
+    },
+    {
+      "clip": "Realistic_Pistol_Reload",
+      "timeFraction": 0.25,
+      "surfaceIntersectionPairs": 0,
+      "headIntersectionPairs": 0,
+      "minimumWeaponFloorHeightM": 0.3484482169151306,
+      "floorByAttachment": {
+        "ProjectN_Grip_shield": 0.3484482169151306,
+        "ProjectN_Grip_primary": 1.2810289859771729,
+        "ProjectN_Grip_shield_handle": 0.9224289655685425
+      },
+      "regions": {}
+    },
+    {
+      "clip": "Realistic_Pistol_Reload",
+      "timeFraction": 0.5,
+      "surfaceIntersectionPairs": 0,
+      "headIntersectionPairs": 0,
+      "minimumWeaponFloorHeightM": 0.6928893327713013,
+      "floorByAttachment": {
+        "ProjectN_Grip_shield": 0.6928893327713013,
+        "ProjectN_Grip_primary": 1.0412262678146362,
+        "ProjectN_Grip_shield_handle": 1.2670142650604248
+      },
+      "regions": {}
+    },
+    {
+      "clip": "Realistic_Pistol_Reload",
+      "timeFraction": 0.75,
+      "surfaceIntersectionPairs": 0,
+      "headIntersectionPairs": 0,
+      "minimumWeaponFloorHeightM": 0.7457910180091858,
+      "floorByAttachment": {
+        "ProjectN_Grip_shield": 0.7457910180091858,
+        "ProjectN_Grip_primary": 1.1716208457946777,
+        "ProjectN_Grip_shield_handle": 1.3200730085372925
+      },
+      "regions": {}
+    },
+    {
+      "clip": "Realistic_Pistol_Reload",
+      "timeFraction": 1,
+      "surfaceIntersectionPairs": 0,
+      "headIntersectionPairs": 0,
+      "minimumWeaponFloorHeightM": 0.6885964870452881,
+      "floorByAttachment": {
+        "ProjectN_Grip_shield": 0.6885964870452881,
+        "ProjectN_Grip_primary": 1.421640396118164,
+        "ProjectN_Grip_shield_handle": 1.2627670764923096
+      },
+      "regions": {}
+    },
+    {
+      "clip": "Realistic_Pistol_Shoot",
+      "timeFraction": 0,
+      "surfaceIntersectionPairs": 0,
+      "headIntersectionPairs": 0,
+      "minimumWeaponFloorHeightM": 0.6885968446731567,
+      "floorByAttachment": {
+        "ProjectN_Grip_shield": 0.6885968446731567,
+        "ProjectN_Grip_primary": 1.421640396118164,
+        "ProjectN_Grip_shield_handle": 1.2627674341201782
+      },
+      "regions": {}
+    },
+    {
+      "clip": "Realistic_Pistol_Shoot",
+      "timeFraction": 0.25,
+      "surfaceIntersectionPairs": 0,
+      "headIntersectionPairs": 0,
+      "minimumWeaponFloorHeightM": 0.6873263716697693,
+      "floorByAttachment": {
+        "ProjectN_Grip_shield": 0.6873263716697693,
+        "ProjectN_Grip_primary": 1.465148687362671,
+        "ProjectN_Grip_shield_handle": 1.2614970207214355
+      },
+      "regions": {}
+    },
+    {
+      "clip": "Realistic_Pistol_Shoot",
+      "timeFraction": 0.5,
+      "surfaceIntersectionPairs": 0,
+      "headIntersectionPairs": 0,
+      "minimumWeaponFloorHeightM": 0.6883068680763245,
+      "floorByAttachment": {
+        "ProjectN_Grip_shield": 0.6883068680763245,
+        "ProjectN_Grip_primary": 1.4391840696334839,
+        "ProjectN_Grip_shield_handle": 1.2624775171279907
+      },
+      "regions": {}
+    },
+    {
+      "clip": "Realistic_Pistol_Shoot",
+      "timeFraction": 0.75,
+      "surfaceIntersectionPairs": 0,
+      "headIntersectionPairs": 0,
+      "minimumWeaponFloorHeightM": 0.6885969042778015,
+      "floorByAttachment": {
+        "ProjectN_Grip_shield": 0.6885969042778015,
+        "ProjectN_Grip_primary": 1.4210559129714966,
+        "ProjectN_Grip_shield_handle": 1.2627674341201782
+      },
+      "regions": {}
+    },
+    {
+      "clip": "Realistic_Pistol_Shoot",
+      "timeFraction": 1,
+      "surfaceIntersectionPairs": 0,
+      "headIntersectionPairs": 0,
+      "minimumWeaponFloorHeightM": 0.6885965466499329,
+      "floorByAttachment": {
+        "ProjectN_Grip_shield": 0.6885965466499329,
+        "ProjectN_Grip_primary": 1.421640396118164,
+        "ProjectN_Grip_shield_handle": 1.2627670764923096
+      },
+      "regions": {}
+    },
+    {
+      "clip": "Realistic_Punch_Cross",
+      "timeFraction": 0,
+      "surfaceIntersectionPairs": 115,
+      "headIntersectionPairs": 0,
+      "minimumWeaponFloorHeightM": 0.7842755913734436,
+      "floorByAttachment": {
+        "ProjectN_Grip_shield": 0.7842755913734436,
+        "ProjectN_Grip_primary": 1.1200251579284668,
+        "ProjectN_Grip_shield_handle": 1.3316686153411865
+      },
+      "regions": {
+        "pelvis": 376,
+        "spine_03": 52
+      }
+    },
+    {
+      "clip": "Realistic_Punch_Cross",
+      "timeFraction": 0.25,
+      "surfaceIntersectionPairs": 350,
+      "headIntersectionPairs": 305,
+      "minimumWeaponFloorHeightM": 0.7874980568885803,
+      "floorByAttachment": {
+        "ProjectN_Grip_shield": 0.7874980568885803,
+        "ProjectN_Grip_primary": 1.2769033908843994,
+        "ProjectN_Grip_shield_handle": 1.254323124885559
+      },
+      "regions": {
+        "head": 1208,
+        "neck_01": 12,
+        "pelvis": 167,
+        "thigh_l": 2
+      }
+    },
+    {
+      "clip": "Realistic_Punch_Cross",
+      "timeFraction": 0.5,
+      "surfaceIntersectionPairs": 151,
+      "headIntersectionPairs": 92,
+      "minimumWeaponFloorHeightM": 0.7998672127723694,
+      "floorByAttachment": {
+        "ProjectN_Grip_shield": 0.7998672127723694,
+        "ProjectN_Grip_primary": 1.2695165872573853,
+        "ProjectN_Grip_shield_handle": 1.267547607421875
+      },
+      "regions": {
+        "pelvis": 210,
+        "head": 368
+      }
+    },
+    {
+      "clip": "Realistic_Punch_Cross",
+      "timeFraction": 0.75,
+      "surfaceIntersectionPairs": 160,
+      "headIntersectionPairs": 0,
+      "minimumWeaponFloorHeightM": 0.8106217384338379,
+      "floorByAttachment": {
+        "ProjectN_Grip_shield": 0.8106217384338379,
+        "ProjectN_Grip_primary": 1.1943464279174805,
+        "ProjectN_Grip_shield_handle": 1.317239761352539
+      },
+      "regions": {
+        "pelvis": 620
+      }
+    },
+    {
+      "clip": "Realistic_Punch_Cross",
+      "timeFraction": 1,
+      "surfaceIntersectionPairs": 115,
+      "headIntersectionPairs": 0,
+      "minimumWeaponFloorHeightM": 0.7842782139778137,
+      "floorByAttachment": {
+        "ProjectN_Grip_shield": 0.7842782139778137,
+        "ProjectN_Grip_primary": 1.1200251579284668,
+        "ProjectN_Grip_shield_handle": 1.3316713571548462
+      },
+      "regions": {
+        "pelvis": 376,
+        "spine_03": 52
+      }
+    },
+    {
+      "clip": "Realistic_Punch_Jab",
+      "timeFraction": 0,
+      "surfaceIntersectionPairs": 115,
+      "headIntersectionPairs": 0,
+      "minimumWeaponFloorHeightM": 0.7842780947685242,
+      "floorByAttachment": {
+        "ProjectN_Grip_shield": 0.7842780947685242,
+        "ProjectN_Grip_primary": 1.1200251579284668,
+        "ProjectN_Grip_shield_handle": 1.3316712379455566
+      },
+      "regions": {
+        "pelvis": 376,
+        "spine_03": 52
+      }
+    },
+    {
+      "clip": "Realistic_Punch_Jab",
+      "timeFraction": 0.25,
+      "surfaceIntersectionPairs": 0,
+      "headIntersectionPairs": 0,
+      "minimumWeaponFloorHeightM": 0.7405788898468018,
+      "floorByAttachment": {
+        "ProjectN_Grip_shield": 0.7405788898468018,
+        "ProjectN_Grip_primary": 1.3637491464614868,
+        "ProjectN_Grip_shield_handle": 1.2917706966400146
+      },
+      "regions": {}
+    },
+    {
+      "clip": "Realistic_Punch_Jab",
+      "timeFraction": 0.5,
+      "surfaceIntersectionPairs": 0,
+      "headIntersectionPairs": 0,
+      "minimumWeaponFloorHeightM": 0.7136412262916565,
+      "floorByAttachment": {
+        "ProjectN_Grip_shield": 0.7136412262916565,
+        "ProjectN_Grip_primary": 1.3532851934432983,
+        "ProjectN_Grip_shield_handle": 1.265790343284607
+      },
+      "regions": {}
+    },
+    {
+      "clip": "Realistic_Punch_Jab",
+      "timeFraction": 0.75,
+      "surfaceIntersectionPairs": 47,
+      "headIntersectionPairs": 0,
+      "minimumWeaponFloorHeightM": 0.7541930079460144,
+      "floorByAttachment": {
+        "ProjectN_Grip_shield": 0.7541930079460144,
+        "ProjectN_Grip_primary": 1.1735146045684814,
+        "ProjectN_Grip_shield_handle": 1.3022910356521606
+      },
+      "regions": {
+        "pelvis": 128,
+        "spine_03": 60
+      }
+    },
+    {
+      "clip": "Realistic_Punch_Jab",
+      "timeFraction": 1,
+      "surfaceIntersectionPairs": 115,
+      "headIntersectionPairs": 0,
+      "minimumWeaponFloorHeightM": 0.7842815518379211,
+      "floorByAttachment": {
+        "ProjectN_Grip_shield": 0.7842815518379211,
+        "ProjectN_Grip_primary": 1.1200251579284668,
+        "ProjectN_Grip_shield_handle": 1.3316746950149536
+      },
+      "regions": {
+        "pelvis": 376,
+        "spine_03": 52
+      }
+    },
+    {
+      "clip": "Realistic_Roll",
+      "timeFraction": 0,
+      "surfaceIntersectionPairs": 0,
+      "headIntersectionPairs": 0,
+      "minimumWeaponFloorHeightM": -0.01782906800508499,
+      "floorByAttachment": {
+        "ProjectN_Grip_shield": -0.01782906800508499,
+        "ProjectN_Grip_primary": 0.3922865092754364,
+        "ProjectN_Grip_shield_handle": 0.46143680810928345
+      },
+      "regions": {}
+    },
+    {
+      "clip": "Realistic_Roll",
+      "timeFraction": 0.25,
+      "surfaceIntersectionPairs": 12,
+      "headIntersectionPairs": 0,
+      "minimumWeaponFloorHeightM": -0.1853926032781601,
+      "floorByAttachment": {
+        "ProjectN_Grip_shield": -0.1853926032781601,
+        "ProjectN_Grip_primary": 0.4181846082210541,
+        "ProjectN_Grip_shield_handle": 0.31819257140159607
+      },
+      "regions": {
+        "spine_03": 48
+      }
+    },
+    {
+      "clip": "Realistic_Roll",
+      "timeFraction": 0.5,
+      "surfaceIntersectionPairs": 0,
+      "headIntersectionPairs": 0,
+      "minimumWeaponFloorHeightM": 0.04109591618180275,
+      "floorByAttachment": {
+        "ProjectN_Grip_shield": 0.04109591618180275,
+        "ProjectN_Grip_primary": 0.3907434046268463,
+        "ProjectN_Grip_shield_handle": 0.6453582644462585
+      },
+      "regions": {}
+    },
+    {
+      "clip": "Realistic_Roll",
+      "timeFraction": 0.75,
+      "surfaceIntersectionPairs": 0,
+      "headIntersectionPairs": 0,
+      "minimumWeaponFloorHeightM": 0.17826257646083832,
+      "floorByAttachment": {
+        "ProjectN_Grip_shield": 0.17826257646083832,
+        "ProjectN_Grip_primary": 0.6530575752258301,
+        "ProjectN_Grip_shield_handle": 0.6860393285751343
+      },
+      "regions": {}
+    },
+    {
+      "clip": "Realistic_Roll",
+      "timeFraction": 1,
+      "surfaceIntersectionPairs": 0,
+      "headIntersectionPairs": 0,
+      "minimumWeaponFloorHeightM": 0.25756245851516724,
+      "floorByAttachment": {
+        "ProjectN_Grip_shield": 0.25756245851516724,
+        "ProjectN_Grip_primary": 0.8249393105506897,
+        "ProjectN_Grip_shield_handle": 0.8391194939613342
+      },
+      "regions": {}
+    },
+    {
+      "clip": "Realistic_Spell_Simple_Shoot",
+      "timeFraction": 0,
+      "surfaceIntersectionPairs": 24,
+      "headIntersectionPairs": 0,
+      "minimumWeaponFloorHeightM": 0.7857003211975098,
+      "floorByAttachment": {
+        "ProjectN_Grip_shield": 0.7857003211975098,
+        "ProjectN_Grip_primary": 0.8249338269233704,
+        "ProjectN_Grip_shield_handle": 1.3645061254501343
+      },
+      "regions": {
+        "spine_03": 96
+      }
+    },
+    {
+      "clip": "Realistic_Spell_Simple_Shoot",
+      "timeFraction": 0.25,
+      "surfaceIntersectionPairs": 22,
+      "headIntersectionPairs": 0,
+      "minimumWeaponFloorHeightM": 0.774742603302002,
+      "floorByAttachment": {
+        "ProjectN_Grip_shield": 0.774742603302002,
+        "ProjectN_Grip_primary": 0.8097838759422302,
+        "ProjectN_Grip_shield_handle": 1.3473306894302368
+      },
+      "regions": {
+        "spine_03": 88
+      }
+    },
+    {
+      "clip": "Realistic_Spell_Simple_Shoot",
+      "timeFraction": 0.5,
+      "surfaceIntersectionPairs": 22,
+      "headIntersectionPairs": 0,
+      "minimumWeaponFloorHeightM": 0.7804921269416809,
+      "floorByAttachment": {
+        "ProjectN_Grip_shield": 0.7804921269416809,
+        "ProjectN_Grip_primary": 0.814673900604248,
+        "ProjectN_Grip_shield_handle": 1.3551523685455322
+      },
+      "regions": {
+        "spine_03": 88
+      }
+    },
+    {
+      "clip": "Realistic_Spell_Simple_Shoot",
+      "timeFraction": 0.75,
+      "surfaceIntersectionPairs": 22,
+      "headIntersectionPairs": 0,
+      "minimumWeaponFloorHeightM": 0.7846314907073975,
+      "floorByAttachment": {
+        "ProjectN_Grip_shield": 0.7846314907073975,
+        "ProjectN_Grip_primary": 0.8202657103538513,
+        "ProjectN_Grip_shield_handle": 1.3617690801620483
+      },
+      "regions": {
+        "spine_03": 88
+      }
+    },
+    {
+      "clip": "Realistic_Spell_Simple_Shoot",
+      "timeFraction": 1,
+      "surfaceIntersectionPairs": 24,
+      "headIntersectionPairs": 0,
+      "minimumWeaponFloorHeightM": 0.7857021689414978,
+      "floorByAttachment": {
+        "ProjectN_Grip_shield": 0.7857021689414978,
+        "ProjectN_Grip_primary": 0.8249338269233704,
+        "ProjectN_Grip_shield_handle": 1.364508032798767
+      },
+      "regions": {
+        "spine_03": 96
+      }
+    },
+    {
+      "clip": "Realistic_Sprint_Loop",
+      "timeFraction": 0,
+      "surfaceIntersectionPairs": 88,
+      "headIntersectionPairs": 0,
+      "minimumWeaponFloorHeightM": 0.7181017398834229,
+      "floorByAttachment": {
+        "ProjectN_Grip_shield": 0.7181017398834229,
+        "ProjectN_Grip_primary": 0.872253954410553,
+        "ProjectN_Grip_shield_handle": 1.0157887935638428
+      },
+      "regions": {
+        "spine_01": 161,
+        "pelvis": 146,
+        "spine_02": 4
+      }
+    },
+    {
+      "clip": "Realistic_Sprint_Loop",
+      "timeFraction": 0.25,
+      "surfaceIntersectionPairs": 0,
+      "headIntersectionPairs": 0,
+      "minimumWeaponFloorHeightM": 0.5570306777954102,
+      "floorByAttachment": {
+        "ProjectN_Grip_shield": 0.5570306777954102,
+        "ProjectN_Grip_primary": 0.8963872790336609,
+        "ProjectN_Grip_shield_handle": 0.8069329857826233
+      },
+      "regions": {}
+    },
+    {
+      "clip": "Realistic_Sprint_Loop",
+      "timeFraction": 0.5,
+      "surfaceIntersectionPairs": 0,
+      "headIntersectionPairs": 0,
+      "minimumWeaponFloorHeightM": 0.5169832706451416,
+      "floorByAttachment": {
+        "ProjectN_Grip_shield": 0.5169832706451416,
+        "ProjectN_Grip_primary": 0.9835805892944336,
+        "ProjectN_Grip_shield_handle": 0.8546202778816223
+      },
+      "regions": {}
+    },
+    {
+      "clip": "Realistic_Sprint_Loop",
+      "timeFraction": 0.75,
+      "surfaceIntersectionPairs": 0,
+      "headIntersectionPairs": 0,
+      "minimumWeaponFloorHeightM": 0.6255687475204468,
+      "floorByAttachment": {
+        "ProjectN_Grip_shield": 0.6255687475204468,
+        "ProjectN_Grip_primary": 0.8220141530036926,
+        "ProjectN_Grip_shield_handle": 0.9356654286384583
+      },
+      "regions": {}
+    },
+    {
+      "clip": "Realistic_Sprint_Loop",
+      "timeFraction": 1,
+      "surfaceIntersectionPairs": 94,
+      "headIntersectionPairs": 0,
+      "minimumWeaponFloorHeightM": 0.7157931923866272,
+      "floorByAttachment": {
+        "ProjectN_Grip_shield": 0.7157931923866272,
+        "ProjectN_Grip_primary": 0.872253954410553,
+        "ProjectN_Grip_shield_handle": 1.013480544090271
+      },
+      "regions": {
+        "pelvis": 153,
+        "spine_01": 170,
+        "spine_02": 4
+      }
+    },
+    {
+      "clip": "Realistic_Sword_Attack",
+      "timeFraction": 0,
+      "surfaceIntersectionPairs": 0,
+      "headIntersectionPairs": 0,
+      "minimumWeaponFloorHeightM": 0.28911176323890686,
+      "floorByAttachment": {
+        "ProjectN_Grip_shield": 0.28911176323890686,
+        "ProjectN_Grip_primary": 0.7355330586433411,
+        "ProjectN_Grip_shield_handle": 0.7393268942832947
+      },
+      "regions": {}
+    },
+    {
+      "clip": "Realistic_Sword_Attack",
+      "timeFraction": 0.25,
+      "surfaceIntersectionPairs": 0,
+      "headIntersectionPairs": 0,
+      "minimumWeaponFloorHeightM": 0.5465512871742249,
+      "floorByAttachment": {
+        "ProjectN_Grip_shield": 0.5465512871742249,
+        "ProjectN_Grip_primary": 0.9890429973602295,
+        "ProjectN_Grip_shield_handle": 0.9810590147972107
+      },
+      "regions": {}
+    },
+    {
+      "clip": "Realistic_Sword_Attack",
+      "timeFraction": 0.5,
+      "surfaceIntersectionPairs": 0,
+      "headIntersectionPairs": 0,
+      "minimumWeaponFloorHeightM": 0.45761674642562866,
+      "floorByAttachment": {
+        "ProjectN_Grip_shield": 0.6396766901016235,
+        "ProjectN_Grip_primary": 0.45761674642562866,
+        "ProjectN_Grip_shield_handle": 1.0721460580825806
+      },
+      "regions": {}
+    },
+    {
+      "clip": "Realistic_Sword_Attack",
+      "timeFraction": 0.75,
+      "surfaceIntersectionPairs": 0,
+      "headIntersectionPairs": 0,
+      "minimumWeaponFloorHeightM": 0.39779171347618103,
+      "floorByAttachment": {
+        "ProjectN_Grip_shield": 0.39779171347618103,
+        "ProjectN_Grip_primary": 0.741088330745697,
+        "ProjectN_Grip_shield_handle": 0.8894755244255066
+      },
+      "regions": {}
+    },
+    {
+      "clip": "Realistic_Sword_Attack",
+      "timeFraction": 1,
+      "surfaceIntersectionPairs": 0,
+      "headIntersectionPairs": 0,
+      "minimumWeaponFloorHeightM": 0.2891158163547516,
+      "floorByAttachment": {
+        "ProjectN_Grip_shield": 0.2891158163547516,
+        "ProjectN_Grip_primary": 0.7355330586433411,
+        "ProjectN_Grip_shield_handle": 0.7393309473991394
+      },
+      "regions": {}
+    },
+    {
+      "clip": "Realistic_Sword_Idle",
+      "timeFraction": 0,
+      "surfaceIntersectionPairs": 0,
+      "headIntersectionPairs": 0,
+      "minimumWeaponFloorHeightM": 0.2680729031562805,
+      "floorByAttachment": {
+        "ProjectN_Grip_shield": 0.2680729031562805,
+        "ProjectN_Grip_primary": 0.7176854014396667,
+        "ProjectN_Grip_shield_handle": 0.7330147624015808
+      },
+      "regions": {}
+    },
+    {
+      "clip": "Realistic_Sword_Idle",
+      "timeFraction": 0.25,
+      "surfaceIntersectionPairs": 0,
+      "headIntersectionPairs": 0,
+      "minimumWeaponFloorHeightM": 0.30386677384376526,
+      "floorByAttachment": {
+        "ProjectN_Grip_shield": 0.30386677384376526,
+        "ProjectN_Grip_primary": 0.7417669296264648,
+        "ProjectN_Grip_shield_handle": 0.7671331763267517
+      },
+      "regions": {}
+    },
+    {
+      "clip": "Realistic_Sword_Idle",
+      "timeFraction": 0.5,
+      "surfaceIntersectionPairs": 0,
+      "headIntersectionPairs": 0,
+      "minimumWeaponFloorHeightM": 0.28062155842781067,
+      "floorByAttachment": {
+        "ProjectN_Grip_shield": 0.28062155842781067,
+        "ProjectN_Grip_primary": 0.7176849842071533,
+        "ProjectN_Grip_shield_handle": 0.7455633282661438
+      },
+      "regions": {}
+    },
+    {
+      "clip": "Realistic_Sword_Idle",
+      "timeFraction": 0.75,
+      "surfaceIntersectionPairs": 0,
+      "headIntersectionPairs": 0,
+      "minimumWeaponFloorHeightM": 0.30325961112976074,
+      "floorByAttachment": {
+        "ProjectN_Grip_shield": 0.30325961112976074,
+        "ProjectN_Grip_primary": 0.7418912649154663,
+        "ProjectN_Grip_shield_handle": 0.7698705792427063
+      },
+      "regions": {}
+    },
+    {
+      "clip": "Realistic_Sword_Idle",
+      "timeFraction": 1,
+      "surfaceIntersectionPairs": 0,
+      "headIntersectionPairs": 0,
+      "minimumWeaponFloorHeightM": 0.2680773437023163,
+      "floorByAttachment": {
+        "ProjectN_Grip_shield": 0.2680773437023163,
+        "ProjectN_Grip_primary": 0.717685341835022,
+        "ProjectN_Grip_shield_handle": 0.7330189943313599
+      },
+      "regions": {}
+    },
+    {
+      "clip": "Realistic_Walk_Loop",
+      "timeFraction": 0,
+      "surfaceIntersectionPairs": 0,
+      "headIntersectionPairs": 0,
+      "minimumWeaponFloorHeightM": 0.2222430258989334,
+      "floorByAttachment": {
+        "ProjectN_Grip_shield": 0.2222430258989334,
+        "ProjectN_Grip_primary": 0.8827894330024719,
+        "ProjectN_Grip_shield_handle": 0.7830518484115601
+      },
+      "regions": {}
+    },
+    {
+      "clip": "Realistic_Walk_Loop",
+      "timeFraction": 0.25,
+      "surfaceIntersectionPairs": 0,
+      "headIntersectionPairs": 0,
+      "minimumWeaponFloorHeightM": 0.3115759491920471,
+      "floorByAttachment": {
+        "ProjectN_Grip_shield": 0.3115759491920471,
+        "ProjectN_Grip_primary": 0.8405063152313232,
+        "ProjectN_Grip_shield_handle": 0.8623054623603821
+      },
+      "regions": {}
+    },
+    {
+      "clip": "Realistic_Walk_Loop",
+      "timeFraction": 0.5,
+      "surfaceIntersectionPairs": 0,
+      "headIntersectionPairs": 0,
+      "minimumWeaponFloorHeightM": 0.3348650336265564,
+      "floorByAttachment": {
+        "ProjectN_Grip_shield": 0.3348650336265564,
+        "ProjectN_Grip_primary": 0.7548668384552002,
+        "ProjectN_Grip_shield_handle": 0.8978041410446167
+      },
+      "regions": {}
+    },
+    {
+      "clip": "Realistic_Walk_Loop",
+      "timeFraction": 0.75,
+      "surfaceIntersectionPairs": 0,
+      "headIntersectionPairs": 0,
+      "minimumWeaponFloorHeightM": 0.31755754351615906,
+      "floorByAttachment": {
+        "ProjectN_Grip_shield": 0.31755754351615906,
+        "ProjectN_Grip_primary": 0.8086096048355103,
+        "ProjectN_Grip_shield_handle": 0.8681647777557373
+      },
+      "regions": {}
+    },
+    {
+      "clip": "Realistic_Walk_Loop",
+      "timeFraction": 1,
+      "surfaceIntersectionPairs": 0,
+      "headIntersectionPairs": 0,
+      "minimumWeaponFloorHeightM": 0.22224678099155426,
+      "floorByAttachment": {
+        "ProjectN_Grip_shield": 0.22224678099155426,
+        "ProjectN_Grip_primary": 0.8827894330024719,
+        "ProjectN_Grip_shield_handle": 0.7830556035041809
+      },
+      "regions": {}
+    }
+  ]
+}

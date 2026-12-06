@@ -43,7 +43,8 @@ def add_surface(mat, kind='cloth'):
     normal/=np.linalg.norm(normal,axis=2,keepdims=True)
     rough=np.clip((shader.inputs['Roughness'].default_value+(coarse-.5)*.18)*255,0,255)
     for label,pixels,socket in [('color',rgb,'Base Color'),('normal',(normal*.5+.5)*255,'Normal'),('roughness',rough,'Roughness')]:
-        file=folder/f'{mat.name}-{label}.png';png(file,pixels)
+        file=folder/f'{mat.name}-{label}.png'
+        if not file.exists():png(file,pixels)
         node=mat.node_tree.nodes.new('ShaderNodeTexImage');node.image=bpy.data.images.load(str(file),check_existing=True)
         if label!='color':node.image.colorspace_settings.name='Non-Color'
         if label=='normal':

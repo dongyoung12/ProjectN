@@ -9,9 +9,41 @@ const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const COLORS = { bolt: 0xffd789, arrow: 0xe3f6bd, chain: 0xc9d7e4, beam: 0xffebaf, bomb: 0xff913e, disc: 0xffd374, tornado: 0xffacd7, spark: 0x6ae6ff, soul: 0x70ffc0, heal: 0x9bffb2, ice: 0xafeaff, rock: 0xb29d7e };
 const ZCOL = { fire: 0xff793e, ice: 0xa1deff, smoke: 0x747084, dome: 0x83daff, vortex: 0xa08aff, heal: 0x97ffb1, totem: 0x97ffb1, rain: 0xe2edb7, haze: 0x8bf2e9 };
 
+// Skill chooses the ID. Visuals never infer a skill from damage, team or stance.
+export const HIT_FX_FAMILIES = Object.freeze(['cut', 'pierce', 'impact', 'chain', 'blast', 'fire', 'frost', 'electric', 'gravity', 'soul', 'arcane', 'stone', 'wind']);
+const HIT_COLORS = { cut: 0xffe7bd, pierce: 0xffd789, impact: 0xe7c49b, chain: 0xc9d7e4, blast: 0xff913e, fire: 0xff793e, frost: 0xafeaff, electric: 0x6ae6ff, gravity: 0xb59aff, soul: 0x70ffc0, arcane: 0xcbb6ff, stone: 0xbba084, wind: 0xffacd7 };
+const HIT_ASSIGNMENTS = {
+  hunter: { basic: 'pierce', q: 'chain', f: 'arcane', r: 'pierce' },
+  vanguard: { basic: 'cut', q: 'impact', e: 'impact', r: 'impact' },
+  breaker: { basic: 'cut', q: 'cut', e: 'impact', f: 'cut', r: 'impact' },
+  warden: { basic: 'arcane', f: 'arcane' },
+  archer: { basic: 'pierce', q: 'pierce', e: 'pierce', f: 'chain', r: 'pierce' },
+  shade: { basic: 'cut', e: 'cut', r: 'cut' },
+  gunner: { basic: 'blast', q: 'blast', e: 'blast', f: 'blast', r: 'blast' },
+  binder: { basic: 'chain', q: 'chain', e: 'chain', r: 'chain' },
+  colossus: { basic: 'impact', e: 'impact', f: 'impact', r: 'impact' },
+  dancer: { basic: 'cut', q: 'cut', f: 'wind', r: 'wind' },
+  gravitist: { basic: 'gravity', q: 'gravity', e: 'gravity', f: 'gravity', r: 'gravity' },
+  engineer: { basic: 'impact', q: 'electric', f: 'electric', mech: 'impact' },
+  elementalist: { basic: 'arcane', 'q.fire': 'fire', 'q.ice': 'frost', 'e.fire': 'fire', 'e.ice': 'frost', 'r.fire': 'fire', 'r.ice': 'frost' },
+  reaper: { basic: 'cut', q: 'cut', e: 'soul', r: 'soul' },
+  shieldbearer: { basic: 'cut', q: 'impact', e: 'impact', r: 'impact' },
+  healer: { basic: 'arcane', q: 'arcane' },
+  bomber: { basic: 'blast', q: 'blast', e: 'blast', f: 'blast', r: 'blast' },
+  lancer: { basic: 'pierce', q: 'pierce', f: 'wind', r: 'pierce' },
+  illusionist: { basic: 'arcane', f: 'arcane' },
+  geomancer: { basic: 'stone', q: 'stone', e: 'stone', f: 'stone' },
+};
+export const HIT_FX_PROFILES = Object.freeze(Object.fromEntries(Object.entries(HIT_ASSIGNMENTS).flatMap(([character, slots]) => Object.entries(slots).map(([slot, family]) => {
+  const id = character + '.' + slot;
+  const variant = family === 'cut' && ['shade', 'dancer'].includes(character) ? 'paired' : family === 'pierce' && (character === 'lancer' || id === 'hunter.r') ? 'long' : 'standard';
+  const col = character === 'healer' ? 0x9bffb2 : character === 'warden' ? 0x83caff : character === 'illusionist' ? 0x8bf2e9 : HIT_COLORS[family];
+  return [id, Object.freeze({ id, family, variant, col, duration: 0.16, radius: 0.45, particles: ['blast', 'stone', 'fire'].includes(family) ? 9 : 6 })];
+}))));
+
 export function createFx(scene, { particleLimit = 384, seed = 0x4e465831, isHiddenFrom = (u, viewer) => (u.st.stealth > 0 || u.st.burrow > 0) && viewer && u.team !== viewer.team && Math.hypot(u.x - viewer.x, u.z - viewer.z) > 3 } = {}) {
   const root = new THREE.Group(); root.name = 'ProjectN FX'; scene.add(root);
-  let clock = 0, randomState = seed >>> 0 || 1, quality = 1, observer = null;
+  let clock = 0, randomState = seed >>> 0 || 1, quality = 1, observer = null, viewCamera = null;
   const random = (a = 0, b = 1) => { randomState ^= randomState << 13; randomState ^= randomState >>> 17; randomState ^= randomState << 5; return a + (randomState >>> 0) / 4294967296 * (b - a); };
   const geo = {
     sphere: new THREE.SphereGeometry(1, 16, 10), crystal: new THREE.OctahedronGeometry(1),
@@ -45,6 +77,8 @@ export function createFx(scene, { particleLimit = 384, seed = 0x4e465831, isHidd
   const points = new THREE.Points(pg, pm); points.frustumCulled = false; points.renderOrder = 4; root.add(points);
   let dropped = 0, peak = 0, cursor = 0;
   const events = { damage: 0, absorbed: 0, blocked: 0, area: 0, beam: 0, ends: {} };
+  const hitFxEvents = { calls: 0, known: 0, fallback: 0, invalidPosition: 0 };
+  let lastHitFx = null;
 
   function material(col, opacity = 1, additive = false) {
     return new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity, depthWrite: false, side: THREE.DoubleSide, forceSinglePass: true, blending: additive ? THREE.AdditiveBlending : THREE.NormalBlending });
@@ -329,17 +363,90 @@ export function createFx(scene, { particleLimit = 384, seed = 0x4e465831, isHidd
     for (const key of ['position', 'tint', 'size', 'alpha']) pg.attributes[key].needsUpdate = true;
   }
 
-  function hit(t, amount, col = 0xffdc99, big = false, from, { absorbed = false, blocked = false } = {}) {
+  function commonHitAt(pos, amount, col = 0xffdc99, big = false, from, { absorbed = false, blocked = false } = {}, visualOffset = null) {
     if (!(amount > 0)) return;
     events[absorbed ? 'absorbed' : blocked ? 'blocked' : 'damage']++;
-    const y = (t.y || 0) + 1.1 * (t.scale || 1);
+    const { x, y, z } = pos;
+    const px = x + (visualOffset?.x || 0), py = y + (visualOffset?.y || 0), pz = z + (visualOffset?.z || 0);
     if (absorbed) col = 0x9fe0ff; else if (blocked) col = 0xffdf8c;
-    spray(t.x, y, t.z, col, absorbed || blocked ? 5 : big ? 14 : 7, big ? 5.5 : 3.5, 2);
-    particle(t.x, y, t.z, absorbed || blocked ? col : 0xfff4dc, 0, 0, 0, absorbed || blocked ? 0.5 : big ? 1.2 : 0.7, 0.09, 2);
-    effect(t.x, y, t.z, 0.16, (g) => {
+    spray(px, py, pz, col, absorbed || blocked ? 5 : big ? 14 : 7, big ? 5.5 : 3.5, 2);
+    particle(px, py, pz, absorbed || blocked ? col : 0xfff4dc, 0, 0, 0, absorbed || blocked ? 0.5 : big ? 1.2 : 0.7, 0.09, 2);
+    effect(x, y, z, 0.16, (g) => {
+      g.userData.hitFx = { family: absorbed ? 'absorbed' : blocked ? 'blocked' : 'default' };
       const r = mesh(g, blocked && !absorbed ? arc(0.88, Math.PI * 0.9) : 'torus', col, 0.75, true); r.scale.setScalar(0.2);
-      if (from) g.rotation.y = Math.atan2(t.x - from.x, t.z - from.z);
+      if (Number.isFinite(from?.x) && Number.isFinite(from?.z)) g.rotation.y = Math.atan2(x - from.x, z - from.z);
+      if (visualOffset) r.position.copy(visualOffset).applyAxisAngle(up, -g.rotation.y);
     }, (g, k) => { g.children[0].scale.setScalar((big ? 0.8 : 0.45) * (0.25 + k * 0.75)); g.children[0].material.opacity = (1 - k) * 0.8; }, 2);
+  }
+
+  function hit(t, amount, col = 0xffdc99, big = false, from, flags = {}) {
+    commonHitAt({ x: t.x, y: (t.y || 0) + 1.1 * (t.scale || 1), z: t.z }, amount, col, big, from, flags);
+  }
+
+  function hitFx(id, pos, info = {}) {
+    if (!(info.amount > 0)) return;
+    if (!pos || ![pos.x, pos.y, pos.z].every(Number.isFinite)) { hitFxEvents.invalidPosition++; return; }
+    const profile = typeof id === 'string' && Object.hasOwn(HIT_FX_PROFILES, id) ? HIT_FX_PROFILES[id] : null;
+    const { x, y, z } = pos, { absorbed = false, blocked = false, from } = info;
+    const offset = new THREE.Vector3();
+    if (viewCamera) {
+      viewCamera.getWorldPosition(offset); offset.sub(new THREE.Vector3(x, y, z)); const distance = offset.length();
+      const scale = Number(info.target?.scaleNow ?? info.target?.scale ?? 1), bodyScale = Number.isFinite(scale) && scale > 0 ? scale : 1;
+      if (distance > 0.00001) offset.multiplyScalar(Math.min(0.35 * bodyScale, distance * 0.5) / distance); else offset.set(0, 0, 0);
+    }
+    hitFxEvents.calls++; hitFxEvents[profile ? 'known' : 'fallback']++;
+    const outcome = absorbed ? 'absorbed' : blocked ? 'blocked' : 'damage';
+    lastHitFx = { id: profile?.id || 'default', family: outcome === 'damage' ? profile?.family || 'default' : outcome, x, y, z, renderX: x + offset.x, renderY: y + offset.y, renderZ: z + offset.z, col: absorbed ? 0x9fe0ff : blocked ? 0xffdf8c : profile?.col ?? 0xffdc99 };
+    if (!profile || absorbed || blocked) {
+      // Host/guest col and big differ; the ID-based path uses fixed visuals.
+      commonHitAt({ x, y, z }, info.amount, 0xffdc99, false, from, { absorbed, blocked }, offset);
+      return;
+    }
+    events.damage++;
+    const { family, col, variant } = profile;
+    spray(x + offset.x, y + offset.y, z + offset.z, col, profile.particles, 3.5, 2);
+    particle(x + offset.x, y + offset.y, z + offset.z, 0xfff4dc, 0, 0, 0, 0.7, 0.09, 2);
+    effect(x, y, z, profile.duration, (g) => {
+      g.userData.hitFx = { id: profile.id, family };
+      const visual = new THREE.Group(); visual.position.copy(offset); g.add(visual);
+      if (Number.isFinite(from?.x) && Number.isFinite(from?.z)) visual.rotation.y = Math.atan2(x - from.x, z - from.z);
+      const part = (shape, sx, sy, sz, color = col, opacity = 0.8) => { const m = mesh(visual, shape, color, opacity, true); m.scale.set(sx, sy, sz); m.userData.baseOpacity = opacity; return m; };
+      part('sphere', 0.075, 0.075, 0.075, 0xfff4dc, 0.75);
+      if (family === 'cut' || family === 'wind') {
+        for (let i = 0; i < 2; i++) { const m = part(arc(0.80, Math.PI * (family === 'wind' ? 1.1 : 0.7)), 0.32, 0.32, 0.32); m.rotation.z = i ? (variant === 'paired' ? 1.3 : Math.PI) : -0.45; }
+      } else if (family === 'pierce') {
+        part('crystal', 0.065, 0.065, variant === 'long' ? 0.36 : 0.23, 0xfff4dc);
+        part('torus', 0.22, 0.22, 0.22);
+      } else if (family === 'impact' || family === 'blast') {
+        part('torus', 0.27, 0.27, 0.27);
+        if (family === 'blast') part('sphere', 0.17, 0.17, 0.17, col, 0.32);
+        else { const m = part('crystal', 0.17, 0.17, 0.07); m.rotation.z = Math.PI / 4; }
+      } else if (family === 'chain') {
+        for (const side of [-1, 1]) { const m = part('torus', 0.16, 0.22, 0.16); m.position.x = side * 0.09; m.rotation.y = side * 0.55; }
+      } else if (family === 'fire' || family === 'frost' || family === 'stone' || family === 'soul') {
+        for (let i = 0; i < 3; i++) {
+          const m = part(family === 'fire' ? 'cone' : 'crystal', family === 'stone' ? 0.10 : 0.055, family === 'soul' ? 0.22 : 0.16, 0.06);
+          const a = i / 3 * TAU; m.position.set(Math.cos(a) * 0.15, Math.sin(a) * 0.15, 0); m.rotation.z = a - Math.PI / 2;
+        }
+      } else if (family === 'electric') {
+        for (let i = 0; i < 3; i++) { const m = part('box', 0.04, 0.22, 0.035); m.position.set((i - 1) * 0.105, (i - 1) * 0.10, 0); m.rotation.z = i === 1 ? -0.8 : 0.8; }
+      } else {
+        const a = part('torus', 0.3, 0.3, 0.3), b = part('torus', 0.21, 0.21, 0.21);
+        a.rotation.y = 0.45; b.rotation.x = 0.75;
+        if (family === 'arcane') b.rotation.z = Math.PI / 4;
+      }
+      for (const m of visual.children) { m.userData.initialScale = m.scale.clone(); m.userData.initialPosition = m.position.clone(); }
+    }, (g, k) => {
+      const inward = family === 'gravity' || family === 'soul', expansion = inward ? 1 - k * 0.65 : 0.65 + k * 0.7;
+      const children = g.children[0].children;
+      for (let i = 0; i < children.length; i++) {
+        const m = children[i], s = i === 0 ? 1 - k : expansion;
+        m.scale.copy(m.userData.initialScale).multiplyScalar(s);
+        m.position.copy(m.userData.initialPosition).multiplyScalar(expansion);
+        m.material.opacity = m.userData.baseOpacity * (1 - k);
+      }
+      // No target-following or center adjustment after emission.
+    }, 2);
   }
 
   function area(a, col = a.owner?.kit?.col?.glow ?? 0xffcc88) {
@@ -404,9 +511,10 @@ export function createFx(scene, { particleLimit = 384, seed = 0x4e465831, isHidd
     for (const f of transient) destroy(f.g); transient.length = 0;
     for (const p of particles) p.life = 0; flushParticles(); clock = 0;
   }
-  function inspect() { return { handles: tracked.size, warnings: [...tracked.values()].filter((h) => h.kind === 'warning').length, objects: root.children.length, transient: transient.length, importantTransients: transient.filter((f) => f.priority > 0).length, particles: particles.filter((p) => p.life > 0).length, importantParticles: particles.filter((p) => p.life > 0 && p.priority > 0).length, capacity, peak, dropped, quality, events: { ...events, ends: { ...events.ends } } }; }
+  function inspect() { return { handles: tracked.size, warnings: [...tracked.values()].filter((h) => h.kind === 'warning').length, objects: root.children.length, transient: transient.length, importantTransients: transient.filter((f) => f.priority > 0).length, particles: particles.filter((p) => p.life > 0).length, importantParticles: particles.filter((p) => p.life > 0 && p.priority > 0).length, capacity, peak, dropped, quality, events: { ...events, ends: { ...events.ends } }, hitFx: { ...hitFxEvents, cameraConfigured: !!viewCamera, last: lastHitFx ? { ...lastHitFx } : null } }; }
   function setQuality(value) { quality = clamp(Number(value) || 1, 0.3, 1); }
   function setViewport(height, fov = 62) { pm.uniforms.pixelScale.value = height / (2 * Math.tan(fov * Math.PI / 360)); }
+  function setCamera(camera) { viewCamera = camera?.isCamera ? camera : null; }
   function dispose() { clear(); root.removeFromParent(); pg.dispose(); pm.dispose(); Object.values(geo).forEach((g) => g.dispose()); arcCache.forEach((g) => g.dispose()); materialCache.forEach((m) => m.dispose()); }
-  return { update, step, hit, area, projEnd, beam, sparkle, burst, dust, smoke, ring, clear, inspect, setQuality, setViewport, dispose };
+  return { update, step, hit, hitFx, area, projEnd, beam, sparkle, burst, dust, smoke, ring, clear, inspect, setQuality, setViewport, setCamera, dispose };
 }

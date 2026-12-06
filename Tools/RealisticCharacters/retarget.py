@@ -61,6 +61,7 @@ def bake_ual(target, clip_names=CLIPS):
         x_axis_error = 0.0
         raw_horizontal = 0.0
         baked_horizontal = 0.0
+        previous_quaternions = {}
         for frame in range(start, end + 1):
             scene.frame_set(frame)
             desired_matrices = {}
@@ -94,6 +95,13 @@ def bake_ual(target, clip_names=CLIPS):
                         @ pose.parent.bone.matrix_local @ desired_matrices[pose.parent.name].inverted() @ desired)
                 else:
                     pose.matrix_basis = pose.bone.matrix_local.inverted() @ desired
+                # q and -q describe the same rotation, but Blender's component
+                # curves interpolate through zero between opposite signs.
+                # Keep a continuous hemisphere before later dense IK baking.
+                previous = previous_quaternions.get(pose.name)
+                if previous is not None and previous.dot(pose.rotation_quaternion)<0:
+                    pose.rotation_quaternion.negate()
+                previous_quaternions[pose.name]=pose.rotation_quaternion.copy()
                 pose.keyframe_insert('rotation_quaternion', frame=frame - start)
                 if pose.name in ['Root', 'pelvis']:
                     pose.keyframe_insert('location', frame=frame - start)

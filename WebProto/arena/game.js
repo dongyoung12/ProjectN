@@ -146,7 +146,16 @@ function removeUnit(u) {
 }
 const foes = (u) => G.units.filter((v) => v.alive && v.team !== u.team && !v.st.burrow);
 const allies = (u) => G.units.filter((v) => v.alive && v.team === u.team);
-const isCC = (u) => u.st.stun > 0 || u.st.fear > 0 || u.y > 0.05 || u.leap;
+const isCC = (u) => u.st.stun > 0 || u.st.fear > 0 || u.st.flinch > 0 || u.y > 0.05 || u.leap;
+// 12-06 PD: 직접 타격(지속 피해 제외)에 맞으면 피격 모션 + 쓰던 동작 취소 + 0.25초 경직(행동·이동·점멸 불가).
+// 취소된 스킬·차징은 쿨타임 소모. 돌진·도약·거인화·기계화 중에는 무시. 경직 중 추가 타격은 경직을 늘리지 않는다(연속 경직 방지).
+const FLINCH = 0.25;
+function flinch(t) {
+  if (t.dash || t.leap || t.st.giant > 0 || t.st.mech > 0 || t.st.flinch > 0) return;
+  if (t.charge) { t.cds[t.charge.i] = t.charge.spec.cd; t.charge = null; }
+  if (t.act) { if (t.act.warn) killDecal(t.act.warn); t.act = null; }
+  t.vis = null; t.st.flinch = FLINCH; t.flA = 0;
+}
 const canAct = (u) => u.alive && !isCC(u) && !u.dash && !(u.st.disarm > 0) && !u.st.burrow;
 function isHiddenFrom(u, viewer) { return (u.st.stealth > 0 || u.st.burrow > 0) && viewer && u.team !== viewer.team && Math.hypot(u.x - viewer.x, u.z - viewer.z) > 3; }
 const ccImmune = (u) => u.st.block > 0 && u.st.blockKind === 'all';
@@ -162,6 +171,23 @@ function speedOf(u) {
 }
 
 // ───────── 피해·효과 ─────────
+// 12-06 PD: 피격 FX는 공격 스킬이 고른 id(op.hitFx, kits.js)로, 맞는 순간 대상의 몸 중앙(spine_02 뼈, 없으면 키의 약 절반)에 낸다.
+// fx.js에 hitFx(id, 위치, 정보)가 있으면 그것을 쓰고, 없으면 기존 공용 피격 FX를 몸 중앙 높이로 옮겨 낸다.
+const HIT_POS = new THREE.Vector3();
+function bodyCenter(t) {
+  const M = t.model;
+  if (M) {
+    if (M.centerBone === undefined) M.centerBone = ['spine_02', 'spine_01', 'Spine', 'spine', 'Chest', 'chest', 'Torso', 'torso'].map((n) => M.obj.getObjectByName(n)).find(Boolean) || null;
+    if (M.centerBone && M.root.visible !== false) return M.centerBone.getWorldPosition(HIT_POS);
+  }
+  return HIT_POS.set(t.x, (t.y || 0) + 0.95 * (t.scaleNow || t.scale || 1), t.z);
+}
+function playHitFx(t, id, amount, col, big, from, flags) {
+  const c = bodyCenter(t);
+  if (window.__hitLog) window.__hitLog.push({ id: id || 'default', kit: t.kit.id, y: +(c.y - (t.y || 0)).toFixed(2), s: +(t.scaleNow || 1).toFixed(2), d: +Math.hypot(c.x - t.x, c.z - t.z).toFixed(2) }); // 점검용(평소 꺼짐)
+  if (FX.hitFx) FX.hitFx(id || 'default', { x: c.x, y: c.y, z: c.z }, { target: t, amount, col, big, from, ...flags });
+  else FX.hit({ x: c.x, z: c.z, y: c.y - 1.1 * (t.scale || 1), scale: t.scale }, amount, col, big, from, flags);
+}
 function hurt(src, t, amt, o = {}) {
   if (NET.puppet || !t.alive || t.st.burrow) return 0;
   if (src && src !== t && t.st.counter > 0 && !o.dot) {
@@ -187,10 +213,11 @@ function hurt(src, t, amt, o = {}) {
   if (src?.st.stealth > 0 && !o.dot) src.st.stealth = 0;
   const big = a >= 60;
   addFloat(t, String(a), left < a ? '#bfe6ff' : (src?.isPlayer ? '#ffffff' : t.isPlayer ? '#ff6a5a' : '#ffd28a'), big ? 1.15 : 0.9);
-  if (!o.dot) FX.hit(t, a, o.col ?? 0xfff2c0, big, o.from ?? src, { absorbed: left < a, blocked });
+  if (!o.dot) playHitFx(t, o.hitFx, a, o.col ?? 0xfff2c0, big, o.from ?? src, { absorbed: left < a, blocked });
   if ((src?.isPlayer || t.isPlayer) && big && !o.dot) { G.hitStop = Math.max(G.hitStop, a >= 150 ? 0.08 : 0.045); G.shake = Math.max(G.shake, t.isPlayer ? 0.35 : 0.18); }
-  NET.emit?.(['h', t.id, a, (left < a ? 1 : 0) | (blocked ? 2 : 0), src?.id || 0]);
+  NET.emit?.(['h', t.id, a, (left < a ? 1 : 0) | (blocked ? 2 : 0), src?.id || 0, o.dot ? 0 : o.hitFx || 0]);
   if (t.hp <= 0) kill(src, t);
+  else if (src && src !== t && !o.dot && !blocked && a > 0) flinch(t); // 방패 막기에 막힌 타격은 경직 없음
   return a;
 }
 function heal(t, v, src) {
@@ -263,7 +290,7 @@ function nearestTo(list, x, z, maxD) {
 // ───────── 스킬 실행 ─────────
 const specOf = (u, i) => { const s = u.kit.sk[i]; return s.stance ? s.stance[u.stance] : s; };
 function basicSpec(u) {
-  if (u.st.mech > 0) return { name: '기계 주먹', cd: 0.9, cast: 0.25, anim: 'punch', ops: [{ t: 'area', at: 'self', shape: 'cone', r: 3.6, ang: 110, dmg: 140, fx: [{ k: 'knock', d: 2 }] }] };
+  if (u.st.mech > 0) return { name: '기계 주먹', cd: 0.9, cast: 0.25, anim: 'punch', hitFx: 'engineer.mech', ops: [{ t: 'area', at: 'self', shape: 'cone', r: 3.6, ang: 110, dmg: 140, hitFx: 'engineer.mech', fx: [{ k: 'knock', d: 2 }] }] };
   return u.kit.basic;
 }
 function tryBasic(u, aim) {
@@ -349,7 +376,7 @@ function runOp(u, op, aim) {
       u.x = t.x + dx / d * 1.3; u.z = t.z + dz / d * 1.3; pushOut(u, urad(u));
       u.yaw = u.faceYaw = yawOf(t.x - u.x, t.z - u.z); u.faceT = 0.6;
       smoke(u.x, u.z, 0x6a4a9a);
-      if (op.exec) hurt(u, t, (t.maxHp - t.hp) * op.exec, { from: u });
+      if (op.exec) hurt(u, t, (t.maxHp - t.hp) * op.exec, { from: u, hitFx: op.hitFx });
       if (op.then) runOp(u, op.then, aimFor(u, t.x, t.z, t));
       break;
     }
@@ -402,7 +429,7 @@ function runOp(u, op, aim) {
 const SPELL = { id: 'blink', name: '점멸', key: 'Space', cd: 15, dist: 4.5 };
 function tryBlink(u, dx, dz) {
   // 12-05 PD: 점멸은 공격·스킬 시전·차징·돌진·도약 중에도 쓸 수 있다(이동 불가의 예외). 돌진·도약은 끊고 그 자리에서 점멸.
-  if (!u.alive || u.summon || (u.spellCd || 0) > 0 || u.st.stun > 0 || u.st.fear > 0 || (u.y > 0.05 && !u.leap) || u.st.burrow) return false;
+  if (!u.alive || u.summon || (u.spellCd || 0) > 0 || u.st.stun > 0 || u.st.fear > 0 || u.st.flinch > 0 || (u.y > 0.05 && !u.leap) || u.st.burrow) return false;
   const l = Math.hypot(dx, dz); if (l < 1e-4) return false; dx /= l; dz /= l;
   // 벽 너머로도 넘어가되, 도착 지점이 막혀 있으면 갈 수 있는 가장 먼 곳에 선다
   let tx = u.x, tz = u.z;
@@ -484,14 +511,14 @@ function stepProj(p, dt) {
 function onProjHit(p, v, ally) {
   const op = p.op, u = p.owner;
   if (ally) { heal(v, op.heal, u); ringFx(v.x, v.z, 1.3, 0x9aff8a, 0.5, 0.5); return; }
-  hurt(u, v, op.dmg, { from: { x: p.x - p.dx, z: p.z - p.dz }, col: u.kit.col?.glow });
+  hurt(u, v, op.dmg, { from: { x: p.x - p.dx, z: p.z - p.dz }, col: u.kit.col?.glow, hitFx: op.hitFx });
   applyFx(u, v, op.fx, { x: p.x - p.dx * 2, z: p.z - p.dz * 2 });
   if (op.stick) { const t = v; addFloat(t, '폭탄 부착', '#ff9a5a', 0.85); later(op.stick.delay, () => { spawnArea(u, op.stick, t.alive ? t.x : p.x, t.alive ? t.z : p.z, 0, 1); }); }
   if (op.chain) {
     let from = v; const done = new Set([v]);
     for (let i = 0; i < op.chain; i++) {
       const nx = nearestTo(foes(u).filter((w) => !done.has(w)), from.x, from.z, 7); if (!nx) break;
-      done.add(nx); beam(from, nx, u.kit.col?.glow ?? 0x9af0ff); hurt(u, nx, op.dmg * 0.7, { from }); applyFx(u, nx, op.fx, from); from = nx;
+      done.add(nx); beam(from, nx, u.kit.col?.glow ?? 0x9af0ff); hurt(u, nx, op.dmg * 0.7, { from, hitFx: op.hitFx }); applyFx(u, nx, op.fx, from); from = nx;
     }
   }
   if (op.bind) {
@@ -548,7 +575,7 @@ function resolveArea(a) {
   const u = a.owner, op = a.op;
   let targets = (op.heal ? allies(u) : foes(u)).filter((v) => inArea(a, v));
   if (op.single) targets = targets.sort((p, q) => Math.hypot(p.x - a.x, p.z - a.z) - Math.hypot(q.x - a.x, q.z - a.z)).slice(0, 1);
-  for (const v of targets) { if (op.dmg) hurt(u, v, op.dmg, { from: a, col: a.visualCol ?? u.kit.col?.glow }); applyFx(u, v, op.fx, a); }
+  for (const v of targets) { if (op.dmg) hurt(u, v, op.dmg, { from: a, col: a.visualCol ?? u.kit.col?.glow, hitFx: op.hitFx }); applyFx(u, v, op.fx, a); }
   // 연출
   const col = a.visualCol ?? u.kit.col?.glow ?? 0xffffff;
   FX.area(a, col);
@@ -681,7 +708,7 @@ function stepUnit(u, dt) {
     let stop = pushOut(u, urad(u));
     if (op.dmg != null && op.r) for (const v of foes(u)) {
       if (D.hit.has(v) || Math.hypot(v.x - u.x, v.z - u.z) > op.r + urad(v)) continue;
-      D.hit.add(v); hurt(u, v, op.dmg, { from: u }); applyFx(u, v, op.fx, { x: u.x - D.dx, z: u.z - D.dz });
+      D.hit.add(v); hurt(u, v, op.dmg, { from: u, hitFx: op.hitFx }); applyFx(u, v, op.fx, { x: u.x - D.dx, z: u.z - D.dz });
       if (op.stop) { stop = true; if (G.player === u || G.player === v) G.shake = Math.max(G.shake, 0.3); }
     }
     if (stop || D.rem <= 0) u.dash = null;
@@ -697,7 +724,7 @@ function stepUnit(u, dt) {
   if (u.st.fear > 0) { const dx = u.x - u.st.fearX, dz = u.z - u.st.fearZ, d = Math.hypot(dx, dz) || 1; wx = dx / d; wz = dz / d; }
   const mobile = u.st.stun <= 0 || !u.st.stun;
   // 12-05 PD: 공격·스킬 시전(예비 동작~후딜)과 차징 중에는 이동 불가. 돌진·도약은 스킬이 직접 움직인다.
-  const casting = !!u.act || !!u.charge;
+  const casting = !!u.act || !!u.charge || u.st.flinch > 0; // 피격 경직도 같은 방식으로 제자리
   const can = mobile && !(u.st.root > 0) && u.y <= 0.05 && !casting;
   if (casting && u.y <= 0.05) { u.vx = 0; u.vz = 0; }
   const sp = can ? speedOf(u) : 0, wl = Math.hypot(wx, wz);
@@ -968,6 +995,12 @@ function render(dt) {
     const enemyHidden = isHiddenFrom(u, p);
     const s = u.st.mech > 0 ? 1.5 : u.st.giant > 0 ? 1.35 : 1;
     u.scaleNow += ((u.kit.body?.s ?? 1) * s - u.scaleNow) * (1 - Math.exp(-dt * 8)); u.scale = u.scaleNow;
+    // 피격 모션 진행(경직 0.25초 + 회복 0.15초). 방장은 flinch()가, PvP 게스트는 받은 경직 상태로 시작한다.
+    if (u.st.flinch > 0 && u.flA == null) { u.flA = 0; u.vis = null; }
+    if (u.flA != null) { u.flA += dt; if (u.flA > FLINCH + 0.15 || !u.alive) u.flA = null; }
+    // 회복 구간(경직 끝~0.4초)에 움직이거나 새 동작을 시작하면 피격 모션을 바로 끝낸다(전신 재생이라 발이 미끄러지거나 새 공격이 가려지지 않게).
+    if (u.flA != null && !(u.st.flinch > 0) && (u.act || u.charge || u.dash || u.leap || Math.hypot(u.vx || 0, u.vz || 0) > 0.3)) u.flA = null;
+    const hitAct = u.flA != null ? { kind: 'hit', u: clamp(u.flA / (FLINCH + 0.15), 0, 1), hit: 0.3 } : null;
     if (u.rig) {
       const R = u.rig;
       R.root.visible = !enemyHidden && !(u.st.burrow > 0) && !(u.gone);
@@ -991,13 +1024,13 @@ function render(dt) {
       const actP = u.dash || u.leap ? null : vi ? { kind: vi.anim, t: vi.t, cast: vi.cast } : null;
       const lean = actP && vi.anim !== 'block' ? Math.exp(-(((vi.t - vi.cast) / 0.13) ** 2)) * 0.16 : 0;
       M.root.rotation.set((u.air && u.y > 0.2 ? -0.35 : 0) + lean, u.yaw, 0, 'YXZ'); M.root.scale.setScalar(u.scaleNow);
-      const actL = actP || (u.dash ? { kind: u.dash.back ? 'roll' : 'dash', u: clamp(1 - u.dash.rem / u.dash.op.dist, 0, 1), hit: 0.02 }
+      const actL = hitAct || actP || (u.dash ? { kind: u.dash.back ? 'roll' : 'dash', u: clamp(1 - u.dash.rem / u.dash.op.dist, 0, 1), hit: 0.02 }
         : u.leap ? { kind: 'leap', u: clamp(u.leap.t / u.leap.dur, 0, 1), hit: 0.02 } : null);
       const c = Math.cos(u.yaw), s = Math.sin(u.yaw), sp = Math.hypot(u.vx, u.vz) || 1;
       animateModel(M, {
         spd: Math.min(1, u.spd), moveF: (u.vx * s + u.vz * c) / sp, moveR: -(u.vx * c - u.vz * s) / sp, act: actL,
         hold: u.charge ? 'aim' : u.st.spin > 0 ? 'spin' : (u.st.block > 0 || u.st.counter > 0) ? 'block' : null,
-        air: u.air && u.y > 0.2, stun: u.st.stun > 0, dead: u.alive ? 0 : u.deadT, hit: u.hitT, time: G.time + u.id,
+        air: u.air && u.y > 0.2, stun: u.st.stun > 0, dead: u.alive ? 0 : u.deadT, hit: hitAct ? 0 : u.hitT, time: G.time + u.id,
       }, dt);
       const op = hidden ? 0.3 : u.st.ghost > 0 ? 0.45 : u.summon === 'clone' && p && u.team === p.team ? 0.75 : 1;
       setModelFx(M, u.hitT * u.hitT * 0.6, op, u.st.mech > 0 ? 0x5ad8ff : 0xffffff);
@@ -1034,6 +1067,7 @@ function render(dt) {
   for (const c of MAP.crystals) c.rotation.y += dt * 0.6;
   hud();
   FX.setViewport(renderer.domElement.height, camera.fov);
+  FX.setCamera(camera); // 12-06 Hit FX: 몸 중앙 FX가 몸에 가려지지 않게 카메라 쪽 표면으로 보이게 함(HIT_FX.md)
   FX.update(G, dt);
   renderer.render(scene, camera);
 }
@@ -1218,9 +1252,9 @@ const PVP = createPvp({
   makeUnit, pickIdx: () => pickIdx, firing: () => mouseDown,
   replayStart: (u, key, aim) => { const s = specFromKey(u, key); if (s && u.alive) startCast(u, s, aim, '', true); },
   replayFire: (u, aim, key) => { const s = specFromKey(u, key); if (s && u.alive) for (const op of s.ops) runOp(u, op, aim); },
-  showHit: (t, a, flags, src) => {
+  showHit: (t, a, flags, src, hitFx) => {
     addFloat(t, String(a), flags & 1 ? '#bfe6ff' : (src?.isPlayer ? '#ffffff' : t.isPlayer ? '#ff6a5a' : '#ffd28a'), a >= 60 ? 1.15 : 0.9);
-    FX.hit(t, a, src?.kit?.col?.glow ?? 0xfff2c0, a >= 60, src || t, { absorbed: !!(flags & 1), blocked: !!(flags & 2) }); t.hitT = 1;
+    playHitFx(t, hitFx || null, a, src?.kit?.col?.glow ?? 0xfff2c0, a >= 60, src || t, { absorbed: !!(flags & 1), blocked: !!(flags & 2) }); t.hitT = 1;
     if ((src?.isPlayer || t.isPlayer) && a >= 60) G.shake = Math.max(G.shake, t.isPlayer ? 0.35 : 0.18);
   },
   showHeal: (t, v) => addFloat(t, '+' + v, '#8affa0', 0.9),

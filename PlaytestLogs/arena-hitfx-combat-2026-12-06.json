@@ -1,0 +1,881 @@
+{
+  "status": "PASS",
+  "scope": "actual game20-character skill calls and10 restarts; id/center log, no simulation edits; remote2-player PvP remains Claude verification",
+  "results": [
+    "사냥꾼 ok 622/1500/1400/1650/1300",
+    "돌격병 ok 915/1300/1050/1150/1250",
+    "파쇄자 ok 1200/1700/1050/1150/1150",
+    "수호자 ok 1505/1500/1050/1100/1250",
+    "궁수 ok 1008/1230/830/1135/1650",
+    "그림자 ok 1150/1150/1300/1250/1150",
+    "포병 ok 1480/1050/1120/1350/1300",
+    "사슬술사 ok 1315/1300/1650/1050/1150",
+    "거인 ok 860/1150/1050/1400/1100",
+    "무희 ok 1500/1400/1350/1250/1100",
+    "중력술사 ok 1400/1000/1100/1100/1300",
+    "기관사 ok 430/1050/1500/1100/1100",
+    "원소술사 ok 1105/1025/1275/1225/1050",
+    "사신 ok 1150/1250/1400/1050/1050",
+    "방패병 ok 875/1400/2000/1350/1150",
+    "치유사 ok 1040/1650/1050/1100/1350",
+    "폭탄마 ok 730/1350/1650/800/1100",
+    "창술사 ok 1240/1100/1400/1650/1150",
+    "환영술사 ok 717/1300/1150/1058/1050",
+    "지맥술사 ok 1700/1150/1500/1150/1050"
+  ],
+  "hits": [
+    {
+      "id": "hunter.q",
+      "kit": "gravitist",
+      "y": 1.14,
+      "s": 1,
+      "d": 5.66
+    },
+    {
+      "id": "hunter.f",
+      "kit": "gravitist",
+      "y": 1.14,
+      "s": 1,
+      "d": 7.4
+    },
+    {
+      "id": "hunter.r",
+      "kit": "gravitist",
+      "y": 1.14,
+      "s": 1,
+      "d": 7.4
+    },
+    {
+      "id": "hunter.basic",
+      "kit": "gravitist",
+      "y": 1.14,
+      "s": 1,
+      "d": 7.4
+    },
+    {
+      "id": "vanguard.e",
+      "kit": "gunner",
+      "y": 1.17,
+      "s": 1,
+      "d": 5.64
+    },
+    {
+      "id": "vanguard.r",
+      "kit": "gunner",
+      "y": 1.17,
+      "s": 1,
+      "d": 5.64
+    },
+    {
+      "id": "vanguard.basic",
+      "kit": "gunner",
+      "y": 1.17,
+      "s": 1,
+      "d": 5.64
+    },
+    {
+      "id": "breaker.r",
+      "kit": "warden",
+      "y": 1.15,
+      "s": 1,
+      "d": 5.66
+    },
+    {
+      "id": "warden.basic",
+      "kit": "shieldbearer",
+      "y": 1.17,
+      "s": 1.03,
+      "d": 6.52
+    },
+    {
+      "id": "archer.q",
+      "kit": "lancer",
+      "y": 1.15,
+      "s": 1.02,
+      "d": 5.64
+    },
+    {
+      "id": "archer.e",
+      "kit": "lancer",
+      "y": 1.15,
+      "s": 1.02,
+      "d": 5.64
+    },
+    {
+      "id": "archer.e",
+      "kit": "lancer",
+      "y": 1.15,
+      "s": 1.02,
+      "d": 5.64
+    },
+    {
+      "id": "archer.e",
+      "kit": "lancer",
+      "y": 1.15,
+      "s": 1.02,
+      "d": 5.64
+    },
+    {
+      "id": "archer.r",
+      "kit": "lancer",
+      "y": 1.15,
+      "s": 1.02,
+      "d": 5.64
+    },
+    {
+      "id": "archer.r",
+      "kit": "breaker",
+      "y": 1.17,
+      "s": 1.02,
+      "d": 8.94
+    },
+    {
+      "id": "archer.r",
+      "kit": "shade",
+      "y": 1.13,
+      "s": 0.97,
+      "d": 9
+    },
+    {
+      "id": "archer.r",
+      "kit": "engineer",
+      "y": 1.14,
+      "s": 0.95,
+      "d": 10.19
+    },
+    {
+      "id": "archer.basic",
+      "kit": "lancer",
+      "y": 1.15,
+      "s": 1.02,
+      "d": 5.64
+    },
+    {
+      "id": "gunner.q",
+      "kit": "colossus",
+      "y": 1.17,
+      "s": 1.2,
+      "d": 5.64
+    },
+    {
+      "id": "gunner.f",
+      "kit": "colossus",
+      "y": 1.17,
+      "s": 1.2,
+      "d": 5.64
+    },
+    {
+      "id": "gunner.r",
+      "kit": "colossus",
+      "y": 1.17,
+      "s": 1.2,
+      "d": 10.94
+    },
+    {
+      "id": "gunner.r",
+      "kit": "binder",
+      "y": 1.17,
+      "s": 1,
+      "d": 9
+    },
+    {
+      "id": "gunner.r",
+      "kit": "colossus",
+      "y": 1.17,
+      "s": 1.2,
+      "d": 10.94
+    },
+    {
+      "id": "gunner.r",
+      "kit": "colossus",
+      "y": 1.17,
+      "s": 1.2,
+      "d": 10.94
+    },
+    {
+      "id": "gunner.r",
+      "kit": "colossus",
+      "y": 1.17,
+      "s": 1.2,
+      "d": 10.94
+    },
+    {
+      "id": "binder.q",
+      "kit": "breaker",
+      "y": 1.17,
+      "s": 1.02,
+      "d": 5.64
+    },
+    {
+      "id": "binder.e",
+      "kit": "breaker",
+      "y": 1.17,
+      "s": 1.02,
+      "d": 6.49
+    },
+    {
+      "id": "binder.e",
+      "kit": "engineer",
+      "y": 1.14,
+      "s": 0.95,
+      "d": 7.12
+    },
+    {
+      "id": "binder.r",
+      "kit": "breaker",
+      "y": 1.17,
+      "s": 1.02,
+      "d": 3.69
+    },
+    {
+      "id": "binder.basic",
+      "kit": "breaker",
+      "y": 1.17,
+      "s": 1.02,
+      "d": 8.5
+    },
+    {
+      "id": "colossus.r",
+      "kit": "shade",
+      "y": 1.13,
+      "s": 0.97,
+      "d": 5.66
+    },
+    {
+      "id": "colossus.basic",
+      "kit": "shade",
+      "y": 1.13,
+      "s": 0.97,
+      "d": 7.18
+    },
+    {
+      "id": "dancer.f",
+      "kit": "breaker",
+      "y": 1.17,
+      "s": 1.02,
+      "d": 5.64
+    },
+    {
+      "id": "gravitist.q",
+      "kit": "vanguard",
+      "y": 1.16,
+      "s": 1.05,
+      "d": 5.64
+    },
+    {
+      "id": "gravitist.q",
+      "kit": "vanguard",
+      "y": 1.16,
+      "s": 1.05,
+      "d": 5.64
+    },
+    {
+      "id": "gravitist.f",
+      "kit": "vanguard",
+      "y": 1.16,
+      "s": 1.05,
+      "d": 4.23
+    },
+    {
+      "id": "gravitist.basic",
+      "kit": "vanguard",
+      "y": 1.16,
+      "s": 1.05,
+      "d": 3.54
+    },
+    {
+      "id": "engineer.q",
+      "kit": "warden",
+      "y": 1.15,
+      "s": 1,
+      "d": 5.66
+    },
+    {
+      "id": "engineer.q",
+      "kit": "warden",
+      "y": 1.15,
+      "s": 1,
+      "d": 5.66
+    },
+    {
+      "id": "engineer.q",
+      "kit": "warden",
+      "y": 1.15,
+      "s": 1,
+      "d": 5.66
+    },
+    {
+      "id": "engineer.q",
+      "kit": "warden",
+      "y": 1.15,
+      "s": 1,
+      "d": 5.66
+    },
+    {
+      "id": "engineer.q",
+      "kit": "warden",
+      "y": 1.15,
+      "s": 1,
+      "d": 5.66
+    },
+    {
+      "id": "engineer.q",
+      "kit": "warden",
+      "y": 1.15,
+      "s": 1,
+      "d": 5.66
+    },
+    {
+      "id": "engineer.q",
+      "kit": "warden",
+      "y": 1.15,
+      "s": 1,
+      "d": 5.66
+    },
+    {
+      "id": "engineer.q",
+      "kit": "warden",
+      "y": 1.15,
+      "s": 1,
+      "d": 5.66
+    },
+    {
+      "id": "engineer.q",
+      "kit": "warden",
+      "y": 1.15,
+      "s": 1,
+      "d": 5.66
+    },
+    {
+      "id": "engineer.q",
+      "kit": "warden",
+      "y": 1.15,
+      "s": 1,
+      "d": 5.66
+    },
+    {
+      "id": "engineer.f",
+      "kit": "warden",
+      "y": 1.15,
+      "s": 1,
+      "d": 5.66
+    },
+    {
+      "id": "engineer.f",
+      "kit": "healer",
+      "y": 1.14,
+      "s": 0.97,
+      "d": 11.42
+    },
+    {
+      "id": "engineer.f",
+      "kit": "archer",
+      "y": 1.13,
+      "s": 0.98,
+      "d": 8.96
+    },
+    {
+      "id": "engineer.q",
+      "kit": "warden",
+      "y": 1.15,
+      "s": 1,
+      "d": 5.66
+    },
+    {
+      "id": "engineer.q",
+      "kit": "warden",
+      "y": 1.15,
+      "s": 1,
+      "d": 5.66
+    },
+    {
+      "id": "engineer.q",
+      "kit": "warden",
+      "y": 1.15,
+      "s": 1,
+      "d": 5.66
+    },
+    {
+      "id": "engineer.q",
+      "kit": "warden",
+      "y": 1.15,
+      "s": 1,
+      "d": 5.66
+    },
+    {
+      "id": "engineer.q",
+      "kit": "warden",
+      "y": 1.15,
+      "s": 1,
+      "d": 5.66
+    },
+    {
+      "id": "engineer.q",
+      "kit": "warden",
+      "y": 1.15,
+      "s": 1,
+      "d": 5.66
+    },
+    {
+      "id": "engineer.q",
+      "kit": "warden",
+      "y": 1.15,
+      "s": 1,
+      "d": 5.66
+    },
+    {
+      "id": "engineer.q",
+      "kit": "warden",
+      "y": 1.15,
+      "s": 1,
+      "d": 5.66
+    },
+    {
+      "id": "engineer.q",
+      "kit": "warden",
+      "y": 1.15,
+      "s": 1,
+      "d": 5.66
+    },
+    {
+      "id": "engineer.q",
+      "kit": "warden",
+      "y": 1.15,
+      "s": 1,
+      "d": 5.66
+    },
+    {
+      "id": "engineer.q",
+      "kit": "warden",
+      "y": 1.15,
+      "s": 1,
+      "d": 5.66
+    },
+    {
+      "id": "engineer.q",
+      "kit": "warden",
+      "y": 1.15,
+      "s": 1,
+      "d": 5.66
+    },
+    {
+      "id": "elementalist.e.fire",
+      "kit": "engineer",
+      "y": 1.14,
+      "s": 0.95,
+      "d": 5.66
+    },
+    {
+      "id": "elementalist.basic",
+      "kit": "engineer",
+      "y": 1.14,
+      "s": 0.95,
+      "d": 5.66
+    },
+    {
+      "id": "reaper.e",
+      "kit": "gunner",
+      "y": 1.17,
+      "s": 1,
+      "d": 5.64
+    },
+    {
+      "id": "shieldbearer.e",
+      "kit": "shade",
+      "y": 1.13,
+      "s": 0.97,
+      "d": 5.66
+    },
+    {
+      "id": "shieldbearer.e",
+      "kit": "warden",
+      "y": 1.15,
+      "s": 1,
+      "d": 8.94
+    },
+    {
+      "id": "shieldbearer.r",
+      "kit": "shade",
+      "y": 1.13,
+      "s": 0.97,
+      "d": 5.66
+    },
+    {
+      "id": "shieldbearer.basic",
+      "kit": "shade",
+      "y": 1.13,
+      "s": 0.97,
+      "d": 5.66
+    },
+    {
+      "id": "healer.q",
+      "kit": "elementalist",
+      "y": 1.13,
+      "s": 1,
+      "d": 5.66
+    },
+    {
+      "id": "healer.basic",
+      "kit": "elementalist",
+      "y": 1.13,
+      "s": 1,
+      "d": 5.66
+    },
+    {
+      "id": "bomber.q",
+      "kit": "gunner",
+      "y": 1.17,
+      "s": 1,
+      "d": 5.64
+    },
+    {
+      "id": "bomber.q",
+      "kit": "gunner",
+      "y": 1.17,
+      "s": 1,
+      "d": 5.64
+    },
+    {
+      "id": "bomber.f",
+      "kit": "gunner",
+      "y": 1.17,
+      "s": 1,
+      "d": 8.82
+    },
+    {
+      "id": "bomber.f",
+      "kit": "gunner",
+      "y": 1.17,
+      "s": 1,
+      "d": 8.82
+    },
+    {
+      "id": "bomber.basic",
+      "kit": "gunner",
+      "y": 1.17,
+      "s": 1,
+      "d": 8.82
+    },
+    {
+      "id": "bomber.r",
+      "kit": "gunner",
+      "y": 1.17,
+      "s": 1,
+      "d": 8.82
+    },
+    {
+      "id": "bomber.r",
+      "kit": "vanguard",
+      "y": 1.16,
+      "s": 1.05,
+      "d": 8.92
+    },
+    {
+      "id": "bomber.r",
+      "kit": "colossus",
+      "y": 1.17,
+      "s": 1.2,
+      "d": 9
+    },
+    {
+      "id": "bomber.r",
+      "kit": "hunter",
+      "y": 1.17,
+      "s": 1,
+      "d": 10.61
+    },
+    {
+      "id": "lancer.r",
+      "kit": "vanguard",
+      "y": 1.16,
+      "s": 1.05,
+      "d": 5.64
+    },
+    {
+      "id": "lancer.basic",
+      "kit": "vanguard",
+      "y": 1.16,
+      "s": 1.05,
+      "d": 12.44
+    },
+    {
+      "id": "illusionist.basic",
+      "kit": "gunner",
+      "y": 1.17,
+      "s": 1,
+      "d": 5.64
+    },
+    {
+      "id": "illusionist.basic",
+      "kit": "gunner",
+      "y": 1.17,
+      "s": 1,
+      "d": 5.64
+    },
+    {
+      "id": "illusionist.basic",
+      "kit": "gunner",
+      "y": 1.17,
+      "s": 1,
+      "d": 5.64
+    },
+    {
+      "id": "illusionist.basic",
+      "kit": "gunner",
+      "y": 1.17,
+      "s": 1,
+      "d": 5.64
+    },
+    {
+      "id": "illusionist.basic",
+      "kit": "gunner",
+      "y": 1.17,
+      "s": 1,
+      "d": 5.64
+    },
+    {
+      "id": "illusionist.basic",
+      "kit": "gunner",
+      "y": 1.17,
+      "s": 1,
+      "d": 5.64
+    },
+    {
+      "id": "illusionist.basic",
+      "kit": "dancer",
+      "y": 1.13,
+      "s": 0.97,
+      "d": 9
+    },
+    {
+      "id": "illusionist.basic",
+      "kit": "gunner",
+      "y": 1.17,
+      "s": 1,
+      "d": 5.64
+    },
+    {
+      "id": "illusionist.basic",
+      "kit": "gunner",
+      "y": 1.17,
+      "s": 1,
+      "d": 5.64
+    },
+    {
+      "id": "illusionist.basic",
+      "kit": "shade",
+      "y": 1.13,
+      "s": 0.97,
+      "d": 13.01
+    },
+    {
+      "id": "illusionist.basic",
+      "kit": "gunner",
+      "y": 1.17,
+      "s": 1,
+      "d": 5.64
+    },
+    {
+      "id": "illusionist.basic",
+      "kit": "gunner",
+      "y": 1.17,
+      "s": 1,
+      "d": 5.64
+    },
+    {
+      "id": "illusionist.basic",
+      "kit": "gunner",
+      "y": 1.17,
+      "s": 1,
+      "d": 5.64
+    },
+    {
+      "id": "illusionist.basic",
+      "kit": "gunner",
+      "y": 1.17,
+      "s": 1,
+      "d": 5.64
+    },
+    {
+      "id": "illusionist.basic",
+      "kit": "shade",
+      "y": 1.13,
+      "s": 0.97,
+      "d": 10.77
+    },
+    {
+      "id": "illusionist.basic",
+      "kit": "gunner",
+      "y": 1.17,
+      "s": 1,
+      "d": 5.64
+    },
+    {
+      "id": "illusionist.basic",
+      "kit": "gunner",
+      "y": 1.17,
+      "s": 1,
+      "d": 5.64
+    },
+    {
+      "id": "geomancer.q",
+      "kit": "vanguard",
+      "y": 1.16,
+      "s": 1.05,
+      "d": 5.64
+    }
+  ],
+  "eventsDelta": {
+    "calls": 99,
+    "known": 99,
+    "fallback": 0
+  },
+  "records": [
+    {
+      "iteration": 1,
+      "active": {
+        "textures": 375,
+        "geometries": 297,
+        "programs": 18
+      },
+      "clean": {
+        "textures": 322,
+        "geometries": 297,
+        "programs": 16,
+        "objects": 1
+      }
+    },
+    {
+      "iteration": 2,
+      "active": {
+        "textures": 375,
+        "geometries": 297,
+        "programs": 18
+      },
+      "clean": {
+        "textures": 322,
+        "geometries": 297,
+        "programs": 16,
+        "objects": 1
+      }
+    },
+    {
+      "iteration": 3,
+      "active": {
+        "textures": 376,
+        "geometries": 297,
+        "programs": 18
+      },
+      "clean": {
+        "textures": 322,
+        "geometries": 297,
+        "programs": 16,
+        "objects": 1
+      }
+    },
+    {
+      "iteration": 4,
+      "active": {
+        "textures": 376,
+        "geometries": 297,
+        "programs": 18
+      },
+      "clean": {
+        "textures": 322,
+        "geometries": 297,
+        "programs": 16,
+        "objects": 1
+      }
+    },
+    {
+      "iteration": 5,
+      "active": {
+        "textures": 374,
+        "geometries": 297,
+        "programs": 18
+      },
+      "clean": {
+        "textures": 322,
+        "geometries": 297,
+        "programs": 16,
+        "objects": 1
+      }
+    },
+    {
+      "iteration": 6,
+      "active": {
+        "textures": 375,
+        "geometries": 297,
+        "programs": 18
+      },
+      "clean": {
+        "textures": 322,
+        "geometries": 297,
+        "programs": 16,
+        "objects": 1
+      }
+    },
+    {
+      "iteration": 7,
+      "active": {
+        "textures": 376,
+        "geometries": 297,
+        "programs": 18
+      },
+      "clean": {
+        "textures": 322,
+        "geometries": 297,
+        "programs": 16,
+        "objects": 1
+      }
+    },
+    {
+      "iteration": 8,
+      "active": {
+        "textures": 375,
+        "geometries": 297,
+        "programs": 18
+      },
+      "clean": {
+        "textures": 322,
+        "geometries": 297,
+        "programs": 16,
+        "objects": 1
+      }
+    },
+    {
+      "iteration": 9,
+      "active": {
+        "textures": 376,
+        "geometries": 297,
+        "programs": 18
+      },
+      "clean": {
+        "textures": 322,
+        "geometries": 297,
+        "programs": 16,
+        "objects": 1
+      }
+    },
+    {
+      "iteration": 10,
+      "active": {
+        "textures": 376,
+        "geometries": 297,
+        "programs": 18
+      },
+      "clean": {
+        "textures": 322,
+        "geometries": 297,
+        "programs": 16,
+        "objects": 1
+      }
+    }
+  ],
+  "growth": {
+    "textures": 0,
+    "geometries": 0,
+    "programs": 0
+  },
+  "errors": []
+}

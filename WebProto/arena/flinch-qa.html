@@ -1,0 +1,43 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><title>피격 모션·공격 연속성 검사</title>
+<style>body{background:#15202b;color:#e1e8ef;font:15px system-ui;margin:32px}pre{white-space:pre-wrap}button{padding:12px}</style>
+<h1>피격 모션·공격 연속성 검사</h1><p>전달 GLB를 새로 읽고 19개 클립, 대기 복귀·발 고정·피격 반동·양손 접촉과 창/낫 공격의 손 이동을 검사합니다.</p>
+<button id="run">검사</button><pre id="status">준비</pre><details><summary>상세 결과</summary><pre id="result"></pre></details>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';import{GLTFLoader}from'three/addons/loaders/GLTFLoader.js';import{applyHandContact,restoreHandContact,resetHandContact}from'./assets/realistic/hand-contact-ik.js';
+const $=id=>document.getElementById(id),assert=(ok,m)=>{if(!ok)throw Error(m)},V=()=>new THREE.Vector3(),position=o=>o.getWorldPosition(V()),errors=[];
+addEventListener('error',e=>errors.push(String(e.message)));addEventListener('unhandledrejection',e=>errors.push(String(e.reason)));
+async function run(){const results=[];$('run').disabled=true;try{
+ const manifest=await(await fetch('./assets/realistic/manifest.json')).json(),ids=new URLSearchParams(location.search).get('ids')?.split(',')||manifest.characters.map(r=>r.id);
+ for(const id of ids){$('status').textContent='검사 중: '+id;await new Promise(requestAnimationFrame);const meta=await(await fetch('./assets/realistic/'+id+'-report.json')).json(),g=await new GLTFLoader().loadAsync('./assets/realistic/'+id+'.glb'),root=g.scene,mixer=new THREE.AnimationMixer(root),flinch=g.animations.find(c=>c.name==='Realistic_Hit_Flinch'),idle=g.animations.find(c=>c.name==='Realistic_'+meta.flinch.clip.baselineIdle),bones=[];
+  root.traverse(o=>{if(o.isBone)bones.push(o)});assert(bones.length===53&&g.animations.length===19,id+': rig/clip contract');assert(Math.abs(flinch.duration-.4)<1e-5,id+': duration');
+  const pose=(clip,t,ik=false)=>{restoreHandContact(root);mixer.stopAllAction();const action=mixer.clipAction(clip).reset().setLoop(THREE.LoopOnce,1);action.clampWhenFinished=true;action.play();mixer.setTime(t);root.updateMatrixWorld(true);if(ik)applyHandContact(root,{id,clip:clip.name,delta:1/240});root.updateMatrixWorld(true);};
+  pose(idle,0);const base=bones.map(b=>({p:b.position.clone(),q:b.quaternion.clone().normalize(),s:b.scale.clone()}));
+  let endpointPositionM=0,endpointAngleRadians=0;for(const t of [0,flinch.duration]){pose(flinch,t);bones.forEach((b,i)=>{endpointPositionM=Math.max(endpointPositionM,b.position.distanceTo(base[i].p));endpointAngleRadians=Math.max(endpointAngleRadians,b.quaternion.clone().normalize().angleTo(base[i].q));});}
+  assert(endpointPositionM<.0001&&endpointAngleRadians<.001,id+': endpoint idle mismatch');
+  const feet=['foot_l','foot_r','ball_l','ball_r'].map(n=>root.getObjectByName(n)).filter(Boolean);assert(feet.length>=2,id+': foot nodes');pose(flinch,0);const initialFeet=feet.map(position),head=root.getObjectByName('head'),head0=position(head),pelvis=root.getObjectByName('pelvis'),rootBone=root.getObjectByName('Root'),pelvis0=position(pelvis),root0=position(rootBone);let footDriftM=0,horizontalDriftM=0,maxHeadM=0,peak=0,contactM=0;
+  resetHandContact(root);for(let k=0;k<=96;k++){pose(flinch,k/240,true);feet.forEach((b,i)=>footDriftM=Math.max(footDriftM,position(b).distanceTo(initialFeet[i])));for(const[b,p]of[[pelvis,pelvis0],[rootBone,root0]]){const a=position(b);horizontalDriftM=Math.max(horizontalDriftM,Math.hypot(a.x-p.x,a.z-p.z));}const d=position(head).distanceTo(head0);if(d>maxHeadM){maxHeadM=d;peak=k/96;}if(meta.grip.twoHand)contactM=Math.max(contactM,position(root.getObjectByName('Grip_support')).distanceTo(position(root.getObjectByName('Grip_supportPalm'))));}
+  assert(footDriftM<.0001&&horizontalDriftM<.0001,id+': grounded pose drift');assert(maxHeadM>.025&&peak>=.25&&peak<=.36,id+': unreadable/mistimed recoil '+maxHeadM+'/'+peak);assert(contactM<.002,id+': two-hand flinch contact');
+  const trajectoryScan=[];
+  if(meta.grip.twoHand){for(const name of ['Idle_Loop','Sword_Idle','Sword_Attack','Pistol_Aim_Neutral','Pistol_Shoot','Pistol_Reload','Walk_Loop','Jog_Fwd_Loop','Sprint_Loop']){
+   const clip=g.animations.find(c=>c.name==='Realistic_'+name),hand=root.getObjectByName('hand_r'),raw=[],live=[];resetHandContact(root);
+   for(let k=0;k<=Math.floor(clip.duration*240);k++){pose(clip,k/240);raw.push(position(hand));applyHandContact(root,{id,clip:clip.name,delta:1/240});live.push(position(hand));}
+   const analyze=points=>{const steps=points.slice(1).map((p,i)=>p.distanceTo(points[i])),suspects=[];for(let i=0;i<steps.length;i++){const near=steps.slice(Math.max(0,i-5),Math.min(steps.length,i+6)).filter((_,j)=>j!==i-Math.max(0,i-5)).sort((a,b)=>a-b),median=near[Math.floor(near.length/2)]||0;if(steps[i]>.01&&steps[i]>5*Math.max(.001,median))suspects.push({atSeconds:(i+1)/240,stepM:steps[i],neighborMedianM:median,ratio:steps[i]/Math.max(.001,median)});}return{maxStepM:Math.max(...steps),suspects};};
+   trajectoryScan.push({clip:name,hz:240,raw:analyze(raw),ik:analyze(live)});
+  }}
+  const attack=[];if(['lancer','reaper'].includes(id)){
+   const clip=g.animations.find(c=>c.name==='Realistic_Sword_Attack'),hand=root.getObjectByName('hand_r'),shaftMeta=meta.grip.attachments.find(a=>a.label==='primary');
+   for(const hz of [240,60,480])for(const ik of [false,true]){resetHandContact(root);let previous,maxStepM=0,atSeconds=0,minShaftHeadM=100;
+    for(let k=0;k<=Math.floor(clip.duration*hz);k++){pose(clip,k/hz,ik);const now=position(hand);if(previous){const d=now.distanceTo(previous);if(d>maxStepM){maxStepM=d;atSeconds=k/hz;}}previous=now;
+     const headCenter=new THREE.Vector3(...meta.attackSnapRepair.headLocalMidpoint).applyMatrix4(root.getObjectByName('head').matrixWorld),axis=new THREE.Vector3(...shaftMeta.handLocalAxis).transformDirection(hand.matrixWorld),offset=headCenter.sub(position(root.getObjectByName('Grip_primary')));minShaftHeadM=Math.min(minShaftHeadM,offset.addScaledVector(axis,-offset.dot(axis)).length());
+    }
+    assert(hz!==240||maxStepM<.06,id+': remaining one-tick attack snap '+maxStepM);assert(hz!==240||minShaftHeadM>=.195,id+': authored head clearance regressed '+minShaftHeadM);attack.push({hz,ik,maxStepM,atSeconds,minShaftHeadM});
+   }
+  }
+  results.push({id,sha256:meta.sha256,clipCount:19,duration:flinch.duration,baseline:idle.name,endpointPositionM,endpointAngleRadians,footDriftM,horizontalDriftM,maxHeadM,peakNormalized:peak,maxContactM:contactM,attack,trajectoryScan});
+  resetHandContact(root);mixer.stopAllAction();mixer.uncacheRoot(root);const skeletons=new Set();root.traverse(o=>{if(o.isSkinnedMesh){skeletons.add(o.skeleton);o.geometry.dispose();for(const m of Array.isArray(o.material)?o.material:[o.material]){for(const v of Object.values(m))if(v?.isTexture)v.dispose();m.dispose();}}});for(const s of skeletons)s.dispose();
+ }
+ const report={status:'PASS',scope:'actual GLB+art adapter, full frontal flinch at240Hz: idle endpoints/feet/root-pelvis/head recoil/contact; repaired attacks raw and IK at240/60/480Hz including head-shaft clearance; gameplay mixing remains Claude QA',count:results.length,errors,results};$('result').textContent=JSON.stringify(report,null,2);await fetch('/flinch-report',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(report)});$('status').textContent='PASS '+results.length+'종';
+ }catch(error){$('status').textContent='FAIL '+error;$('result').textContent=JSON.stringify({status:'FAIL',error:String(error),errors,results},null,2);}finally{$('run').disabled=false;}}
+$('run').onclick=run;if(new URLSearchParams(location.search).has('auto'))run();
+</script></html>

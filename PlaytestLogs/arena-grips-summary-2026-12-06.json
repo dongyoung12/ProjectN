@@ -1,0 +1,696 @@
+{
+  "date": "2026-12-06",
+  "status": "PASS",
+  "scope": "20 delivered GLBs PLUS mandatory hand-contact-ik.js art adapter, 360 clips, skin/rig/socket/live hand contact/wrist/bend-plane and independent WebGL lifetime; gameplay mixing and publication are Claude responsibilities",
+  "count": 20,
+  "clipCount": 360,
+  "totalMiB": 106.63040924072266,
+  "worstKeyM": 0.0000010029282885808409,
+  "worstBetweenKeysM": 9.920109675933153e-7,
+  "rawWorstBetweenKeysM": 0.08870907690271763,
+  "adapterSha256": "5dc0e77170840ca899648a01ef676eaf8eec96e29d95d0672266c4bb419975dd",
+  "wristGateDegrees": 125,
+  "bendPlaneFlipGateDegrees": 60,
+  "runtimeApplication": {
+    "requestedToClaude": true,
+    "acknowledged": true,
+    "applied": false,
+    "published": false,
+    "date": "2026-12-06",
+    "review": "2 rounds; latest restore/weight/apply code directly reviewed; no remaining critical hookup issue reported",
+    "nextOwner": "Claude main session",
+    "requiredOrder": "restoreHandContact -> controller.update -> applyHandContact(full/upper M.acts weights) -> render",
+    "followup": [
+      "mixed contact/wrist/palm direction",
+      "primary-hand PEAK after art adapter",
+      "8 actors CPU, 10 restarts, 4v4/PvP",
+      "reupload all20 GLBs to artifact /_blob/, update realistic.js IDs, republish"
+    ]
+  },
+  "limitations": [
+    "Bare GLBs can lose contact between baked keys: art adapter is mandatory even without game crossfades",
+    "Game animation crossfades/layers require Claude contact IK validation",
+    "Pistol clips remain bow/bomb visual substitutes",
+    "Shield Roll floor penetration and extreme garment/equipment intersections remain follow-up triage findings, not full surface-collision signoff"
+  ],
+  "results": [
+    {
+      "id": "hunter",
+      "sha256": "26d577a7eba740f06d5a46b28d329a04576584dad14c9f847b63400edfe0ac76",
+      "bytes": 7358356,
+      "triangles": 37867,
+      "frameRate": 240,
+      "twoHand": true,
+      "attachmentVertices": 832,
+      "status": "PASS",
+      "runtime": "three.js 0.170.0",
+      "maxKeyM": 7.444996611704843e-7,
+      "maxBetweenKeysM": 7.067794010131512e-7,
+      "maxWristDegrees": 114.99991761369955,
+      "rawMaxKeyM": 0.000003778755140769229,
+      "rawMaxBetweenKeysM": 0.007974883637043002,
+      "maxPrimaryIKShiftM": 0.0007915236927739427,
+      "requiresArtAdapter": true,
+      "adapterSha256": "5dc0e77170840ca899648a01ef676eaf8eec96e29d95d0672266c4bb419975dd",
+      "weightedApi": {
+        "status": "PASS",
+        "cases": [
+          {
+            "contactWeight": 0,
+            "afterM": null
+          },
+          {
+            "contactWeight": 0.5,
+            "afterM": 0.013666596290220791
+          },
+          {
+            "contactWeight": 1,
+            "afterM": 1.844039093832306e-7
+          },
+          {
+            "contactWeight": 1,
+            "carryWeight": 0,
+            "transformed": true,
+            "afterM": 2.2138019488941876e-8
+          },
+          {
+            "contactWeight": 1,
+            "carryWeight": 0.5,
+            "transformed": true,
+            "afterM": 9.843209326640605e-8
+          },
+          {
+            "contactWeight": 1,
+            "carryWeight": 1,
+            "transformed": true,
+            "afterM": 1.816450789232575e-7
+          }
+        ]
+      },
+      "maxBendPlaneStepDegrees": 3.903387256320149
+    },
+    {
+      "id": "vanguard",
+      "sha256": "6fc748bca9d5c3bbb52c49b7b0d85c09b7ee453f6fc6424599c1cd4be1fd2b17",
+      "bytes": 4463620,
+      "triangles": 32084,
+      "frameRate": 240,
+      "twoHand": true,
+      "attachmentVertices": 418,
+      "status": "PASS",
+      "runtime": "three.js 0.170.0",
+      "maxKeyM": 9.050944794460813e-7,
+      "maxBetweenKeysM": 8.785388369101036e-7,
+      "maxWristDegrees": 110.17672580953766,
+      "rawMaxKeyM": 0.000004950830945098527,
+      "rawMaxBetweenKeysM": 0.08016026034940221,
+      "maxPrimaryIKShiftM": 0.07625134590693684,
+      "requiresArtAdapter": true,
+      "adapterSha256": "5dc0e77170840ca899648a01ef676eaf8eec96e29d95d0672266c4bb419975dd",
+      "weightedApi": {
+        "status": "PASS",
+        "cases": [
+          {
+            "contactWeight": 0,
+            "afterM": null
+          },
+          {
+            "contactWeight": 0.5,
+            "afterM": 0.0375725122849417
+          },
+          {
+            "contactWeight": 1,
+            "afterM": 2.2032799363353193e-7
+          },
+          {
+            "contactWeight": 1,
+            "carryWeight": 0,
+            "transformed": true,
+            "afterM": 1.5356625587638887e-7
+          },
+          {
+            "contactWeight": 1,
+            "carryWeight": 0.5,
+            "transformed": true,
+            "afterM": 1.1519720482105919e-7
+          },
+          {
+            "contactWeight": 1,
+            "carryWeight": 1,
+            "transformed": true,
+            "afterM": 1.8897454092214381e-7
+          }
+        ]
+      },
+      "maxBendPlaneStepDegrees": 3.539486504603466
+    },
+    {
+      "id": "breaker",
+      "sha256": "c9d522a045daa7460f0ccf044979413fbb2d261675e114317ee3229d5d4180db",
+      "bytes": 6691320,
+      "triangles": 28931,
+      "frameRate": 240,
+      "twoHand": true,
+      "attachmentVertices": 732,
+      "status": "PASS",
+      "runtime": "three.js 0.170.0",
+      "maxKeyM": 6.647712819953954e-7,
+      "maxBetweenKeysM": 6.114247247784097e-7,
+      "maxWristDegrees": 115.00001258072596,
+      "rawMaxKeyM": 0.000004007146400212542,
+      "rawMaxBetweenKeysM": 0.0628970797372983,
+      "maxPrimaryIKShiftM": 0.01712351458948428,
+      "requiresArtAdapter": true,
+      "adapterSha256": "5dc0e77170840ca899648a01ef676eaf8eec96e29d95d0672266c4bb419975dd",
+      "weightedApi": {
+        "status": "PASS",
+        "cases": [
+          {
+            "contactWeight": 0,
+            "afterM": null
+          },
+          {
+            "contactWeight": 0.5,
+            "afterM": 0.030668628522578362
+          },
+          {
+            "contactWeight": 1,
+            "afterM": 2.2731742190233794e-7
+          },
+          {
+            "contactWeight": 1,
+            "carryWeight": 0,
+            "transformed": true,
+            "afterM": 9.602143537926521e-8
+          },
+          {
+            "contactWeight": 1,
+            "carryWeight": 0.5,
+            "transformed": true,
+            "afterM": 1.2054886505143937e-7
+          },
+          {
+            "contactWeight": 1,
+            "carryWeight": 1,
+            "transformed": true,
+            "afterM": 1.6865902604326368e-7
+          }
+        ]
+      },
+      "maxBendPlaneStepDegrees": 2.9701669880598462
+    },
+    {
+      "id": "warden",
+      "sha256": "145c481f04e89a7d0c9e788a4fc26f32bbf9601ff0d185acaca916ad7454a17c",
+      "bytes": 6127024,
+      "triangles": 40067,
+      "frameRate": 30,
+      "twoHand": false,
+      "attachmentVertices": 4129,
+      "status": "PASS",
+      "runtime": "three.js 0.170.0",
+      "maxKeyM": 0,
+      "maxBetweenKeysM": 0,
+      "maxWristDegrees": 0,
+      "rawMaxKeyM": 0,
+      "rawMaxBetweenKeysM": 0,
+      "maxPrimaryIKShiftM": 0,
+      "requiresArtAdapter": false,
+      "adapterSha256": "5dc0e77170840ca899648a01ef676eaf8eec96e29d95d0672266c4bb419975dd",
+      "weightedApi": null,
+      "maxBendPlaneStepDegrees": 0
+    },
+    {
+      "id": "archer",
+      "sha256": "90983d68f0c81ec4ebb77f60101752e9e8d5d57d1d0f7d293d9c4d49f60ddd4e",
+      "bytes": 8565092,
+      "triangles": 36600,
+      "frameRate": 240,
+      "twoHand": true,
+      "attachmentVertices": 2844,
+      "status": "PASS",
+      "runtime": "three.js 0.170.0",
+      "maxKeyM": 7.051558444729469e-7,
+      "maxBetweenKeysM": 6.782863699733405e-7,
+      "maxWristDegrees": 115.0000098300184,
+      "rawMaxKeyM": 0.000004466180921319025,
+      "rawMaxBetweenKeysM": 0.009961980795108622,
+      "maxPrimaryIKShiftM": 0.001617958969556738,
+      "requiresArtAdapter": true,
+      "adapterSha256": "5dc0e77170840ca899648a01ef676eaf8eec96e29d95d0672266c4bb419975dd",
+      "weightedApi": {
+        "status": "PASS",
+        "cases": [
+          {
+            "contactWeight": 0,
+            "afterM": null
+          },
+          {
+            "contactWeight": 0.5,
+            "afterM": 0.08220502372710353
+          },
+          {
+            "contactWeight": 1,
+            "afterM": 5.3324471457314e-7
+          },
+          {
+            "contactWeight": 1,
+            "carryWeight": 0,
+            "transformed": true,
+            "afterM": 3.697359135733622e-7
+          },
+          {
+            "contactWeight": 1,
+            "carryWeight": 0.5,
+            "transformed": true,
+            "afterM": 2.70549279767666e-7
+          },
+          {
+            "contactWeight": 1,
+            "carryWeight": 1,
+            "transformed": true,
+            "afterM": 2.662970708400298e-7
+          }
+        ]
+      },
+      "maxBendPlaneStepDegrees": 5.113313466574662
+    },
+    {
+      "id": "shade",
+      "sha256": "4ebaef8d995a9b45103c3093a0eb5cc84d92bb6ca20a303ee0066a0771754e09",
+      "bytes": 2960644,
+      "triangles": 32313,
+      "frameRate": 30,
+      "twoHand": false,
+      "attachmentVertices": 596,
+      "status": "PASS",
+      "runtime": "three.js 0.170.0",
+      "maxKeyM": 0,
+      "maxBetweenKeysM": 0,
+      "maxWristDegrees": 0,
+      "rawMaxKeyM": 0,
+      "rawMaxBetweenKeysM": 0,
+      "maxPrimaryIKShiftM": 0,
+      "requiresArtAdapter": false,
+      "adapterSha256": "5dc0e77170840ca899648a01ef676eaf8eec96e29d95d0672266c4bb419975dd",
+      "weightedApi": null,
+      "maxBendPlaneStepDegrees": 0
+    },
+    {
+      "id": "gunner",
+      "sha256": "932b923613fa6dd6709c31cc818849647ff62305bd222b5820b4a8bd9a0cce8d",
+      "bytes": 7018908,
+      "triangles": 32998,
+      "frameRate": 240,
+      "twoHand": true,
+      "attachmentVertices": 344,
+      "status": "PASS",
+      "runtime": "three.js 0.170.0",
+      "maxKeyM": 7.824127284433832e-7,
+      "maxBetweenKeysM": 7.310430692050775e-7,
+      "maxWristDegrees": 114.99997181003586,
+      "rawMaxKeyM": 0.000005078245946895408,
+      "rawMaxBetweenKeysM": 0.007894177274092135,
+      "maxPrimaryIKShiftM": 0.0002158097741461248,
+      "requiresArtAdapter": true,
+      "adapterSha256": "5dc0e77170840ca899648a01ef676eaf8eec96e29d95d0672266c4bb419975dd",
+      "weightedApi": {
+        "status": "PASS",
+        "cases": [
+          {
+            "contactWeight": 0,
+            "afterM": null
+          },
+          {
+            "contactWeight": 0.5,
+            "afterM": 0.02152390803642978
+          },
+          {
+            "contactWeight": 1,
+            "afterM": 2.1557287569856617e-7
+          },
+          {
+            "contactWeight": 1,
+            "carryWeight": 0,
+            "transformed": true,
+            "afterM": 1.6214340837784024e-7
+          },
+          {
+            "contactWeight": 1,
+            "carryWeight": 0.5,
+            "transformed": true,
+            "afterM": 1.7522666178193293e-7
+          },
+          {
+            "contactWeight": 1,
+            "carryWeight": 1,
+            "transformed": true,
+            "afterM": 2.9540038781116485e-7
+          }
+        ]
+      },
+      "maxBendPlaneStepDegrees": 4.357513494314977
+    },
+    {
+      "id": "binder",
+      "sha256": "f87ceeeef83f4c9b470e422b8d239fea8897d84a5749f2988216cf522964d821",
+      "bytes": 3500520,
+      "triangles": 38159,
+      "frameRate": 30,
+      "twoHand": false,
+      "attachmentVertices": 2040,
+      "status": "PASS",
+      "runtime": "three.js 0.170.0",
+      "maxKeyM": 0,
+      "maxBetweenKeysM": 0,
+      "maxWristDegrees": 0,
+      "rawMaxKeyM": 0,
+      "rawMaxBetweenKeysM": 0,
+      "maxPrimaryIKShiftM": 0,
+      "requiresArtAdapter": false,
+      "adapterSha256": "5dc0e77170840ca899648a01ef676eaf8eec96e29d95d0672266c4bb419975dd",
+      "weightedApi": null,
+      "maxBendPlaneStepDegrees": 0
+    },
+    {
+      "id": "colossus",
+      "sha256": "db5731fa924ee757cf292e988a2b478363710a00cb3fb354790d2a7bd191cc0b",
+      "bytes": 5197004,
+      "triangles": 29753,
+      "frameRate": 30,
+      "twoHand": false,
+      "attachmentVertices": 0,
+      "status": "PASS",
+      "runtime": "three.js 0.170.0",
+      "maxKeyM": 0,
+      "maxBetweenKeysM": 0,
+      "maxWristDegrees": 0,
+      "rawMaxKeyM": 0,
+      "rawMaxBetweenKeysM": 0,
+      "maxPrimaryIKShiftM": 0,
+      "requiresArtAdapter": false,
+      "adapterSha256": "5dc0e77170840ca899648a01ef676eaf8eec96e29d95d0672266c4bb419975dd",
+      "weightedApi": null,
+      "maxBendPlaneStepDegrees": 0
+    },
+    {
+      "id": "dancer",
+      "sha256": "505c1be7dc985a61d38a022a21ab1706d56b3cd52db813bdf8f50e0b0913a8fa",
+      "bytes": 5649804,
+      "triangles": 30310,
+      "frameRate": 30,
+      "twoHand": false,
+      "attachmentVertices": 564,
+      "status": "PASS",
+      "runtime": "three.js 0.170.0",
+      "maxKeyM": 0,
+      "maxBetweenKeysM": 0,
+      "maxWristDegrees": 0,
+      "rawMaxKeyM": 0,
+      "rawMaxBetweenKeysM": 0,
+      "maxPrimaryIKShiftM": 0,
+      "requiresArtAdapter": false,
+      "adapterSha256": "5dc0e77170840ca899648a01ef676eaf8eec96e29d95d0672266c4bb419975dd",
+      "weightedApi": null,
+      "maxBendPlaneStepDegrees": 0
+    },
+    {
+      "id": "gravitist",
+      "sha256": "db13fd0c8151842f1e4b60a1c17c30b0b39aaed55f427009ad0eef6beaaa864e",
+      "bytes": 5391720,
+      "triangles": 31203,
+      "frameRate": 30,
+      "twoHand": false,
+      "attachmentVertices": 600,
+      "status": "PASS",
+      "runtime": "three.js 0.170.0",
+      "maxKeyM": 0,
+      "maxBetweenKeysM": 0,
+      "maxWristDegrees": 0,
+      "rawMaxKeyM": 0,
+      "rawMaxBetweenKeysM": 0,
+      "maxPrimaryIKShiftM": 0,
+      "requiresArtAdapter": false,
+      "adapterSha256": "5dc0e77170840ca899648a01ef676eaf8eec96e29d95d0672266c4bb419975dd",
+      "weightedApi": null,
+      "maxBendPlaneStepDegrees": 0
+    },
+    {
+      "id": "engineer",
+      "sha256": "916b80f4b5dc9ca7305d424d9db07ae94339e959cd9e84af04b904eb95960c86",
+      "bytes": 7134364,
+      "triangles": 31595,
+      "frameRate": 30,
+      "twoHand": false,
+      "attachmentVertices": 352,
+      "status": "PASS",
+      "runtime": "three.js 0.170.0",
+      "maxKeyM": 0,
+      "maxBetweenKeysM": 0,
+      "maxWristDegrees": 0,
+      "rawMaxKeyM": 0,
+      "rawMaxBetweenKeysM": 0,
+      "maxPrimaryIKShiftM": 0,
+      "requiresArtAdapter": false,
+      "adapterSha256": "5dc0e77170840ca899648a01ef676eaf8eec96e29d95d0672266c4bb419975dd",
+      "weightedApi": null,
+      "maxBendPlaneStepDegrees": 0
+    },
+    {
+      "id": "elementalist",
+      "sha256": "a01a69f62798b1761840d84890340c4a025cc14bbb46157e9c92f2a2ba21fdcd",
+      "bytes": 6925064,
+      "triangles": 32932,
+      "frameRate": 30,
+      "twoHand": false,
+      "attachmentVertices": 524,
+      "status": "PASS",
+      "runtime": "three.js 0.170.0",
+      "maxKeyM": 0,
+      "maxBetweenKeysM": 0,
+      "maxWristDegrees": 0,
+      "rawMaxKeyM": 0,
+      "rawMaxBetweenKeysM": 0,
+      "maxPrimaryIKShiftM": 0,
+      "requiresArtAdapter": false,
+      "adapterSha256": "5dc0e77170840ca899648a01ef676eaf8eec96e29d95d0672266c4bb419975dd",
+      "weightedApi": null,
+      "maxBendPlaneStepDegrees": 0
+    },
+    {
+      "id": "reaper",
+      "sha256": "ade69aec4a2ca10fad503f410c70538725e05d3767f5b88c152caaef5e7a92fd",
+      "bytes": 4669580,
+      "triangles": 35211,
+      "frameRate": 240,
+      "twoHand": true,
+      "attachmentVertices": 588,
+      "status": "PASS",
+      "runtime": "three.js 0.170.0",
+      "maxKeyM": 0.0000010029282885808409,
+      "maxBetweenKeysM": 9.920109675933153e-7,
+      "maxWristDegrees": 114.99999101013883,
+      "rawMaxKeyM": 0.0000054198052069054585,
+      "rawMaxBetweenKeysM": 0.08750106231815442,
+      "maxPrimaryIKShiftM": 0.05924207978137186,
+      "requiresArtAdapter": true,
+      "adapterSha256": "5dc0e77170840ca899648a01ef676eaf8eec96e29d95d0672266c4bb419975dd",
+      "weightedApi": {
+        "status": "PASS",
+        "cases": [
+          {
+            "contactWeight": 0,
+            "afterM": null
+          },
+          {
+            "contactWeight": 0.5,
+            "afterM": 0.03339801916442201
+          },
+          {
+            "contactWeight": 1,
+            "afterM": 2.588183657257594e-7
+          },
+          {
+            "contactWeight": 1,
+            "carryWeight": 0,
+            "transformed": true,
+            "afterM": 1.7153600568292664e-7
+          },
+          {
+            "contactWeight": 1,
+            "carryWeight": 0.5,
+            "transformed": true,
+            "afterM": 2.8809159712596815e-7
+          },
+          {
+            "contactWeight": 1,
+            "carryWeight": 1,
+            "transformed": true,
+            "afterM": 4.2253884378496614e-7
+          }
+        ]
+      },
+      "maxBendPlaneStepDegrees": 3.8123311991656252
+    },
+    {
+      "id": "shieldbearer",
+      "sha256": "ef305f4a51dada7548d81cda83b7e1c3466733ec2d7d774b8cf49fd3b8de0daa",
+      "bytes": 3063768,
+      "triangles": 30708,
+      "frameRate": 30,
+      "twoHand": false,
+      "attachmentVertices": 1307,
+      "status": "PASS",
+      "runtime": "three.js 0.170.0",
+      "maxKeyM": 0,
+      "maxBetweenKeysM": 0,
+      "maxWristDegrees": 0,
+      "rawMaxKeyM": 0,
+      "rawMaxBetweenKeysM": 0,
+      "maxPrimaryIKShiftM": 0,
+      "requiresArtAdapter": false,
+      "adapterSha256": "5dc0e77170840ca899648a01ef676eaf8eec96e29d95d0672266c4bb419975dd",
+      "weightedApi": null,
+      "maxBendPlaneStepDegrees": 0
+    },
+    {
+      "id": "healer",
+      "sha256": "641a5c175734003e94e277c36790b1c85df3d2583f70cd8b6ba7f945a76f8e8d",
+      "bytes": 5841996,
+      "triangles": 33352,
+      "frameRate": 30,
+      "twoHand": false,
+      "attachmentVertices": 696,
+      "status": "PASS",
+      "runtime": "three.js 0.170.0",
+      "maxKeyM": 0,
+      "maxBetweenKeysM": 0,
+      "maxWristDegrees": 0,
+      "rawMaxKeyM": 0,
+      "rawMaxBetweenKeysM": 0,
+      "maxPrimaryIKShiftM": 0,
+      "requiresArtAdapter": false,
+      "adapterSha256": "5dc0e77170840ca899648a01ef676eaf8eec96e29d95d0672266c4bb419975dd",
+      "weightedApi": null,
+      "maxBendPlaneStepDegrees": 0
+    },
+    {
+      "id": "bomber",
+      "sha256": "ccfb56be9217dc1ac792cc8ea5890e7be8fe90768de21d1827b9ee2a218930e3",
+      "bytes": 5459600,
+      "triangles": 29973,
+      "frameRate": 30,
+      "twoHand": false,
+      "attachmentVertices": 282,
+      "status": "PASS",
+      "runtime": "three.js 0.170.0",
+      "maxKeyM": 0,
+      "maxBetweenKeysM": 0,
+      "maxWristDegrees": 0,
+      "rawMaxKeyM": 0,
+      "rawMaxBetweenKeysM": 0,
+      "maxPrimaryIKShiftM": 0,
+      "requiresArtAdapter": false,
+      "adapterSha256": "5dc0e77170840ca899648a01ef676eaf8eec96e29d95d0672266c4bb419975dd",
+      "weightedApi": null,
+      "maxBendPlaneStepDegrees": 0
+    },
+    {
+      "id": "lancer",
+      "sha256": "7f251c79a0d6a80d0d9b45f168817d19e8cb74c91b843cf1bba74e74afdea20d",
+      "bytes": 4328220,
+      "triangles": 28000,
+      "frameRate": 240,
+      "twoHand": true,
+      "attachmentVertices": 818,
+      "status": "PASS",
+      "runtime": "three.js 0.170.0",
+      "maxKeyM": 9.284393204233732e-7,
+      "maxBetweenKeysM": 9.274571569263329e-7,
+      "maxWristDegrees": 114.99990703193487,
+      "rawMaxKeyM": 0.000004646139762266313,
+      "rawMaxBetweenKeysM": 0.08870907690271763,
+      "maxPrimaryIKShiftM": 0.05942759019083948,
+      "requiresArtAdapter": true,
+      "adapterSha256": "5dc0e77170840ca899648a01ef676eaf8eec96e29d95d0672266c4bb419975dd",
+      "weightedApi": {
+        "status": "PASS",
+        "cases": [
+          {
+            "contactWeight": 0,
+            "afterM": null
+          },
+          {
+            "contactWeight": 0.5,
+            "afterM": 0.04515761217214839
+          },
+          {
+            "contactWeight": 1,
+            "afterM": 2.1098295696793187e-7
+          },
+          {
+            "contactWeight": 1,
+            "carryWeight": 0,
+            "transformed": true,
+            "afterM": 2.519108844904302e-7
+          },
+          {
+            "contactWeight": 1,
+            "carryWeight": 0.5,
+            "transformed": true,
+            "afterM": 2.3638007213053995e-7
+          },
+          {
+            "contactWeight": 1,
+            "carryWeight": 1,
+            "transformed": true,
+            "afterM": 2.8134585177518915e-7
+          }
+        ]
+      },
+      "maxBendPlaneStepDegrees": 4.130675664087066
+    },
+    {
+      "id": "illusionist",
+      "sha256": "4141938ad5a19614b2ff64f742ae86b3cd8bd1983d1c64dd18d0921010c55e83",
+      "bytes": 5669876,
+      "triangles": 34522,
+      "frameRate": 30,
+      "twoHand": false,
+      "attachmentVertices": 888,
+      "status": "PASS",
+      "runtime": "three.js 0.170.0",
+      "maxKeyM": 0,
+      "maxBetweenKeysM": 0,
+      "maxWristDegrees": 0,
+      "rawMaxKeyM": 0,
+      "rawMaxBetweenKeysM": 0,
+      "maxPrimaryIKShiftM": 0,
+      "requiresArtAdapter": false,
+      "adapterSha256": "5dc0e77170840ca899648a01ef676eaf8eec96e29d95d0672266c4bb419975dd",
+      "weightedApi": null,
+      "maxBendPlaneStepDegrees": 0
+    },
+    {
+      "id": "geomancer",
+      "sha256": "8c51a5a39e061472a5cfa0015f95bfb15db72ff14e3b1eb8d6fa3a58c7e3067b",
+      "bytes": 5793608,
+      "triangles": 30209,
+      "frameRate": 30,
+      "twoHand": false,
+      "attachmentVertices": 216,
+      "status": "PASS",
+      "runtime": "three.js 0.170.0",
+      "maxKeyM": 0,
+      "maxBetweenKeysM": 0,
+      "maxWristDegrees": 0,
+      "rawMaxKeyM": 0,
+      "rawMaxBetweenKeysM": 0,
+      "maxPrimaryIKShiftM": 0,
+      "requiresArtAdapter": false,
+      "adapterSha256": "5dc0e77170840ca899648a01ef676eaf8eec96e29d95d0672266c4bb419975dd",
+      "weightedApi": null,
+      "maxBendPlaneStepDegrees": 0
+    }
+  ]
+}

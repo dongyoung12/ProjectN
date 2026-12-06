@@ -6,6 +6,10 @@ import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
 import { createAnimationController } from './animation-controller.js';
 import { resolveCharacterVisual, resolveVisualSource, enhanceModelPresentation, disposeModelPresentation } from './model-presentation.js';
 import { REALISTIC, loadRealistic, REAL_PROFILE, REAL_IDS, realIdle, realCadence } from './realistic.js';
+// 양손 7종 보조손 접촉(Codex 납품, assets/realistic/GRIPS.md). 맨 GLB는 키 사이에서 손이 최대 8.9cm 벌어져 필수.
+import { applyHandContact, restoreHandContact, resetHandContact } from './assets/realistic/hand-contact-ik.js';
+const HAND_CONTACT = new Set(['Idle_Loop', 'Sword_Idle', 'Sword_Attack', 'Pistol_Aim_Neutral', 'Pistol_Shoot', 'Pistol_Reload', 'Walk_Loop', 'Jog_Fwd_Loop', 'Sprint_Loop', 'Hit_Flinch']); // 12-06 피격도 양손 접촉(CARRY 제외, hand-contact-ik.js와 같음)
+const HAND_CARRY = new Set(['Idle_Loop', 'Sword_Idle', 'Walk_Loop', 'Jog_Fwd_Loop', 'Sprint_Loop']);
 
 const BASE = './assets/kaykit/';
 const FILES = ['Barbarian', 'Knight', 'Mage', 'Rogue', 'Rogue_Hooded', 'Skeleton_Mage', 'Skeleton_Warrior'];
@@ -72,6 +76,7 @@ export const realisticInfo = () => ({ on: REALISTIC, loaded: REAL_IDS.filter((id
 // 유닛·미리보기를 지울 때: 복제 재질·뼈대 텍스처(skeleton.boneTexture)·믹서 캐시 해제. 원본과 공유하는 geometry·텍스처는 지우지 않는다.
 export function disposeModel(M) {
   if (!M) return;
+  if (M.handIK) resetHandContact(M.root);
   disposeModelPresentation(M); // 소품 복제 재질·geometry
   M.mixer.stopAllAction(); M.mixer.uncacheRoot(M.obj);
   M.obj.traverse((o) => { if (o.isSkinnedMesh) o.skeleton?.dispose(); });
@@ -90,7 +95,7 @@ function makeRealistic(kit, L, src) {
   root.add(obj);
   const mixer = new THREE.AnimationMixer(obj), idle = realIdle(L.style);
   // enhanceModelPresentation은 M.mats의 거칠기·금속값을 바꾸므로 빈 목록으로 부른 뒤 재질을 넣는다.
-  const M = { root, obj, mixer, clips: src.clips, acts: {}, w: {}, style: L.style, mats: [], flash: 0, opacity: 1, idle, realistic: true };
+  const M = { root, obj, mixer, clips: src.clips, acts: {}, w: {}, style: L.style, mats: [], flash: 0, opacity: 1, idle, realistic: true, kitId: kit.id, handIK: !!obj.getObjectByName('Grip_support') };
   const profile = enhanceModelPresentation(M, kit, { ...L, attachments: [], animation: { ...REAL_PROFILE, locomotion: { ...REAL_PROFILE.locomotion, idle, cadence: realCadence(kit.speed) } } }, SRC);
   M.mats.push(...mats);
   M.controller = createAnimationController(M, profile);
@@ -122,13 +127,31 @@ export function makeModel(kit) {
   root.add(obj);
   const mixer = new THREE.AnimationMixer(obj);
   const M = { root, obj, mixer, clips: src.clips, acts: {}, w: {}, style: L.style, mats, flash: 0, opacity: 1, idle: L.style === '2h' ? '2H_Melee_Idle' : L.style === 'unarmed' ? 'Unarmed_Idle' : 'Idle' };
-  const profile = enhanceModelPresentation(M, kit, L, SRC);
+  // 피격 경직 모션(12-06): KayKit은 Hit_A
+  const profile = enhanceModelPresentation(M, kit, { ...L, animation: { ...(L.animation || {}), clips: { ...(L.animation?.clips || {}), hit: { _: 'Hit_A' } } } }, SRC);
   M.controller = createAnimationController(M, profile);
   return M;
 }
 
 // P: spd, moveF, moveR, act{kind,t,cast[,id]} 또는 {kind,u,hit}, hold, air, stun, dead(초), hit, time — 실제 블렌딩은 animation-controller.js
-export function animateModel(M, P, dt) { M.controller.update(P, dt); }
+export function animateModel(M, P, dt) {
+  if (!M.handIK) { M.controller.update(P, dt); return; }
+  // 순서(GRIPS.md): 이전 프레임 IK 되돌리기 → 컨트롤러(믹서) → 보조손 접촉. 렌더 전에 끝난다.
+  restoreHandContact(M.root);
+  M.controller.update(P, dt);
+  // 가중치는 full·upper 층 동작만 합산(M.w는 층별 최대값이라 하체 Jog가 상체 공격 중 carry를 켤 수 있어 쓰지 않음).
+  let contact = 0, carry = 0; const meta = (M.actMeta ||= {});
+  for (const key in M.acts) {
+    const a = M.acts[key]; if (!a.isScheduled()) continue;
+    let m = meta[key];
+    if (!m) { const [layer, name, , additive] = key.split(':'), on = additive !== 'true' && (layer === 'full' || layer === 'upper'); m = meta[key] = { contact: on && HAND_CONTACT.has(name), carry: on && HAND_CARRY.has(name) }; }
+    if (!m.contact && !m.carry) continue;
+    const w = a.getEffectiveWeight();
+    if (m.contact) contact += w;
+    if (m.carry) carry += w;
+  }
+  M.hand = applyHandContact(M.root, { id: M.kitId, contactWeight: Math.min(1, contact), carryWeight: Math.min(1, carry), delta: dt || 1 / 60 });
+}
 
 export function setModelFx(M, flash, opacity, emissive = 0xffffff) {
   if (Math.abs(M.flash - flash) > 0.01 || (flash === 0 && M.flash !== 0)) {

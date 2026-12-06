@@ -5,7 +5,7 @@
 import { openRoom } from './net.js';
 
 const SNAP_DT = 1 / 15, IN_DT = 1 / 20, INTERP = 0.1, EV_KEEP = 1.5, MAX_BYTES = 3900, GONE_T = 5;
-const ST_KEYS = ['stun', 'stealth', 'burrow', 'ghost', 'giant', 'mech', 'block', 'spin', 'counter', 'slow', 'root', 'fear', 'disarm', 'mark', 'blind', 'haste'];
+const ST_KEYS = ['stun', 'stealth', 'burrow', 'ghost', 'giant', 'mech', 'block', 'spin', 'counter', 'slow', 'root', 'fear', 'disarm', 'mark', 'blind', 'haste', 'flinch']; // 16 flinch(12-06 피격 경직), 블록 종류는 17번 비트
 const q = (v, k = 10) => Math.round(v * k);
 const angLerp = (a, b, t) => a + ((((b - a) % (Math.PI * 2)) + Math.PI * 3) % (Math.PI * 2) - Math.PI) * t;
 
@@ -142,7 +142,7 @@ export function createPvp(A) {
     for (const u of G.units) {
       if (u.gone) continue;
       const ki = A.KITS.indexOf(u.kit), sm = u.summon === 'clone' ? 1 : u.summon === 'turret' ? 2 : u.summon ? 3 : 0;
-      let bits = 0; ST_KEYS.forEach((k, i) => { if (u.st[k] > 0) bits |= 1 << i; }); if (u.st.blockKind === 'all') bits |= 1 << 16;
+      let bits = 0; ST_KEYS.forEach((k, i) => { if (u.st[k] > 0) bits |= 1 << i; }); if (u.st.blockKind === 'all') bits |= 1 << 17;
       const flags = (u.alive ? 1 : 0) | (u.y > 0.05 ? 2 : 0) | (u.stance === 'ice' ? 4 : 0);
       const sh = Math.round(u.shields.reduce((a, s) => a + s.v, 0));
       us.push([u.id, ki, u.team, sm, u.owner?.id || 0, q(u.x), q(u.z), q(u.y), q(u.yaw, 100), Math.round(u.hp), Math.round(u.maxHp), sh, flags, bits, u.kills, u.deaths, Math.ceil(u.respawn || 0)]);
@@ -199,7 +199,7 @@ export function createPvp(A) {
     switch (kind) {
       case 's': if (u && u !== me) A.replayStart(u, b, A.aimFor(u, c / 10, d2 / 10, e2 ? A.unitById(e2) : null)); break;
       case 'f': if (u && u !== me) A.replayFire(u, A.aimFor(u, b / 10, c / 10, d2 ? A.unitById(d2) : null), e2); break;
-      case 'h': { if (u) A.showHit(u, b, c, A.unitById(d2)); break; }
+      case 'h': { if (u) A.showHit(u, b, c, A.unitById(d2), e2); break; } // e2: 공격 스킬의 hitFx id(지속 피해는 0)
       case 'hl': if (u) A.showHeal(u, b); break;
       case 'k': { const t = A.unitById(b); if (t) A.pushFeed(u, t); break; }
       case 'b': if (u && u !== me) A.blinkFx(u, b / 10, c / 10, d2 / 10, e2 / 10); break;
@@ -227,7 +227,7 @@ export function createPvp(A) {
       const wasAlive = u.alive, alive = !!(L[12] & 1);
       u.hp = L[9]; u.maxHp = L[10]; u.shields = L[11] > 0 ? [{ v: L[11], t: 1 }] : [];
       u.kills = L[14]; u.deaths = L[15]; u.respawn = L[16]; u.stance = L[12] & 4 ? 'ice' : 'fire';
-      const st = u.st; ST_KEYS.forEach((key, i) => { st[key] = L[13] & (1 << i) ? 0.25 : 0; }); st.blockKind = L[13] & (1 << 16) ? 'all' : 'front';
+      const st = u.st; ST_KEYS.forEach((key, i) => { st[key] = L[13] & (1 << i) ? 0.25 : 0; }); st.blockKind = L[13] & (1 << 17) ? 'all' : 'front';
       if (wasAlive && !alive) { u.alive = false; u.deadT = 0; u.act = null; u.vis = null; u.dash = null; u.leap = null; u.charge = null; }
       if (!wasAlive && alive) { u.alive = true; u.deadT = 0; u.x = L[5] / 10; u.z = L[6] / 10; A.respawnFx(u); }
       if (u === G.player) { u.y = L[7] / 10; u.air = u.y > 0.05; continue; }

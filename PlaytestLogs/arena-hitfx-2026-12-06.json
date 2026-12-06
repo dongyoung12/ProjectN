@@ -1,0 +1,931 @@
+{
+  "status": "PASS",
+  "scope": "standalone basic Hit FX:81 IDs/13 families, exact position, immutable inputs, id-only semantics, outcomes, priority/caps, expiry/10 GPU lifetime cycles; game/PvP presentation separate",
+  "checks": [
+    "81 ID /13 families /source mappings covered",
+    "81 real effects: exact center, one damage event, frozen inputs unchanged",
+    "All13 families ignore host/guest col, amount, big differences; from only rotates parent",
+    "Unknown/default/prototype IDs fall back at supplied center; block/absorb precedence retained",
+    "Copied center, invalid/no-damage guards, legacy hit contract",
+    "Camera offset only moves visual/particles; immutable center, depth test retained, distance clamp and no-camera fallback",
+    "384 particles /80 transients; priority hit and warning survive saturation",
+    "10x81 create/expire/restart GPU growth0; handles/transients/particles0, pool node1",
+    "Full dispose GPU0 /console errors0"
+  ],
+  "results": [
+    {
+      "id": "hunter.basic",
+      "family": "pierce",
+      "col": 16766857,
+      "center": [
+        2.5,
+        4.25,
+        -3.75
+      ]
+    },
+    {
+      "id": "hunter.q",
+      "family": "chain",
+      "col": 13228004,
+      "center": [
+        2.5,
+        4.25,
+        -3.75
+      ]
+    },
+    {
+      "id": "hunter.f",
+      "family": "arcane",
+      "col": 13350655,
+      "center": [
+        2.5,
+        4.25,
+        -3.75
+      ]
+    },
+    {
+      "id": "hunter.r",
+      "family": "pierce",
+      "col": 16766857,
+      "center": [
+        2.5,
+        4.25,
+        -3.75
+      ]
+    },
+    {
+      "id": "vanguard.basic",
+      "family": "cut",
+      "col": 16771005,
+      "center": [
+        2.5,
+        4.25,
+        -3.75
+      ]
+    },
+    {
+      "id": "vanguard.q",
+      "family": "impact",
+      "col": 15189147,
+      "center": [
+        2.5,
+        4.25,
+        -3.75
+      ]
+    },
+    {
+      "id": "vanguard.e",
+      "family": "impact",
+      "col": 15189147,
+      "center": [
+        2.5,
+        4.25,
+        -3.75
+      ]
+    },
+    {
+      "id": "vanguard.r",
+      "family": "impact",
+      "col": 15189147,
+      "center": [
+        2.5,
+        4.25,
+        -3.75
+      ]
+    },
+    {
+      "id": "breaker.basic",
+      "family": "cut",
+      "col": 16771005,
+      "center": [
+        2.5,
+        4.25,
+        -3.75
+      ]
+    },
+    {
+      "id": "breaker.q",
+      "family": "cut",
+      "col": 16771005,
+      "center": [
+        2.5,
+        4.25,
+        -3.75
+      ]
+    },
+    {
+      "id": "breaker.e",
+      "family": "impact",
+      "col": 15189147,
+      "center": [
+        2.5,
+        4.25,
+        -3.75
+      ]
+    },
+    {
+      "id": "breaker.f",
+      "family": "cut",
+      "col": 16771005,
+      "center": [
+        2.5,
+        4.25,
+        -3.75
+      ]
+    },
+    {
+      "id": "breaker.r",
+      "family": "impact",
+      "col": 15189147,
+      "center": [
+        2.5,
+        4.25,
+        -3.75
+      ]
+    },
+    {
+      "id": "warden.basic",
+      "family": "arcane",
+      "col": 8637183,
+      "center": [
+        2.5,
+        4.25,
+        -3.75
+      ]
+    },
+    {
+      "id": "warden.f",
+      "family": "arcane",
+      "col": 8637183,
+      "center": [
+        2.5,
+        4.25,
+        -3.75
+      ]
+    },
+    {
+      "id": "archer.basic",
+      "family": "pierce",
+      "col": 16766857,
+      "center": [
+        2.5,
+        4.25,
+        -3.75
+      ]
+    },
+    {
+      "id": "archer.q",
+      "family": "pierce",
+      "col": 16766857,
+      "center": [
+        2.5,
+        4.25,
+        -3.75
+      ]
+    },
+    {
+      "id": "archer.e",
+      "family": "pierce",
+      "col": 16766857,
+      "center": [
+        2.5,
+        4.25,
+        -3.75
+      ]
+    },
+    {
+      "id": "archer.f",
+      "family": "chain",
+      "col": 13228004,
+      "center": [
+        2.5,
+        4.25,
+        -3.75
+      ]
+    },
+    {
+      "id": "archer.r",
+      "family": "pierce",
+      "col": 16766857,
+      "center": [
+        2.5,
+        4.25,
+        -3.75
+      ]
+    },
+    {
+      "id": "shade.basic",
+      "family": "cut",
+      "col": 16771005,
+      "center": [
+        2.5,
+        4.25,
+        -3.75
+      ]
+    },
+    {
+      "id": "shade.e",
+      "family": "cut",
+      "col": 16771005,
+      "center": [
+        2.5,
+        4.25,
+        -3.75
+      ]
+    },
+    {
+      "id": "shade.r",
+      "family": "cut",
+      "col": 16771005,
+      "center": [
+        2.5,
+        4.25,
+        -3.75
+      ]
+    },
+    {
+      "id": "gunner.basic",
+      "family": "blast",
+      "col": 16748862,
+      "center": [
+        2.5,
+        4.25,
+        -3.75
+      ]
+    },
+    {
+      "id": "gunner.q",
+      "family": "blast",
+      "col": 16748862,
+      "center": [
+        2.5,
+        4.25,
+        -3.75
+      ]
+    },
+    {
+      "id": "gunner.e",
+      "family": "blast",
+      "col": 16748862,
+      "center": [
+        2.5,
+        4.25,
+        -3.75
+      ]
+    },
+    {
+      "id": "gunner.f",
+      "family": "blast",
+      "col": 16748862,
+      "center": [
+        2.5,
+        4.25,
+        -3.75
+      ]
+    },
+    {
+      "id": "gunner.r",
+      "family": "blast",
+      "col": 16748862,
+      "center": [
+        2.5,
+        4.25,
+        -3.75
+      ]
+    },
+    {
+      "id": "binder.basic",
+      "family": "chain",
+      "col": 13228004,
+      "center": [
+        2.5,
+        4.25,
+        -3.75
+      ]
+    },
+    {
+      "id": "binder.q",
+      "family": "chain",
+      "col": 13228004,
+      "center": [
+        2.5,
+        4.25,
+        -3.75
+      ]
+    },
+    {
+      "id": "binder.e",
+      "family": "chain",
+      "col": 13228004,
+      "center": [
+        2.5,
+        4.25,
+        -3.75
+      ]
+    },
+    {
+      "id": "binder.r",
+      "family": "chain",
+      "col": 13228004,
+      "center": [
+        2.5,
+        4.25,
+        -3.75
+      ]
+    },
+    {
+      "id": "colossus.basic",
+      "family": "impact",
+      "col": 15189147,
+      "center": [
+        2.5,
+        4.25,
+        -3.75
+      ]
+    },
+    {
+      "id": "colossus.e",
+      "family": "impact",
+      "col": 15189147,
+      "center": [
+        2.5,
+        4.25,
+        -3.75
+      ]
+    },
+    {
+      "id": "colossus.f",
+      "family": "impact",
+      "col": 15189147,
+      "center": [
+        2.5,
+        4.25,
+        -3.75
+      ]
+    },
+    {
+      "id": "colossus.r",
+      "family": "impact",
+      "col": 15189147,
+      "center": [
+        2.5,
+        4.25,
+        -3.75
+      ]
+    },
+    {
+      "id": "dancer.basic",
+      "family": "cut",
+      "col": 16771005,
+      "center": [
+        2.5,
+        4.25,
+        -3.75
+      ]
+    },
+    {
+      "id": "dancer.q",
+      "family": "cut",
+      "col": 16771005,
+      "center": [
+        2.5,
+        4.25,
+        -3.75
+      ]
+    },
+    {
+      "id": "dancer.f",
+      "family": "wind",
+      "col": 16755927,
+      "center": [
+        2.5,
+        4.25,
+        -3.75
+      ]
+    },
+    {
+      "id": "dancer.r",
+      "family": "wind",
+      "col": 16755927,
+      "center": [
+        2.5,
+        4.25,
+        -3.75
+      ]
+    },
+    {
+      "id": "gravitist.basic",
+      "family": "gravity",
+      "col": 11901695,
+      "center": [
+        2.5,
+        4.25,
+        -3.75
+      ]
+    },
+    {
+      "id": "gravitist.q",
+      "family": "gravity",
+      "col": 11901695,
+      "center": [
+        2.5,
+        4.25,
+        -3.75
+      ]
+    },
+    {
+      "id": "gravitist.e",
+      "family": "gravity",
+      "col": 11901695,
+      "center": [
+        2.5,
+        4.25,
+        -3.75
+      ]
+    },
+    {
+      "id": "gravitist.f",
+      "family": "gravity",
+      "col": 11901695,
+      "center": [
+        2.5,
+        4.25,
+        -3.75
+      ]
+    },
+    {
+      "id": "gravitist.r",
+      "family": "gravity",
+      "col": 11901695,
+      "center": [
+        2.5,
+        4.25,
+        -3.75
+      ]
+    },
+    {
+      "id": "engineer.basic",
+      "family": "impact",
+      "col": 15189147,
+      "center": [
+        2.5,
+        4.25,
+        -3.75
+      ]
+    },
+    {
+      "id": "engineer.q",
+      "family": "electric",
+      "col": 7005951,
+      "center": [
+        2.5,
+        4.25,
+        -3.75
+      ]
+    },
+    {
+      "id": "engineer.f",
+      "family": "electric",
+      "col": 7005951,
+      "center": [
+        2.5,
+        4.25,
+        -3.75
+      ]
+    },
+    {
+      "id": "elementalist.basic",
+      "family": "arcane",
+      "col": 13350655,
+      "center": [
+        2.5,
+        4.25,
+        -3.75
+      ]
+    },
+    {
+      "id": "elementalist.q.fire",
+      "family": "fire",
+      "col": 16742718,
+      "center": [
+        2.5,
+        4.25,
+        -3.75
+      ]
+    },
+    {
+      "id": "elementalist.q.ice",
+      "family": "frost",
+      "col": 11528959,
+      "center": [
+        2.5,
+        4.25,
+        -3.75
+      ]
+    },
+    {
+      "id": "elementalist.e.fire",
+      "family": "fire",
+      "col": 16742718,
+      "center": [
+        2.5,
+        4.25,
+        -3.75
+      ]
+    },
+    {
+      "id": "elementalist.e.ice",
+      "family": "frost",
+      "col": 11528959,
+      "center": [
+        2.5,
+        4.25,
+        -3.75
+      ]
+    },
+    {
+      "id": "elementalist.r.fire",
+      "family": "fire",
+      "col": 16742718,
+      "center": [
+        2.5,
+        4.25,
+        -3.75
+      ]
+    },
+    {
+      "id": "elementalist.r.ice",
+      "family": "frost",
+      "col": 11528959,
+      "center": [
+        2.5,
+        4.25,
+        -3.75
+      ]
+    },
+    {
+      "id": "reaper.basic",
+      "family": "cut",
+      "col": 16771005,
+      "center": [
+        2.5,
+        4.25,
+        -3.75
+      ]
+    },
+    {
+      "id": "reaper.q",
+      "family": "cut",
+      "col": 16771005,
+      "center": [
+        2.5,
+        4.25,
+        -3.75
+      ]
+    },
+    {
+      "id": "reaper.e",
+      "family": "soul",
+      "col": 7405504,
+      "center": [
+        2.5,
+        4.25,
+        -3.75
+      ]
+    },
+    {
+      "id": "reaper.r",
+      "family": "soul",
+      "col": 7405504,
+      "center": [
+        2.5,
+        4.25,
+        -3.75
+      ]
+    },
+    {
+      "id": "shieldbearer.basic",
+      "family": "cut",
+      "col": 16771005,
+      "center": [
+        2.5,
+        4.25,
+        -3.75
+      ]
+    },
+    {
+      "id": "shieldbearer.q",
+      "family": "impact",
+      "col": 15189147,
+      "center": [
+        2.5,
+        4.25,
+        -3.75
+      ]
+    },
+    {
+      "id": "shieldbearer.e",
+      "family": "impact",
+      "col": 15189147,
+      "center": [
+        2.5,
+        4.25,
+        -3.75
+      ]
+    },
+    {
+      "id": "shieldbearer.r",
+      "family": "impact",
+      "col": 15189147,
+      "center": [
+        2.5,
+        4.25,
+        -3.75
+      ]
+    },
+    {
+      "id": "healer.basic",
+      "family": "arcane",
+      "col": 10223538,
+      "center": [
+        2.5,
+        4.25,
+        -3.75
+      ]
+    },
+    {
+      "id": "healer.q",
+      "family": "arcane",
+      "col": 10223538,
+      "center": [
+        2.5,
+        4.25,
+        -3.75
+      ]
+    },
+    {
+      "id": "bomber.basic",
+      "family": "blast",
+      "col": 16748862,
+      "center": [
+        2.5,
+        4.25,
+        -3.75
+      ]
+    },
+    {
+      "id": "bomber.q",
+      "family": "blast",
+      "col": 16748862,
+      "center": [
+        2.5,
+        4.25,
+        -3.75
+      ]
+    },
+    {
+      "id": "bomber.e",
+      "family": "blast",
+      "col": 16748862,
+      "center": [
+        2.5,
+        4.25,
+        -3.75
+      ]
+    },
+    {
+      "id": "bomber.f",
+      "family": "blast",
+      "col": 16748862,
+      "center": [
+        2.5,
+        4.25,
+        -3.75
+      ]
+    },
+    {
+      "id": "bomber.r",
+      "family": "blast",
+      "col": 16748862,
+      "center": [
+        2.5,
+        4.25,
+        -3.75
+      ]
+    },
+    {
+      "id": "lancer.basic",
+      "family": "pierce",
+      "col": 16766857,
+      "center": [
+        2.5,
+        4.25,
+        -3.75
+      ]
+    },
+    {
+      "id": "lancer.q",
+      "family": "pierce",
+      "col": 16766857,
+      "center": [
+        2.5,
+        4.25,
+        -3.75
+      ]
+    },
+    {
+      "id": "lancer.f",
+      "family": "wind",
+      "col": 16755927,
+      "center": [
+        2.5,
+        4.25,
+        -3.75
+      ]
+    },
+    {
+      "id": "lancer.r",
+      "family": "pierce",
+      "col": 16766857,
+      "center": [
+        2.5,
+        4.25,
+        -3.75
+      ]
+    },
+    {
+      "id": "illusionist.basic",
+      "family": "arcane",
+      "col": 9171689,
+      "center": [
+        2.5,
+        4.25,
+        -3.75
+      ]
+    },
+    {
+      "id": "illusionist.f",
+      "family": "arcane",
+      "col": 9171689,
+      "center": [
+        2.5,
+        4.25,
+        -3.75
+      ]
+    },
+    {
+      "id": "geomancer.basic",
+      "family": "stone",
+      "col": 12296324,
+      "center": [
+        2.5,
+        4.25,
+        -3.75
+      ]
+    },
+    {
+      "id": "geomancer.q",
+      "family": "stone",
+      "col": 12296324,
+      "center": [
+        2.5,
+        4.25,
+        -3.75
+      ]
+    },
+    {
+      "id": "geomancer.e",
+      "family": "stone",
+      "col": 12296324,
+      "center": [
+        2.5,
+        4.25,
+        -3.75
+      ]
+    },
+    {
+      "id": "geomancer.f",
+      "family": "stone",
+      "col": 12296324,
+      "center": [
+        2.5,
+        4.25,
+        -3.75
+      ]
+    },
+    {
+      "id": "engineer.mech",
+      "family": "impact",
+      "col": 15189147,
+      "center": [
+        2.5,
+        4.25,
+        -3.75
+      ]
+    }
+  ],
+  "resources": {
+    "baseline": {
+      "geometries": 9,
+      "textures": 0,
+      "programs": 1
+    },
+    "cycles": [
+      {
+        "geometries": 9,
+        "textures": 0,
+        "programs": 1
+      },
+      {
+        "geometries": 9,
+        "textures": 0,
+        "programs": 1
+      },
+      {
+        "geometries": 9,
+        "textures": 0,
+        "programs": 1
+      },
+      {
+        "geometries": 9,
+        "textures": 0,
+        "programs": 1
+      },
+      {
+        "geometries": 9,
+        "textures": 0,
+        "programs": 1
+      },
+      {
+        "geometries": 9,
+        "textures": 0,
+        "programs": 1
+      },
+      {
+        "geometries": 9,
+        "textures": 0,
+        "programs": 1
+      },
+      {
+        "geometries": 9,
+        "textures": 0,
+        "programs": 1
+      },
+      {
+        "geometries": 9,
+        "textures": 0,
+        "programs": 1
+      },
+      {
+        "geometries": 9,
+        "textures": 0,
+        "programs": 1
+      }
+    ],
+    "disposed": {
+      "geometries": 0,
+      "textures": 0,
+      "programs": 0
+    }
+  },
+  "stats": {
+    "handles": 0,
+    "warnings": 0,
+    "objects": 1,
+    "transient": 0,
+    "importantTransients": 0,
+    "particles": 0,
+    "importantParticles": 0,
+    "capacity": 384,
+    "peak": 384,
+    "dropped": 2487,
+    "quality": 1,
+    "events": {
+      "damage": 1010,
+      "absorbed": 12,
+      "blocked": 9,
+      "area": 0,
+      "beam": 0,
+      "ends": {}
+    },
+    "hitFx": {
+      "calls": 1030,
+      "known": 1007,
+      "fallback": 23,
+      "invalidPosition": 1,
+      "cameraConfigured": false,
+      "last": {
+        "id": "engineer.mech",
+        "family": "impact",
+        "x": 0,
+        "y": 1,
+        "z": 0,
+        "renderX": 0,
+        "renderY": 1,
+        "renderZ": 0,
+        "col": 15189147
+      }
+    }
+  },
+  "errors": []
+}

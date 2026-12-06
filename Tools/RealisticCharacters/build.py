@@ -122,12 +122,18 @@ def set_stage(rig, name='hunter', render=True):
         light=bpy.context.object;light.data.energy=power;light.data.shape='DISK';light.data.size=size
         light.rotation_euler=(Vector((0,0,1))-light.location).to_track_quat('-Z','Y').to_euler()
     bpy.ops.object.camera_add()
-    camera=bpy.context.object;scene.camera=camera;camera.data.type='ORTHO';camera.data.ortho_scale=2.65
+    camera=bpy.context.object;scene.camera=camera;camera.data.type='ORTHO'
+    long_weapon=name in ['vanguard','breaker','reaper','lancer','elementalist','healer']
+    camera.data.ortho_scale=3.3 if long_weapon else 2.65
     for view, location in [('front',(2.7,-5,2.3)),('back',(-2.4,5,2.2))]:
         camera.location=location
-        camera.rotation_euler=(Vector((0,0,.95))-camera.location).to_track_quat('-Z','Y').to_euler()
-        scene.render.filepath=str(OUT/'previews'/f'{name}-{view}.png')
-        if render:bpy.ops.render.render(write_still=True)
+        camera.rotation_euler=(Vector((0,0,1.15 if long_weapon else .95))-camera.location).to_track_quat('-Z','Y').to_euler()
+        target=OUT/'previews'/f'{name}-{view}.png'
+        render_dir=CACHE/'renders';render_dir.mkdir(exist_ok=True)
+        scene.render.filepath=str(render_dir/f'{name}-{view}.png')
+        if render:
+            bpy.ops.render.render(write_still=True)
+            target.write_bytes(Path(scene.render.filepath).read_bytes())
 
 
 def hold_hunter_rifle(body,rig):
@@ -274,6 +280,7 @@ def main():
     bpy.context.view_layer.objects.active=rig
     bpy.ops.export_scene.gltf(filepath=str(OUT/(identifier+'.glb')),export_format='GLB',use_selection=True,
         export_animations=True,export_animation_mode='ACTIONS',export_all_influences=False,
+        export_optimize_animation_size=True,
         export_skins=True,export_morph=False,export_apply=False,export_image_format='AUTO')
     finish_glb(OUT/(identifier+'.glb'),identifier)
     tris=sum(len(p.vertices)-2 for o in meshes for p in o.data.polygons)

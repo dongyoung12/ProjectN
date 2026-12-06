@@ -1,0 +1,344 @@
+{
+  "id": "archer",
+  "status": "PASS",
+  "scope": "reimported GLB structure, socket parents, rigid weapon weights, finite poses; Blender socket distances are diagnostic only; three.js contact gate required",
+  "sampleRate": 480,
+  "worstKeyframeContactM": 0.02137025659584042,
+  "worstInterpolatedContactM": 0.02486046421124675,
+  "socketNames": [
+    "Grip_bow",
+    "Grip_primary",
+    "Grip_support",
+    "Grip_supportPalm"
+  ],
+  "attachments": [
+    {
+      "label": "bow",
+      "hand": "hand_l",
+      "marker": "ProjectN_Grip_bow",
+      "handLocalGrip": [
+        0.020125027745962143,
+        0.07885444164276123,
+        0.00086217001080513
+      ],
+      "handLocalAxis": [
+        0.6987548470497131,
+        -0.3392077386379242,
+        -0.6298247575759888
+      ],
+      "radiusAuthoring": 0.016833878517150878,
+      "rigidVertices": 2704,
+      "bindSurfaceSamplesBlender": [
+        [
+          0.31755420565605164,
+          -0.5721920132637024,
+          0.9639729261398315
+        ],
+        [
+          0.7134263515472412,
+          0.13720764219760895,
+          0.594072163105011
+        ],
+        [
+          0.3268868029117584,
+          -0.6670486330986023,
+          0.994899332523346
+        ],
+        [
+          0.7025092244148254,
+          0.14928865432739258,
+          0.592248260974884
+        ],
+        [
+          0.705370306968689,
+          0.13814643025398254,
+          0.5809533596038818
+        ],
+        [
+          0.33007633686065674,
+          -0.658652126789093,
+          1.010379433631897
+        ]
+      ],
+      "handLocalSurfaceSamples": [
+        [
+          -0.29004934430122375,
+          0.27552586793899536,
+          0.1918136179447174
+        ],
+        [
+          0.31104689836502075,
+          0.005606353282928467,
+          -0.4103624224662781
+        ],
+        [
+          -0.3625885546207428,
+          0.34073057770729065,
+          0.21478590369224548
+        ],
+        [
+          0.3197440505027771,
+          -0.00686907023191452,
+          -0.40426450967788696
+        ],
+        [
+          0.32403695583343506,
+          0.008580893278121948,
+          -0.40259742736816406
+        ],
+        [
+          -0.3726344406604767,
+          0.3274472951889038,
+          0.20823277533054352
+        ]
+      ],
+      "verifiedExportedSurfaceVertices": 9
+    },
+    {
+      "label": "primary",
+      "hand": "hand_r",
+      "marker": "ProjectN_Grip_primary",
+      "handLocalGrip": [
+        -0.020125027745962143,
+        0.07885444164276123,
+        0.00086217001080513
+      ],
+      "handLocalAxis": [
+        -0.21860195696353912,
+        0.9395645260810852,
+        -0.2634991407394409
+      ],
+      "radiusAuthoring": 0.005611292839050293,
+      "rigidVertices": 140,
+      "bindSurfaceSamplesBlender": [
+        [
+          -0.64537113904953,
+          -0.4762569069862366,
+          0.48977982997894287
+        ],
+        [
+          -0.3635389506816864,
+          -0.17408588528633118,
+          0.8259987831115723
+        ],
+        [
+          -0.6427367925643921,
+          -0.4790477156639099,
+          0.4901238977909088
+        ],
+        [
+          -0.36617332696914673,
+          -0.17129510641098022,
+          0.8256546854972839
+        ],
+        [
+          -0.6425396203994751,
+          -0.4759182631969452,
+          0.4870556592941284
+        ],
+        [
+          -0.3663704991340637,
+          -0.17442451417446136,
+          0.8287229537963867
+        ]
+      ],
+      "handLocalSurfaceSamples": [
+        [
+          -0.12521657347679138,
+          0.5329258441925049,
+          -0.12885147333145142
+        ],
+        [
+          -0.01009797677397728,
+          0.03337639570236206,
+          0.015986505895853043
+        ],
+        [
+          -0.12396803498268127,
+          0.5341765880584717,
+          -0.1254274696111679
+        ],
+        [
+          -0.01134653389453888,
+          0.03212566673755646,
+          0.01256251335144043
+        ],
+        [
+          -0.1281367838382721,
+          0.5330517292022705,
+          -0.12620380520820618
+        ],
+        [
+          -0.007177781313657761,
+          0.033250510692596436,
+          0.013338830322027206
+        ]
+      ],
+      "verifiedExportedSurfaceVertices": 13
+    }
+  ],
+  "results": [
+    {
+      "clip": "Death01",
+      "samples": 1153,
+      "contactRequired": false,
+      "maxKeyframeSupportM": 0,
+      "maxInterpolatedSupportM": 0,
+      "maxSupportRotationDegrees": 0.0,
+      "maxTorsoEllipsoidSurfaceSampleOverlapM": 0
+    },
+    {
+      "clip": "Hit_Chest",
+      "samples": 161,
+      "contactRequired": false,
+      "maxKeyframeSupportM": 0,
+      "maxInterpolatedSupportM": 0,
+      "maxSupportRotationDegrees": 0.0,
+      "maxTorsoEllipsoidSurfaceSampleOverlapM": 0
+    },
+    {
+      "clip": "Idle_Loop",
+      "samples": 1201,
+      "contactRequired": true,
+      "maxKeyframeSupportM": 0.012326917212393994,
+      "maxInterpolatedSupportM": 0.012326459532218278,
+      "maxSupportRotationDegrees": 184.63991643668606,
+      "maxTorsoEllipsoidSurfaceSampleOverlapM": 0
+    },
+    {
+      "clip": "Jog_Fwd_Loop",
+      "samples": 449,
+      "contactRequired": true,
+      "maxKeyframeSupportM": 0.01293538302695633,
+      "maxInterpolatedSupportM": 0.012936336966170029,
+      "maxSupportRotationDegrees": 160.6288781831265,
+      "maxTorsoEllipsoidSurfaceSampleOverlapM": 0
+    },
+    {
+      "clip": "Jump_Land",
+      "samples": 609,
+      "contactRequired": false,
+      "maxKeyframeSupportM": 0,
+      "maxInterpolatedSupportM": 0,
+      "maxSupportRotationDegrees": 0.0,
+      "maxTorsoEllipsoidSurfaceSampleOverlapM": 0
+    },
+    {
+      "clip": "Jump_Loop",
+      "samples": 1201,
+      "contactRequired": false,
+      "maxKeyframeSupportM": 0,
+      "maxInterpolatedSupportM": 0,
+      "maxSupportRotationDegrees": 0.0,
+      "maxTorsoEllipsoidSurfaceSampleOverlapM": 0
+    },
+    {
+      "clip": "Jump_Start",
+      "samples": 641,
+      "contactRequired": false,
+      "maxKeyframeSupportM": 0,
+      "maxInterpolatedSupportM": 0,
+      "maxSupportRotationDegrees": 0.0,
+      "maxTorsoEllipsoidSurfaceSampleOverlapM": 0
+    },
+    {
+      "clip": "Pistol_Aim_Neutral",
+      "samples": 81,
+      "contactRequired": true,
+      "maxKeyframeSupportM": 0.007681105288498211,
+      "maxInterpolatedSupportM": 0.007680928009348712,
+      "maxSupportRotationDegrees": 183.67541176361024,
+      "maxTorsoEllipsoidSurfaceSampleOverlapM": 0
+    },
+    {
+      "clip": "Pistol_Reload",
+      "samples": 801,
+      "contactRequired": true,
+      "maxKeyframeSupportM": 0.011282494175751294,
+      "maxInterpolatedSupportM": 0.011268603141912593,
+      "maxSupportRotationDegrees": 291.88698670871435,
+      "maxTorsoEllipsoidSurfaceSampleOverlapM": 0
+    },
+    {
+      "clip": "Pistol_Shoot",
+      "samples": 305,
+      "contactRequired": true,
+      "maxKeyframeSupportM": 0.007974509757518554,
+      "maxInterpolatedSupportM": 0.007984331820069135,
+      "maxSupportRotationDegrees": 191.16780143403406,
+      "maxTorsoEllipsoidSurfaceSampleOverlapM": 0
+    },
+    {
+      "clip": "Punch_Cross",
+      "samples": 481,
+      "contactRequired": false,
+      "maxKeyframeSupportM": 0,
+      "maxInterpolatedSupportM": 0,
+      "maxSupportRotationDegrees": 0.0,
+      "maxTorsoEllipsoidSurfaceSampleOverlapM": 0
+    },
+    {
+      "clip": "Punch_Jab",
+      "samples": 417,
+      "contactRequired": false,
+      "maxKeyframeSupportM": 0,
+      "maxInterpolatedSupportM": 0,
+      "maxSupportRotationDegrees": 0.0,
+      "maxTorsoEllipsoidSurfaceSampleOverlapM": 0
+    },
+    {
+      "clip": "Roll",
+      "samples": 705,
+      "contactRequired": false,
+      "maxKeyframeSupportM": 0,
+      "maxInterpolatedSupportM": 0,
+      "maxSupportRotationDegrees": 0.0,
+      "maxTorsoEllipsoidSurfaceSampleOverlapM": 0.04669841424441145
+    },
+    {
+      "clip": "Spell_Simple_Shoot",
+      "samples": 241,
+      "contactRequired": false,
+      "maxKeyframeSupportM": 0,
+      "maxInterpolatedSupportM": 0,
+      "maxSupportRotationDegrees": 0.0,
+      "maxTorsoEllipsoidSurfaceSampleOverlapM": 0
+    },
+    {
+      "clip": "Sprint_Loop",
+      "samples": 321,
+      "contactRequired": true,
+      "maxKeyframeSupportM": 0.01302031549216248,
+      "maxInterpolatedSupportM": 0.013007960640191538,
+      "maxSupportRotationDegrees": 161.332114460071,
+      "maxTorsoEllipsoidSurfaceSampleOverlapM": 0
+    },
+    {
+      "clip": "Sword_Attack",
+      "samples": 737,
+      "contactRequired": true,
+      "maxKeyframeSupportM": 0.02137025659584042,
+      "maxInterpolatedSupportM": 0.02486046421124675,
+      "maxSupportRotationDegrees": 211.09374452614404,
+      "maxTorsoEllipsoidSurfaceSampleOverlapM": 0
+    },
+    {
+      "clip": "Sword_Idle",
+      "samples": 801,
+      "contactRequired": true,
+      "maxKeyframeSupportM": 0.013420800837760807,
+      "maxInterpolatedSupportM": 0.01342037116030415,
+      "maxSupportRotationDegrees": 157.74903820261733,
+      "maxTorsoEllipsoidSurfaceSampleOverlapM": 0
+    },
+    {
+      "clip": "Walk_Loop",
+      "samples": 641,
+      "contactRequired": true,
+      "maxKeyframeSupportM": 0.012016638477031345,
+      "maxInterpolatedSupportM": 0.012007306843386302,
+      "maxSupportRotationDegrees": 185.1751710411833,
+      "maxTorsoEllipsoidSurfaceSampleOverlapM": 0
+    }
+  ]
+}

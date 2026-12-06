@@ -1,0 +1,575 @@
+{
+  "id": "vanguard",
+  "scope": "native surface BVH overlap; excludes hands/arms; 5 poses in all18 clips; triangle-pair counts are triage, not penetration depth",
+  "results": [
+    {
+      "clip": "Realistic_Death01",
+      "timeFraction": 0,
+      "surfaceIntersectionPairs": 0,
+      "regions": {}
+    },
+    {
+      "clip": "Realistic_Death01",
+      "timeFraction": 0.25,
+      "surfaceIntersectionPairs": 0,
+      "regions": {}
+    },
+    {
+      "clip": "Realistic_Death01",
+      "timeFraction": 0.5,
+      "surfaceIntersectionPairs": 0,
+      "regions": {}
+    },
+    {
+      "clip": "Realistic_Death01",
+      "timeFraction": 0.75,
+      "surfaceIntersectionPairs": 0,
+      "regions": {}
+    },
+    {
+      "clip": "Realistic_Death01",
+      "timeFraction": 1,
+      "surfaceIntersectionPairs": 0,
+      "regions": {}
+    },
+    {
+      "clip": "Realistic_Hit_Chest",
+      "timeFraction": 0,
+      "surfaceIntersectionPairs": 0,
+      "regions": {}
+    },
+    {
+      "clip": "Realistic_Hit_Chest",
+      "timeFraction": 0.25,
+      "surfaceIntersectionPairs": 0,
+      "regions": {}
+    },
+    {
+      "clip": "Realistic_Hit_Chest",
+      "timeFraction": 0.5,
+      "surfaceIntersectionPairs": 0,
+      "regions": {}
+    },
+    {
+      "clip": "Realistic_Hit_Chest",
+      "timeFraction": 0.75,
+      "surfaceIntersectionPairs": 0,
+      "regions": {}
+    },
+    {
+      "clip": "Realistic_Hit_Chest",
+      "timeFraction": 1,
+      "surfaceIntersectionPairs": 0,
+      "regions": {}
+    },
+    {
+      "clip": "Realistic_Idle_Loop",
+      "timeFraction": 0,
+      "surfaceIntersectionPairs": 0,
+      "regions": {}
+    },
+    {
+      "clip": "Realistic_Idle_Loop",
+      "timeFraction": 0.25,
+      "surfaceIntersectionPairs": 0,
+      "regions": {}
+    },
+    {
+      "clip": "Realistic_Idle_Loop",
+      "timeFraction": 0.5,
+      "surfaceIntersectionPairs": 0,
+      "regions": {}
+    },
+    {
+      "clip": "Realistic_Idle_Loop",
+      "timeFraction": 0.75,
+      "surfaceIntersectionPairs": 0,
+      "regions": {}
+    },
+    {
+      "clip": "Realistic_Idle_Loop",
+      "timeFraction": 1,
+      "surfaceIntersectionPairs": 0,
+      "regions": {}
+    },
+    {
+      "clip": "Realistic_Jog_Fwd_Loop",
+      "timeFraction": 0,
+      "surfaceIntersectionPairs": 9,
+      "regions": {
+        "spine_03": 36
+      }
+    },
+    {
+      "clip": "Realistic_Jog_Fwd_Loop",
+      "timeFraction": 0.25,
+      "surfaceIntersectionPairs": 0,
+      "regions": {}
+    },
+    {
+      "clip": "Realistic_Jog_Fwd_Loop",
+      "timeFraction": 0.5,
+      "surfaceIntersectionPairs": 0,
+      "regions": {}
+    },
+    {
+      "clip": "Realistic_Jog_Fwd_Loop",
+      "timeFraction": 0.75,
+      "surfaceIntersectionPairs": 0,
+      "regions": {}
+    },
+    {
+      "clip": "Realistic_Jog_Fwd_Loop",
+      "timeFraction": 1,
+      "surfaceIntersectionPairs": 9,
+      "regions": {
+        "spine_03": 36
+      }
+    },
+    {
+      "clip": "Realistic_Jump_Land",
+      "timeFraction": 0,
+      "surfaceIntersectionPairs": 0,
+      "regions": {}
+    },
+    {
+      "clip": "Realistic_Jump_Land",
+      "timeFraction": 0.25,
+      "surfaceIntersectionPairs": 0,
+      "regions": {}
+    },
+    {
+      "clip": "Realistic_Jump_Land",
+      "timeFraction": 0.5,
+      "surfaceIntersectionPairs": 0,
+      "regions": {}
+    },
+    {
+      "clip": "Realistic_Jump_Land",
+      "timeFraction": 0.75,
+      "surfaceIntersectionPairs": 0,
+      "regions": {}
+    },
+    {
+      "clip": "Realistic_Jump_Land",
+      "timeFraction": 1,
+      "surfaceIntersectionPairs": 0,
+      "regions": {}
+    },
+    {
+      "clip": "Realistic_Jump_Loop",
+      "timeFraction": 0,
+      "surfaceIntersectionPairs": 0,
+      "regions": {}
+    },
+    {
+      "clip": "Realistic_Jump_Loop",
+      "timeFraction": 0.25,
+      "surfaceIntersectionPairs": 0,
+      "regions": {}
+    },
+    {
+      "clip": "Realistic_Jump_Loop",
+      "timeFraction": 0.5,
+      "surfaceIntersectionPairs": 0,
+      "regions": {}
+    },
+    {
+      "clip": "Realistic_Jump_Loop",
+      "timeFraction": 0.75,
+      "surfaceIntersectionPairs": 0,
+      "regions": {}
+    },
+    {
+      "clip": "Realistic_Jump_Loop",
+      "timeFraction": 1,
+      "surfaceIntersectionPairs": 0,
+      "regions": {}
+    },
+    {
+      "clip": "Realistic_Jump_Start",
+      "timeFraction": 0,
+      "surfaceIntersectionPairs": 0,
+      "regions": {}
+    },
+    {
+      "clip": "Realistic_Jump_Start",
+      "timeFraction": 0.25,
+      "surfaceIntersectionPairs": 0,
+      "regions": {}
+    },
+    {
+      "clip": "Realistic_Jump_Start",
+      "timeFraction": 0.5,
+      "surfaceIntersectionPairs": 0,
+      "regions": {}
+    },
+    {
+      "clip": "Realistic_Jump_Start",
+      "timeFraction": 0.75,
+      "surfaceIntersectionPairs": 0,
+      "regions": {}
+    },
+    {
+      "clip": "Realistic_Jump_Start",
+      "timeFraction": 1,
+      "surfaceIntersectionPairs": 0,
+      "regions": {}
+    },
+    {
+      "clip": "Realistic_Pistol_Aim_Neutral",
+      "timeFraction": 0,
+      "surfaceIntersectionPairs": 0,
+      "regions": {}
+    },
+    {
+      "clip": "Realistic_Pistol_Aim_Neutral",
+      "timeFraction": 0.25,
+      "surfaceIntersectionPairs": 0,
+      "regions": {}
+    },
+    {
+      "clip": "Realistic_Pistol_Aim_Neutral",
+      "timeFraction": 0.5,
+      "surfaceIntersectionPairs": 0,
+      "regions": {}
+    },
+    {
+      "clip": "Realistic_Pistol_Aim_Neutral",
+      "timeFraction": 0.75,
+      "surfaceIntersectionPairs": 0,
+      "regions": {}
+    },
+    {
+      "clip": "Realistic_Pistol_Aim_Neutral",
+      "timeFraction": 1,
+      "surfaceIntersectionPairs": 0,
+      "regions": {}
+    },
+    {
+      "clip": "Realistic_Pistol_Reload",
+      "timeFraction": 0,
+      "surfaceIntersectionPairs": 0,
+      "regions": {}
+    },
+    {
+      "clip": "Realistic_Pistol_Reload",
+      "timeFraction": 0.25,
+      "surfaceIntersectionPairs": 0,
+      "regions": {}
+    },
+    {
+      "clip": "Realistic_Pistol_Reload",
+      "timeFraction": 0.5,
+      "surfaceIntersectionPairs": 0,
+      "regions": {}
+    },
+    {
+      "clip": "Realistic_Pistol_Reload",
+      "timeFraction": 0.75,
+      "surfaceIntersectionPairs": 0,
+      "regions": {}
+    },
+    {
+      "clip": "Realistic_Pistol_Reload",
+      "timeFraction": 1,
+      "surfaceIntersectionPairs": 0,
+      "regions": {}
+    },
+    {
+      "clip": "Realistic_Pistol_Shoot",
+      "timeFraction": 0,
+      "surfaceIntersectionPairs": 0,
+      "regions": {}
+    },
+    {
+      "clip": "Realistic_Pistol_Shoot",
+      "timeFraction": 0.25,
+      "surfaceIntersectionPairs": 0,
+      "regions": {}
+    },
+    {
+      "clip": "Realistic_Pistol_Shoot",
+      "timeFraction": 0.5,
+      "surfaceIntersectionPairs": 0,
+      "regions": {}
+    },
+    {
+      "clip": "Realistic_Pistol_Shoot",
+      "timeFraction": 0.75,
+      "surfaceIntersectionPairs": 0,
+      "regions": {}
+    },
+    {
+      "clip": "Realistic_Pistol_Shoot",
+      "timeFraction": 1,
+      "surfaceIntersectionPairs": 0,
+      "regions": {}
+    },
+    {
+      "clip": "Realistic_Punch_Cross",
+      "timeFraction": 0,
+      "surfaceIntersectionPairs": 0,
+      "regions": {}
+    },
+    {
+      "clip": "Realistic_Punch_Cross",
+      "timeFraction": 0.25,
+      "surfaceIntersectionPairs": 182,
+      "regions": {
+        "head": 643
+      }
+    },
+    {
+      "clip": "Realistic_Punch_Cross",
+      "timeFraction": 0.5,
+      "surfaceIntersectionPairs": 0,
+      "regions": {}
+    },
+    {
+      "clip": "Realistic_Punch_Cross",
+      "timeFraction": 0.75,
+      "surfaceIntersectionPairs": 0,
+      "regions": {}
+    },
+    {
+      "clip": "Realistic_Punch_Cross",
+      "timeFraction": 1,
+      "surfaceIntersectionPairs": 0,
+      "regions": {}
+    },
+    {
+      "clip": "Realistic_Punch_Jab",
+      "timeFraction": 0,
+      "surfaceIntersectionPairs": 0,
+      "regions": {}
+    },
+    {
+      "clip": "Realistic_Punch_Jab",
+      "timeFraction": 0.25,
+      "surfaceIntersectionPairs": 0,
+      "regions": {}
+    },
+    {
+      "clip": "Realistic_Punch_Jab",
+      "timeFraction": 0.5,
+      "surfaceIntersectionPairs": 0,
+      "regions": {}
+    },
+    {
+      "clip": "Realistic_Punch_Jab",
+      "timeFraction": 0.75,
+      "surfaceIntersectionPairs": 0,
+      "regions": {}
+    },
+    {
+      "clip": "Realistic_Punch_Jab",
+      "timeFraction": 1,
+      "surfaceIntersectionPairs": 0,
+      "regions": {}
+    },
+    {
+      "clip": "Realistic_Roll",
+      "timeFraction": 0,
+      "surfaceIntersectionPairs": 0,
+      "regions": {}
+    },
+    {
+      "clip": "Realistic_Roll",
+      "timeFraction": 0.25,
+      "surfaceIntersectionPairs": 0,
+      "regions": {}
+    },
+    {
+      "clip": "Realistic_Roll",
+      "timeFraction": 0.5,
+      "surfaceIntersectionPairs": 0,
+      "regions": {}
+    },
+    {
+      "clip": "Realistic_Roll",
+      "timeFraction": 0.75,
+      "surfaceIntersectionPairs": 0,
+      "regions": {}
+    },
+    {
+      "clip": "Realistic_Roll",
+      "timeFraction": 1,
+      "surfaceIntersectionPairs": 0,
+      "regions": {}
+    },
+    {
+      "clip": "Realistic_Spell_Simple_Shoot",
+      "timeFraction": 0,
+      "surfaceIntersectionPairs": 0,
+      "regions": {}
+    },
+    {
+      "clip": "Realistic_Spell_Simple_Shoot",
+      "timeFraction": 0.25,
+      "surfaceIntersectionPairs": 0,
+      "regions": {}
+    },
+    {
+      "clip": "Realistic_Spell_Simple_Shoot",
+      "timeFraction": 0.5,
+      "surfaceIntersectionPairs": 0,
+      "regions": {}
+    },
+    {
+      "clip": "Realistic_Spell_Simple_Shoot",
+      "timeFraction": 0.75,
+      "surfaceIntersectionPairs": 0,
+      "regions": {}
+    },
+    {
+      "clip": "Realistic_Spell_Simple_Shoot",
+      "timeFraction": 1,
+      "surfaceIntersectionPairs": 0,
+      "regions": {}
+    },
+    {
+      "clip": "Realistic_Sprint_Loop",
+      "timeFraction": 0,
+      "surfaceIntersectionPairs": 9,
+      "regions": {
+        "spine_03": 36
+      }
+    },
+    {
+      "clip": "Realistic_Sprint_Loop",
+      "timeFraction": 0.25,
+      "surfaceIntersectionPairs": 0,
+      "regions": {}
+    },
+    {
+      "clip": "Realistic_Sprint_Loop",
+      "timeFraction": 0.5,
+      "surfaceIntersectionPairs": 0,
+      "regions": {}
+    },
+    {
+      "clip": "Realistic_Sprint_Loop",
+      "timeFraction": 0.75,
+      "surfaceIntersectionPairs": 0,
+      "regions": {}
+    },
+    {
+      "clip": "Realistic_Sprint_Loop",
+      "timeFraction": 1,
+      "surfaceIntersectionPairs": 9,
+      "regions": {
+        "spine_03": 36
+      }
+    },
+    {
+      "clip": "Realistic_Sword_Attack",
+      "timeFraction": 0,
+      "surfaceIntersectionPairs": 22,
+      "regions": {
+        "spine_03": 88
+      }
+    },
+    {
+      "clip": "Realistic_Sword_Attack",
+      "timeFraction": 0.25,
+      "surfaceIntersectionPairs": 127,
+      "regions": {
+        "spine_03": 243,
+        "Left": 154,
+        "Mid": 22,
+        "Right": 44
+      }
+    },
+    {
+      "clip": "Realistic_Sword_Attack",
+      "timeFraction": 0.5,
+      "surfaceIntersectionPairs": 0,
+      "regions": {}
+    },
+    {
+      "clip": "Realistic_Sword_Attack",
+      "timeFraction": 0.75,
+      "surfaceIntersectionPairs": 0,
+      "regions": {}
+    },
+    {
+      "clip": "Realistic_Sword_Attack",
+      "timeFraction": 1,
+      "surfaceIntersectionPairs": 22,
+      "regions": {
+        "spine_03": 88
+      }
+    },
+    {
+      "clip": "Realistic_Sword_Idle",
+      "timeFraction": 0,
+      "surfaceIntersectionPairs": 9,
+      "regions": {
+        "spine_03": 36
+      }
+    },
+    {
+      "clip": "Realistic_Sword_Idle",
+      "timeFraction": 0.25,
+      "surfaceIntersectionPairs": 10,
+      "regions": {
+        "spine_03": 40
+      }
+    },
+    {
+      "clip": "Realistic_Sword_Idle",
+      "timeFraction": 0.5,
+      "surfaceIntersectionPairs": 9,
+      "regions": {
+        "spine_03": 36
+      }
+    },
+    {
+      "clip": "Realistic_Sword_Idle",
+      "timeFraction": 0.75,
+      "surfaceIntersectionPairs": 10,
+      "regions": {
+        "spine_03": 40
+      }
+    },
+    {
+      "clip": "Realistic_Sword_Idle",
+      "timeFraction": 1,
+      "surfaceIntersectionPairs": 9,
+      "regions": {
+        "spine_03": 36
+      }
+    },
+    {
+      "clip": "Realistic_Walk_Loop",
+      "timeFraction": 0,
+      "surfaceIntersectionPairs": 0,
+      "regions": {}
+    },
+    {
+      "clip": "Realistic_Walk_Loop",
+      "timeFraction": 0.25,
+      "surfaceIntersectionPairs": 0,
+      "regions": {}
+    },
+    {
+      "clip": "Realistic_Walk_Loop",
+      "timeFraction": 0.5,
+      "surfaceIntersectionPairs": 0,
+      "regions": {}
+    },
+    {
+      "clip": "Realistic_Walk_Loop",
+      "timeFraction": 0.75,
+      "surfaceIntersectionPairs": 0,
+      "regions": {}
+    },
+    {
+      "clip": "Realistic_Walk_Loop",
+      "timeFraction": 1,
+      "surfaceIntersectionPairs": 0,
+      "regions": {}
+    }
+  ]
+}

@@ -202,3 +202,24 @@ export const KITS = [
 
 // 포탑(기관사 소환물) 전용 정의
 export const TURRET = { id: 'turret', name: '포탑', role: '소환물', col: C(0x5e6670, 0xb08a3a, 0x5ad8ff), hp: 450, speed: 0, range: 18, sk: [], basic: null };
+
+// 12-06 PD: 피격 FX는 공격 스킬이 고른다. 스킬(또는 그 안의 op)에 hitFx: '<id>'를 적으면 그 FX를 쓰고,
+// 적지 않은 피해 스킬은 '<캐릭터 id>.<슬롯>' 기본 id를 받는다(슬롯: basic, q, e, f, r / 태세 스킬은 뒤에 .fire·.ice).
+// id에 맞는 시각 FX는 fx.js(Codex)의 hitFx가 그리고, 없는 id는 공용 피격 FX로 대신한다.
+// 착지·부착 폭탄·포탄·연계 같은 하위 op는 자기 hitFx가 없으면 스킬 id를 물려받는다.
+const HIT_SLOTS = ['q', 'e', 'f', 'r'];
+function inheritHitFx(o, id) {
+  if (Array.isArray(o)) { for (const v of o) inheritHitFx(v, id); return; }
+  if (!o || typeof o !== 'object') return;
+  if (o.hitFx) id = o.hitFx; else if (o.dmg != null || o.exec) o.hitFx = id;
+  for (const k in o) if (k !== 'fx' && o[k] && typeof o[k] === 'object') inheritHitFx(o[k], id);
+}
+function specHitFx(s, id) { if (!s) return; s.hitFx ||= id; inheritHitFx(s.ops, s.hitFx); }
+for (const kit of KITS) {
+  specHitFx(kit.basic, kit.id + '.basic');
+  kit.sk.forEach((s, i) => {
+    const slot = kit.id + '.' + HIT_SLOTS[i];
+    if (s.stance) for (const [k, v] of Object.entries(s.stance)) specHitFx(v, slot + '.' + k);
+    else specHitFx(s, slot);
+  });
+}

@@ -1,0 +1,78 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><title>실제 GLB 손 그립 검사</title>
+<style>body{background:#15202b;color:#e1e8ef;font:15px system-ui;margin:32px}pre{white-space:pre-wrap}button{padding:12px;font:inherit}</style>
+<h1>실제 GLB 손 그립 검사</h1><p>three.js로 전달 파일을 다시 읽고 소켓 부모·위치·실제 무기 스킨 가중치와 19개 동작의 접촉을 검사합니다.</p>
+<button id="run">20종 검사</button><pre id="status">준비</pre><details><summary>상세 검사 결과</summary><pre id="result"></pre></details>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {applyHandContact,resetHandContact,restoreHandContact} from './assets/realistic/hand-contact-ik.js';
+const status=document.getElementById('status'),result=document.getElementById('result'),button=document.getElementById('run');
+const errors=[];addEventListener('error',e=>errors.push(String(e.message)));addEventListener('unhandledrejection',e=>errors.push(String(e.reason)));
+const V=()=>new THREE.Vector3(),assert=(test,message)=>{if(!test)throw Error(message)};
+async function run(){button.disabled=true;const results=[];try{
+ const roster=await(await fetch('./assets/realistic/manifest.json')).json();
+ const ids=new URLSearchParams(location.search).get('ids')?.split(',')||roster.characters.map(c=>c.id);
+ for(const id of ids){status.textContent='검사 중: '+id;await new Promise(requestAnimationFrame);
+  const report=await(await fetch('./assets/realistic/'+id+'-report.json')).json();assert(report.grip,id+': missing grip revision');
+  const gltf=await new GLTFLoader().loadAsync('./assets/realistic/'+id+'.glb'),root=gltf.scene;
+  root.updateMatrixWorld(true);const meshes=[];root.traverse(o=>{if(o.isSkinnedMesh)meshes.push(o)});
+  const skeleton=meshes[0].skeleton,handIndex=skeleton.bones.findIndex(b=>b.name==='hand_l');
+  function bindHandPoint(name){const index=skeleton.bones.findIndex(b=>b.name===name),matrix=skeleton.boneInverses[index].clone().invert();return V().setFromMatrixPosition(matrix).applyMatrix4(skeleton.boneInverses[handIndex]);}
+  const knuckles=['index','middle','ring','pinky'].map(n=>bindHandPoint(n+'_01_l'));
+  const across=knuckles[0].clone().sub(knuckles[3]).normalize(),middle=knuckles.reduce((sum,v)=>sum.add(v),V()).multiplyScalar(.25),along=middle.clone().addScaledVector(across,-middle.dot(across)).normalize();
+  const palmNormal=across.clone().cross(along).normalize();if(palmNormal.dot(bindHandPoint('thumb_03_l').sub(middle))<0)palmNormal.negate();
+  const shaftAttachment=report.grip.attachments.find(a=>a.label==='bow')||report.grip.attachments.find(a=>a.label==='primary');
+  const sockets=[];for(const a of report.grip.attachments){const name=a.label==='primary'?'Grip_primary':'Grip_'+a.label;
+   const socket=root.getObjectByName(name),bone=root.getObjectByName(a.hand);assert(socket&&socket.parent===bone,id+': socket parent '+name);
+   const expected=new THREE.Vector3(...a.handLocalGrip).applyMatrix4(bone.matrixWorld);const error=expected.distanceTo(socket.getWorldPosition(V()));assert(error<.001,id+': socket offset '+name+' '+error);sockets.push({name,error});
+   for(const sample of a.handLocalSurfaceSamples){const point=new THREE.Vector3(...sample);let found=false;
+    for(const mesh of meshes){const p=mesh.geometry.attributes.position,w=mesh.geometry.attributes.skinWeight,j=mesh.geometry.attributes.skinIndex;
+     const joint=mesh.skeleton.bones.findIndex(b=>b.name===a.hand),toHand=mesh.skeleton.boneInverses[joint].clone().multiply(mesh.bindMatrix);
+     for(let i=0;i<p.count;i++){if(V().fromBufferAttribute(p,i).applyMatrix4(toHand).distanceTo(point)>.0001)continue;found=true;
+      const weights=[w.getX(i),w.getY(i),w.getZ(i),w.getW(i)],joints=[j.getX(i),j.getY(i),j.getZ(i),j.getW(i)];
+      for(let k=0;k<4;k++)if(weights[k]>.00001)assert(weights[k]>.99999&&mesh.skeleton.bones[joints[k]].name===a.hand,id+': actual weapon weight '+name);
+     }
+    }assert(found,id+': missing exported weapon sample '+name);
+   }
+  }
+  const mixer=new THREE.AnimationMixer(root),clips=[];let worstKey=0,worstHalf=0;
+  for(const clip of gltf.animations){resetHandContact(root);mixer.stopAllAction();const action=mixer.clipAction(clip).reset().setLoop(THREE.LoopOnce,1);action.clampWhenFinished=true;action.play();
+   const row=report.grip.clips.find(c=>'Realistic_'+c.name===clip.name);assert(row,id+': unknown clip '+clip.name);
+   const required=row.supportContactRequired;let key=0,half=0,maxBendPlaneStepDegrees=0,previousBend,maxWrist={l:0,r:0},minPalmAngle=180,maxPalmAngle=0,rawKey=0,rawHalf=0,maxPrimaryIKShiftM=0,referencePeakShiftM=null;const referencePeak=clip.name==='Realistic_Sword_Attack'?.25:clip.name==='Realistic_Pistol_Shoot'?.05:null;
+   for(let k=0;k<=(row.frames-1)*2;k++){restoreHandContact(root);mixer.setTime(k/(report.grip.frameRate*2));root.updateMatrixWorld(true);
+    if(required){const raw=root.getObjectByName('Grip_support').getWorldPosition(V()).distanceTo(root.getObjectByName('Grip_supportPalm').getWorldPosition(V()));if(k%2)rawHalf=Math.max(rawHalf,raw);else rawKey=Math.max(rawKey,raw);
+     const correction=applyHandContact(root,{id,clip:clip.name,delta:1/(report.grip.frameRate*2)});maxPrimaryIKShiftM=Math.max(maxPrimaryIKShiftM,correction?.primaryShiftM||0);if(referencePeak!==null&&k===Math.round(referencePeak*clip.duration*report.grip.frameRate*2))referencePeakShiftM=correction?.primaryShiftM;
+     const a=root.getObjectByName('Grip_support').getWorldPosition(V()),b=root.getObjectByName('Grip_supportPalm').getWorldPosition(V());const distance=a.distanceTo(b);if(k%2)half=Math.max(half,distance);else key=Math.max(key,distance);
+     for(const side of ['l','r']){const elbow=root.getObjectByName('lowerarm_'+side).getWorldPosition(V()),bone=root.getObjectByName('hand_'+side),wrist=bone.getWorldPosition(V()),handDirection=V().setFromMatrixColumn(bone.matrixWorld,1).normalize();maxWrist[side]=Math.max(maxWrist[side],THREE.MathUtils.radToDeg(wrist.sub(elbow).normalize().angleTo(handDirection)));}
+     const normal=palmNormal.clone().transformDirection(root.getObjectByName('hand_l').matrixWorld),shaft=new THREE.Vector3(...shaftAttachment.handLocalAxis).transformDirection(root.getObjectByName(shaftAttachment.hand).matrixWorld),palmAngle=THREE.MathUtils.radToDeg(normal.angleTo(shaft));minPalmAngle=Math.min(minPalmAngle,palmAngle);maxPalmAngle=Math.max(maxPalmAngle,palmAngle);
+     if(k%2===0){const shoulder=root.getObjectByName('upperarm_l').getWorldPosition(V()),elbow=root.getObjectByName('lowerarm_l').getWorldPosition(V()),wrist=root.getObjectByName('hand_l').getWorldPosition(V());const direction=wrist.clone().sub(shoulder).normalize(),upper=elbow.clone().sub(shoulder),bend=upper.clone().addScaledVector(direction,-upper.dot(direction));
+      if(bend.length()>.01){bend.normalize();if(previousBend){const transported=previousBend.bend.clone().applyQuaternion(new THREE.Quaternion().setFromUnitVectors(previousBend.direction,direction));const angle=THREE.MathUtils.radToDeg(transported.angleTo(bend));maxBendPlaneStepDegrees=Math.max(maxBendPlaneStepDegrees,angle);}previousBend={direction,bend};}else previousBend=undefined;
+     }
+    }
+   }
+   assert(rawKey<.002,id+'/'+clip.name+': authored keyframe support '+rawKey);assert(key<.002,id+'/'+clip.name+': live keyframe support '+key);assert(half<.002,id+'/'+clip.name+': live interpolated support '+half);assert(maxBendPlaneStepDegrees<60,id+'/'+clip.name+': elbow bend-plane flip '+maxBendPlaneStepDegrees);assert(Math.max(...Object.values(maxWrist))<125,id+'/'+clip.name+': excessive wrist bend '+JSON.stringify(maxWrist));
+   worstKey=Math.max(worstKey,key);worstHalf=Math.max(worstHalf,half);clips.push({clip:clip.name,required,rawMaxKeyM:rawKey,rawMaxHalfM:rawHalf,runtimeIKRequired:rawHalf>.03,maxPrimaryIKShiftM,referencePeakNormalized:referencePeak,referencePeakShiftM,maxKeyM:key,maxHalfM:half,maxBendPlaneStepDegrees,maxWristDegrees:maxWrist,minPalmNormalShaftAngleDegrees:required?minPalmAngle:90,maxPalmNormalShaftAngleDegrees:required?maxPalmAngle:90,maxPalmNormalShaftDeviationDegrees:required?Math.max(Math.abs(90-minPalmAngle),Math.abs(90-maxPalmAngle)):0});
+  }
+  let weightedApi=null;
+  if(report.grip.twoHand){
+   const bones=['r','l'].flatMap(side=>['upperarm_','lowerarm_','hand_'].map(name=>root.getObjectByName(name+side))),protectedBones=['Root','pelvis','spine_03','thigh_l','thigh_r'].map(name=>root.getObjectByName(name)).filter(Boolean),testClip=gltf.animations.find(c=>c.name==='Realistic_Sword_Attack'),cases=[];
+   const prepare=()=>{resetHandContact(root);mixer.stopAllAction();mixer.clipAction(testClip).reset().play();mixer.setTime(testClip.duration*.25);root.updateMatrixWorld(true);};
+   prepare();const input=bones.map(b=>b.quaternion.clone());applyHandContact(root,{id,contactWeight:1,carryWeight:0,delta:1/60});const full=bones.map(b=>b.quaternion.clone());
+   for(const weight of [0,.5,1]){prepare();const before=protectedBones.map(b=>b.quaternion.clone());const result=applyHandContact(root,{id,clip:'Realistic_Roll',contactWeight:weight,carryWeight:0,delta:1/60});
+    bones.forEach((bone,i)=>assert(bone.quaternion.clone().normalize().angleTo(input[i].clone().slerp(full[i],weight).normalize())<.00001,id+': weighted local rotation '+weight));
+    protectedBones.forEach((bone,i)=>assert(bone.quaternion.clone().normalize().angleTo(before[i].normalize())<.00001,id+': protected body channel'));
+    assert(weight!==1||result.afterM<.002,id+': explicit weight must override release clip');cases.push({contactWeight:weight,afterM:result?.afterM??null});
+   }
+   root.position.set(2,.3,-1);root.rotation.y=1.2;root.scale.setScalar(.85);
+   for(const carryWeight of [0,.5,1]){prepare();const before=bones.map(b=>b.position.clone()),result=applyHandContact(root,{id,clip:'Realistic_Roll',contactWeight:1,carryWeight,delta:1/60});assert(result.afterM<.002,id+': transformed carry contact '+carryWeight);bones.forEach((bone,i)=>assert(bone.position.distanceTo(before[i])<1e-9,id+': limb translation changed'));cases.push({contactWeight:1,carryWeight,transformed:true,afterM:result.afterM});}
+   weightedApi={status:'PASS',cases};root.position.set(0,0,0);root.rotation.set(0,0,0);root.scale.setScalar(1);
+  }
+  assert(gltf.animations.length===(report.animationClipCount||18),id+': clip count');const skeletons=new Set(meshes.map(m=>m.skeleton));assert([...skeletons].every(s=>s.bones.length===53),id+': joint count');
+  mixer.stopAllAction();mixer.uncacheRoot(root);for(const s of skeletons)s.dispose();
+  for(const mesh of meshes){mesh.geometry.dispose();for(const m of Array.isArray(mesh.material)?mesh.material:[mesh.material]){for(const v of Object.values(m))if(v?.isTexture)v.dispose();m.dispose();}}
+  results.push({id,assetSha256:report.sha256,status:'PASS',worstKeyM:worstKey,worstHalfM:worstHalf,sockets,clips,weightedApi});
+ }
+ const report={status:'PASS',scope:'actual GLB + mandatory hand-contact-ik.js art adapter; authored keys, skin weights, sockets, live contact/wrist/planes in delivered clips; raw pre-IK errors retained',count:results.length,errors,results};result.textContent=JSON.stringify(report,null,2);await fetch('/grip-qa-report',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(report)});status.textContent='PASS '+results.length+'종 (실시간 그립 보정 포함)';
+ }catch(e){status.textContent='FAIL '+e;result.textContent=JSON.stringify({status:'FAIL',error:String(e),errors,results},null,2);}finally{button.disabled=false;}}
+button.onclick=run;if(new URLSearchParams(location.search).has('auto'))run();
+</script></html>

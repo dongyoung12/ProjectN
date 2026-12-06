@@ -14,9 +14,9 @@ $nameFont = New-Object System.Drawing.Font 'Malgun Gothic',16
 $detailFont = New-Object System.Drawing.Font 'Malgun Gothic',10
 $brush = New-Object System.Drawing.SolidBrush ([System.Drawing.Color]::FromArgb(235,235,225))
 $mutedBrush = New-Object System.Drawing.SolidBrush ([System.Drawing.Color]::FromArgb(172,186,196))
-$title = if ($View -eq 'front') {'ProjectN · 실사풍 20종 외형 초벌 / 정면'} else {'ProjectN · 실사풍 20종 외형 초벌 / 백뷰'}
+$title = if ($View -eq 'front') {'ProjectN · 실사풍 20종 무기 그립 수정 / 정면'} else {'ProjectN · 실사풍 20종 무기 그립 수정 / 백뷰'}
 $graphics.DrawString($title,$titleFont,$brush,[single]20,[single]12)
-$graphics.DrawString('실제 Blender 모델 · 최종 아트/전투 적용 전 검토용',$detailFont,$mutedBrush,[single]22,[single]52)
+$graphics.DrawString('실제 Blender 모델 · 손 부착 수정 · 게임 혼합/게시 검증 별도',$detailFont,$mutedBrush,[single]22,[single]52)
 for ($characterIndex=0; $characterIndex -lt $characterRoster.Count; $characterIndex++) {
  $config = $characterRoster[$characterIndex]
  $previewPath = Join-Path $previewRoot ($config.id+'-'+$View+'.png')

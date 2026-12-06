@@ -1,6 +1,6 @@
 """Authored hand attachments and length-preserving arm contact, baked into GLB.
 
-Only the seven two-handed characters may change arm translations/rotations.
+Seven two-handed characters and the two shield support arms may change poses.
 No timing, torso, root, pelvis or leg channels are changed. Socket empties are
 exported as ordinary nodes, never additional joints. See GRIPS.md for scope.
 """
@@ -23,7 +23,10 @@ def hand_frame(rig, side):
     normal=across.cross(along).normalized()
     # Mirror the thumb-side convention on the left hand.
     thumb=inverse@rig.data.bones['thumb_03_'+side].head_local
-    if normal.dot(thumb-middle)<0:normal=-normal;along=-along
+    # Keep "along" pointing from wrist towards fingertips on BOTH hands.
+    # Mirroring must reverse the transverse shaft axis, not finger direction;
+    # reversing along made a geometrically attached left wrist fold backwards.
+    if normal.dot(thumb-middle)<0:normal=-normal;across=-across
     center=middle+normal*.018
     return {'center':center,'axis':across,'along':along,'normal':normal,
             'frame':Matrix((across,along,normal)).transposed()}
@@ -44,18 +47,40 @@ def prepare(config, body, rig):
     result={'id':identifier,'twoHand':identifier in TWO_HAND,'hands':frames,
             'relative':relative,'attachments':[],'supportOffset':None,'weaponLengthChange':0.0}
     references={}
+    torso_references={}
     for name in ['Sword_Idle','Idle_Loop','Pistol_Aim_Neutral']:
         action=bpy.data.actions['Realistic_'+name]
         rig.animation_data.action=action;rig.animation_data.action_slot=action.slots[0]
         bpy.context.scene.frame_set(0);bpy.context.view_layer.update()
         references[name]={s:rig.pose.bones['hand_'+s].matrix.to_3x3().copy() for s in ['r','l']}
+        torso_references[name]=(rig.pose.bones['spine_03'].matrix@rig.data.bones['spine_03'].matrix_local.inverted()).to_3x3()
     rig.animation_data.action=None
     for pose in rig.pose.bones:pose.matrix_basis.identity()
     bpy.context.view_layer.update()
     def direction(world,side='r',clip='Sword_Idle'):
         return references[clip][side].inverted()@Vector(world)
-    up=direction((0,0,1))
+    ready_axis=Vector((0,-.42,1)).normalized()
+    up=direction(ready_axis)
     forward=direction((0,-1,0),clip='Pistol_Aim_Neutral')
+    result['visualAxisLocal']=forward if identifier in ['hunter','gunner','archer'] else up
+    result['bowUpLocal']=direction((0,0,1),clip='Pistol_Aim_Neutral')
+    ranged=identifier in ['hunter','gunner','archer']
+    reference='Pistol_Aim_Neutral' if ranged else 'Sword_Idle'
+    result['heldRotation']=torso_references[reference].inverted()@references[reference]['r']
+    # Shield geometry was calibrated against GLOBAL front/up. Applying the
+    # current torso deformation directly makes its entire plane follow the
+    # torso; subtracting the crouched calibration torso pitch tilts its upper
+    # edge back into the chest during a roll.
+    result['shieldRotation']=references['Sword_Idle']['l']
+    if identifier in ['hunter','gunner']:
+        normal=direction((0,0,1),clip='Pistol_Aim_Neutral')
+        along=normal.cross(forward).normalized();normal=forward.cross(along).normalized()
+        result['relative']=Matrix((forward,along,normal)).transposed()@left['frame'].inverted()
+    elif identifier=='archer':
+        axis=direction((0,0,1),clip='Pistol_Aim_Neutral');normal=forward
+        along=normal.cross(axis).normalized()
+        result['relative']=Matrix((axis,along,normal)).transposed()@left['frame'].inverted()
+    relative=result['relative']
     steel=next(m for m in bpy.data.materials if m.name=='Forged_steel')
     leather=next(m for m in bpy.data.materials if m.name=='Worn_umber_leather')
     def handle(name,center,axis=(1,0,0),length=.065,radius=.010):
@@ -87,22 +112,23 @@ def prepare(config, body, rig):
         return item
     def melee(label,names,a,b,side='r',grip_t=-.04):
         a,b=Vector(a),Vector(b);axis=(b-a).normalized()
-        return add(label,side,names,a+axis*grip_t,axis,target=direction((0,0,1),side),tip=b)
+        target=frames[side]['axis'] if result['twoHand'] else direction(ready_axis,side)
+        return add(label,side,names,a+axis*grip_t,axis,target=target,tip=b)
     if kind=='rifle':
         a,b=Vector((-.12,.145,.49)),Vector((.17,.145,.97));grip=a.lerp(b,.30)
         handle('Rifle_trigger_grip',grip,(1,0,0),.06,.009)
-        item=add('primary','r',['Rifle_'],grip,b-a,target=forward,tip=b)
-        result['supportOffset']=forward*.19
+        item=add('primary','r',['Rifle_'],grip,b-a,target=right['along'],tip=b)
+        result['supportOffset']=right['along']*(h*.116)
     elif kind=='greatsword':
         a,b=Vector((-.13,.15,.47)),Vector((.18,.15,1.13));axis=(b-a).normalized()
         # Longer wrapping on the existing hilt, blade unchanged; <10% total length.
         cylinder('Two_hand_pommel_wrap',(a-axis*.14)*h,(a-axis*.025)*h,h*.011,leather,rig,'spine_03',12)
         item=melee('primary',['Broad_greatsword','Two_hand_pommel_wrap'],a,b)
-        result['supportOffset']=-item['axis']*.12
+        result['supportOffset']=-item['axis']*(h*.073)
         result['weaponLengthChange']=.06
     elif kind=='axe':
         item=melee('primary',['Axe_'],(-.12,.15,.43),(.17,.15,1.08),grip_t=.11)
-        result['supportOffset']=-item['axis']*.12
+        result['supportOffset']=-item['axis']*(h*.073)
     elif kind in ['ward','tower']:
         handle('Shield_palm_handle',(-.08,.18,.66))
         shield_up=direction((0,0,1),'l');shield_front=direction((0,-1,0),'l')
@@ -124,24 +150,22 @@ def prepare(config, body, rig):
             item=melee('secondary' if side=='l' else 'primary',['Left_blade' if sign<0 else 'Right_blade'],
                        (sign*.10,.14,.51),(sign*.23,.14,.83 if kind=='twinblades' else .69),side)
     elif kind=='cannon':
-        a,b=Vector((-.11,.22,.55)),Vector((.18,.22,1.04));grip=a.lerp(b,.20)
+        a,b=Vector((-.11,.22,.55)),Vector((.18,.22,1.04));grip=a.lerp(b,.06)
         handle('Cannon_trigger_grip',grip,(1,0,0),.06,.012)
-        item=add('primary','r',['Cannon_'],grip,b-a,target=forward,tip=b)
-        result['supportOffset']=forward*.20
+        item=add('primary','r',['Cannon_'],grip,b-a,target=right['along'],tip=b)
+        result['supportOffset']=right['along']*(h*.123)
     elif kind=='bow':
         # Bow in left hand, nocked shaft in right. String is rebuilt after merge.
         for obj in list(bpy.context.scene.objects):
             if obj.name.startswith('Bow_string'):bpy.data.objects.remove(obj,do_unlink=True)
         handle('Bow_wrapped_grip',(-.26,.18,.73),(0,0,1),.07,.009)
-        bow_up=(references['Pistol_Aim_Neutral']['r']@relative).inverted()@Vector((0,0,1))
+        bow_up=left['axis']
         bow=add('bow','l',['Recurved_wood_bow','Bow_wrapped_grip'],(-.26,.18,.73),(0,0,1),target=bow_up,tip=(-.16,.18,1.08))
         # An actual held arrow, distinct from the six arrows in the quiver.
         cylinder('Nocked_arrow',Vector((0,0,0)),Vector((0,0,h*.38)),h*.0018,leather,rig,'spine_03',10)
-        item=add('primary','r',['Nocked_arrow'],(0,0,.035),(0,0,1),target=forward,radius=.004,tip=(0,0,.38))
-        result['supportOffset']=forward*.30
+        item=add('primary','r',['Nocked_arrow'],(0,0,.035),(0,0,1),target=right['along'],radius=.004,tip=(0,0,.38))
+        result['supportOffset']=right['along']*(h*.185)
         # Left hand's shaft direction is vertical in the aiming calibration.
-        relative=right['frame']@Matrix.Diagonal(Vector((1,-1,-1)))@left['frame'].inverted()
-        result['relative']=relative
         # A V-shaped string: end vertices follow the left-hand bow while the
         # nock follows the right-hand arrow. No topology-changing simulation.
         nock=rig.data.bones['hand_r'].matrix_local@right['center']
@@ -165,13 +189,18 @@ def prepare(config, body, rig):
         item=melee('primary',['Wrench_grip','Wrench_jaw'],(-.16,.21,.46),(.08,.21,.94),grip_t=.08)
     elif kind in ['crystalstaff','lanternstaff','scythe','spear']:
         item=add('primary','r',['Carved_staff','Staff_binding','Faceted_quartz','Lantern_cage','Lantern_glass','Leaf_spearhead','Single_forged_scythe_blade'],
-                 (.15,.13,.65),(0,0,1),target=up if result['twoHand'] else direction((0,0,1),clip='Idle_Loop'),tip=(.15,.13,1.30 if kind=='spear' else 1.14))
-        if result['twoHand']:result['supportOffset']=-item['axis']*.14
+                 (.15,.13,.65),(0,0,1),target=right['axis'] if result['twoHand'] else direction((0,0,1),clip='Idle_Loop'),tip=(.15,.13,1.30 if kind=='spear' else 1.14))
+        if result['twoHand']:result['supportOffset']=-item['axis']*(h*.086)
     elif kind=='bombs':
         item=add('primary','r',['Held_bomb','Held_fuse'],(0,-.20,.65),(1,0,0),radius=.027,tip=(.01,-.20,.70))
     elif kind=='stonehammer':
         item=melee('primary',['Stone_hammer_haft','Chiseled_stone_head'],(-.14,.14,.4),(.14,.14,.98),grip_t=.16)
     else:raise RuntimeError('No grip specification '+kind)
+    if result['twoHand'] and identifier not in ['hunter','gunner','archer']:
+        axis=next(a['axis'] for a in result['attachments'] if a['label']=='primary')
+        normal=-right['normal'];normal=(normal-axis*normal.dot(axis)).normalized()
+        along=normal.cross(axis).normalized()
+        result['relative']=Matrix((axis,along,normal)).transposed()@left['frame'].inverted()
     return result
 
 
@@ -182,7 +211,7 @@ def set_matrix(pose, desired, parent_matrix=None):
     else:pose.matrix_basis=pose.bone.matrix_local.inverted()@desired
 
 
-def solve_arm(rig,side,wrist,rotation,pole):
+def solve_arm(rig,side,wrist,rotation,pole,state=None,fps=30):
     """Analytic two-bone IK: no stretching, deterministic elbow plane."""
     upper=rig.pose.bones['upperarm_'+side];lower=rig.pose.bones['lowerarm_'+side];hand=rig.pose.bones['hand_'+side]
     shoulder=upper.head.copy();a=upper.bone.length;b=lower.bone.length
@@ -191,9 +220,39 @@ def solve_arm(rig,side,wrist,rotation,pole):
     planar=pole-shoulder-direction*(pole-shoulder).dot(direction)
     if planar.length<.0001:planar=upper.matrix.to_3x3().col[0].cross(direction)
     planar.normalize()
+    if state is not None:
+        capped=False
+        previous=state.get(side)
+        if previous is not None:
+            transported=previous['direction'].rotation_difference(direction)@previous['plane']
+            transported-=direction*transported.dot(direction);transported.normalize()
+            angle=math.atan2(direction.dot(transported.cross(planar)),max(-1,min(1,transported.dot(planar))))
+            limit=math.radians(480/fps)
+            capped=abs(angle)>limit
+            planar=Quaternion(direction,max(-limit,min(limit,angle)))@transported
+        state[side]={'direction':direction.copy(),'plane':planar.copy(),'capped':capped}
     along=(distance*distance+a*a-b*b)/(2*distance)
-    elbow=shoulder+direction*along+planar*math.sqrt(max(0,a*a-along*along))
+    radius=math.sqrt(max(0,a*a-along*along))
     actual=shoulder+direction*distance
+    hand_direction=rotation@Vector((0,1,0))
+    def wrist_bend(plane):
+        e=shoulder+direction*along+plane*radius
+        return math.degrees((actual-e).normalized().angle(hand_direction))
+    if wrist_bend(planar)>115:
+        ideal=-hand_direction+direction*hand_direction.dot(direction)
+        if ideal.length>1e-6:
+            ideal.normalize()
+            angle=math.atan2(direction.dot(planar.cross(ideal)),max(-1,min(1,planar.dot(ideal))))
+            if wrist_bend(ideal)<=115:
+                lo=0.0;hi=1.0
+                for _ in range(16):
+                    mid=(lo+hi)*.5;p=Quaternion(direction,angle*mid)@planar
+                    if wrist_bend(p)>115:lo=mid
+                    else:hi=mid
+                planar=Quaternion(direction,angle*hi)@planar
+            else:planar=ideal
+    if state is not None:state[side]['plane']=planar.copy()
+    elbow=shoulder+direction*along+planar*radius
     matrices=[]
     for bone,start,end in [(upper,shoulder,elbow),(lower,elbow,actual)]:
         old=bone.matrix.to_quaternion()
@@ -239,6 +298,109 @@ def finger_pose(rig,side,frame,radius):
     return channels
 
 
+def natural_hand(frame,shaft,forearm,barrel=False):
+    """Keep the weapon axis while choosing an anatomical wrist twist."""
+    shaft=shaft.normalized()
+    if barrel:
+        along=shaft
+        across=forearm-along*forearm.dot(along)
+        if across.length<.001:across=along.orthogonal()
+        across.normalize()
+    else:
+        across=shaft
+        along=forearm-across*forearm.dot(across)
+        if along.length<.001:along=across.orthogonal()
+        along.normalize()
+    normal=across.cross(along).normalized()
+    return (Matrix((across,along,normal)).transposed()@frame['frame'].inverted()).to_quaternion()
+
+
+def continuous_hand(candidate,axis,frame,previous,fps,forearm,barrel=False):
+    if previous is None:return candidate
+    transported=previous['axis'].rotation_difference(axis)@previous['rotation']
+    control=frame['axis'] if barrel else frame['along']
+    before=transported@control;after=candidate@control
+    before=(before-axis*before.dot(axis)).normalized();after=(after-axis*after.dot(axis)).normalized()
+    angle=math.atan2(axis.dot(before.cross(after)),max(-1,min(1,before.dot(after))))
+    limit=math.radians(480/fps)
+    limited=max(-limit,min(limit,angle))
+    chosen=Quaternion(axis,limited)@transported
+    # A rate limit must not preserve a backwards wrist after the forearm passes
+    # a shaft-axis singularity. Move only as far as needed towards the natural
+    # grip to keep wrist bend within 110 degrees, retaining the weapon axis.
+    def bend(q):return math.degrees((q@Vector((0,1,0))).angle(forearm))
+    if bend(chosen)>115 and bend(candidate)<115:
+        lo=0.0;hi=1.0
+        for _ in range(14):
+            mid=(lo+hi)*.5;q=Quaternion(axis,limited+(angle-limited)*mid)@transported
+            if bend(q)>115:lo=mid
+            else:hi=mid
+        chosen=Quaternion(axis,limited+(angle-limited)*hi)@transported
+    return chosen
+
+
+def reachable_wrist(wanted,c1,c2,a,b,normal,threshold):
+    """Project into the convex reach lens and a feasible torso clearance."""
+    first=c1+normal*a;second=c2+normal*b
+    if (first-c2).length<=b:frontmost=first
+    elif (second-c1).length<=a:frontmost=second
+    else:
+        centers=c2-c1;d=centers.length;axis=centers.normalized()
+        if d>a+b:raise RuntimeError('Disjoint arm reach spheres')
+        x=(a*a-b*b+d*d)/(2*d);circle=c1+axis*x
+        radial=normal-axis*normal.dot(axis)
+        if radial.length<1e-6:radial=axis.orthogonal()
+        frontmost=circle+radial.normalized()*math.sqrt(max(0,a*a-x*x))
+    requested=threshold;threshold=min(threshold,frontmost.dot(normal)-.002)
+    wrist=wanted.copy()
+    for _ in range(96):
+        for center,radius in [(c1,a),(c2,b)]:
+            offset=wrist-center
+            if offset.length>radius:wrist=center+offset.normalized()*radius
+    if max((wrist-c1).length-a,(wrist-c2).length-b)>.00001:wrist=frontmost.copy()
+    if wrist.dot(normal)<threshold:
+        amount=(threshold-wrist.dot(normal))/(frontmost.dot(normal)-wrist.dot(normal))
+        wrist=wrist.lerp(frontmost,amount)
+    return wrist,requested-threshold
+
+
+def solve_contact(rig,body,spec,snapshot,virtual,torso,state,fps):
+    right,left=spec['hands']['r'],spec['hands']['l']
+    ranged=spec['id'] in ['hunter','gunner','archer']
+    main_axis=virtual@spec['visualAxisLocal']
+    support_axis=virtual@spec['bowUpLocal'] if spec['id']=='archer' else main_axis
+    source_hand=snapshot['hand_r'][0]
+    source_point=source_hand.translation+virtual@right['center']
+    normal=(torso.to_3x3()@Vector((0,-1,0))).normalized()
+    front=torso@Vector((0,-float(body['authoring_height'])*.135,float(body['authoring_height'])*.70))
+    shoulders={s:snapshot['upperarm_'+s][0].translation for s in ['r','l']}
+    lengths={s:sum(rig.data.bones[b+'_'+s].length for b in ['upperarm','lowerarm'])-.003 for s in ['r','l']}
+    forearms={s:(snapshot['hand_'+s][0].translation-snapshot['lowerarm_'+s][0].translation).normalized() for s in ['r','l']}
+    error=0;relaxation=0;elbows={}
+    # Wrist twist and wrist origin are coupled by the off-center palm contact.
+    # Iteration changes ONLY twist around the visual weapon axis, not its sweep.
+    for iteration in range(10):
+        rr=natural_hand(right,main_axis,forearms['r'],barrel=ranged)
+        lr=natural_hand(left,support_axis,forearms['l'])
+        rr=continuous_hand(rr,main_axis,right,state.get('hand_r'),fps,forearms['r'],barrel=ranged)
+        lr=continuous_hand(lr,support_axis,left,state.get('hand_l'),fps,forearms['l'])
+        offset=rr@spec['supportOffset']
+        delta=rr@right['center']+offset-lr@left['center']
+        threshold=max(front.dot(normal)-(rr@right['center']).dot(normal),front.dot(normal)-(delta+lr@left['center']).dot(normal))
+        wrist,relaxation=reachable_wrist(source_point-rr@right['center'],shoulders['r'],shoulders['l']-delta,lengths['r'],lengths['l'],normal,threshold)
+        local_state=state.copy()
+        for side,point,rotation in [('r',wrist,rr),('l',wrist+delta,lr)]:
+            pole=snapshot['lowerarm_'+side][0].translation
+            if pole.dot(normal)<front.dot(normal)-.06:pole=pole+normal*(front.dot(normal)-.06-pole.dot(normal))
+            unreachable,elbow=solve_arm(rig,side,point,rotation,pole,local_state,fps)
+            error=max(error,unreachable);elbows[side]=elbow
+            forearms[side]=(point-elbow).normalized()
+    state.clear();state.update(local_state)
+    state['hand_r']={'axis':main_axis.copy(),'rotation':rr.copy()}
+    state['hand_l']={'axis':support_axis.copy(),'rotation':lr.copy()}
+    return rr,lr,error,relaxation,elbows
+
+
 def make_socket(rig,name,bone,local_matrix):
     obj=bpy.data.objects.new(name,None);bpy.context.collection.objects.link(obj)
     obj.empty_display_type='PLAIN_AXES';obj.empty_display_size=.04
@@ -253,6 +415,24 @@ def make_socket(rig,name,bone,local_matrix):
 
 def bake(body,rig,spec):
     scale=1.85/float(body['authoring_height']);scene=bpy.context.scene
+    fps=120 if spec['twoHand'] else 30
+    if fps!=30:
+        # Dense contact keys limit the nonlinear gap between two interpolated
+        # arm solutions. Multiply frame coordinates and FPS together: seconds,
+        # clip duration and source motion timing stay exactly the same.
+        ratio=fps/30
+        for action in bpy.data.actions:
+            if not action.name.startswith('Realistic_'):continue
+            duration=(action.frame_range[1]-action.frame_range[0])/30
+            for layer in action.layers:
+                for strip in layer.strips:
+                    for bag in strip.channelbags:
+                        for curve in bag.fcurves:
+                            for key in curve.keyframe_points:
+                                key.co.x*=ratio;key.handle_left.x*=ratio;key.handle_right.x*=ratio
+                            curve.update()
+            assert abs((action.frame_range[1]-action.frame_range[0])/fps-duration)<1e-6
+    scene.render.fps=fps
     right=spec['hands']['r'];left=spec['hands']['l']
     primary=next((a for a in spec['attachments'] if a['label']=='primary'),None)
     finger_channels={}
@@ -267,14 +447,15 @@ def bake(body,rig,spec):
             # Gun triggers have a transverse grip separate from the barrel.
             if spec['id'] not in ['hunter','gunner','archer']:finger_frame['axis']=attachment['axis']
         finger_channels.update(finger_pose(rig,side,finger_frame,radius))
-    result={'version':1,'twoHand':spec['twoHand'],'contactClips':sorted(CONTACT) if spec['twoHand'] else [],
+    result={'version':1,'frameRate':fps,'twoHand':spec['twoHand'],'contactClips':sorted(CONTACT) if spec['twoHand'] else [],
             'releasedClips':[],'lengthChangeFraction':spec['weaponLengthChange'],'clips':[],
             'attachments':[{'label':a['label'],'hand':'hand_'+a['side'],'marker':a['marker'],
                             'handLocalGrip':list(a['grip']),'handLocalAxis':list(a['axis']),
                             'radiusAuthoring':a['radius']} for a in spec['attachments']]}
     protected_names=[b.name for b in rig.pose.bones if not b.name.startswith(('upperarm_','lowerarm_','hand_','index_','middle_','ring_','pinky_','thumb_'))]
+    shield=spec['id'] in ['warden','shieldbearer']
     if not spec['twoHand']:
-        protected_names += [b.name for b in rig.pose.bones if b.name.startswith(('upperarm_','lowerarm_','hand_'))]
+        protected_names += [b.name for b in rig.pose.bones if b.name.startswith(('upperarm_','lowerarm_','hand_')) and not (shield and b.name.endswith('_l'))]
     for action in list(bpy.data.actions):
         if not action.name.startswith('Realistic_'):continue
         clip=action.name.removeprefix('Realistic_');contact=spec['twoHand'] and clip in CONTACT
@@ -283,49 +464,60 @@ def bake(body,rig,spec):
         for frame in range(end+1):
             scene.frame_set(frame);bpy.context.view_layer.update()
             snapshots.append({p.name:(p.matrix.copy(),p.rotation_quaternion.copy(),p.location.copy()) for p in rig.pose.bones})
-        original=[];corrected=[];secondary=[];max_move=0;max_error=0;max_unreachable=0;protected_error=0;elbows=[];tip_displacements=[]
+        original=[];corrected=[];secondary=[];max_move=0;max_error=0;max_unreachable=0;protected_error=0;elbows=[];tip_displacements=[];max_front_relaxation=0;max_rotation_change=0;max_joint_gap=0;max_local_translation=0
+        arm_state={};previous_arm_quaternions={};cap_frames=0;max_cap_elbow_difference=0
         for frame,snapshot in enumerate(snapshots):
             scene.frame_set(frame);bpy.context.view_layer.update()
             old=snapshot['hand_r'][0];original.append(old.translation.copy())
             if contact:
-                rr=old.to_quaternion();lr=(old.to_3x3()@spec['relative']).to_quaternion()
-                # Both wrist positions are an affine function of the primary
-                # wrist, so alternating projection onto the two reach spheres
-                # finds the nearest feasible shared grip without scaling limbs.
-                delta=rr@(right['center']+spec['supportOffset'])-lr@left['center']
-                sr=rig.pose.bones['upperarm_r'].head.copy();sl=rig.pose.bones['upperarm_l'].head.copy()
-                lengths={s:sum(rig.data.bones[b+'_'+s].length for b in ['upperarm','lowerarm'])-.003 for s in ['r','l']}
-                wrist=old.translation.copy()
                 torso=rig.pose.bones['spine_03'].matrix@rig.data.bones['spine_03'].matrix_local.inverted()
-                normal=(torso.to_3x3()@Vector((0,-1,0))).normalized()
-                front=torso@Vector((0,-float(body['authoring_height'])*.135,float(body['authoring_height'])*.70))
-                threshold=max(front.dot(normal)-(rr@right['center']).dot(normal),
-                              front.dot(normal)-(delta+lr@left['center']).dot(normal))
-                for iteration in range(96):
-                    for center,radius in [(sr,lengths['r']),(sl-delta,lengths['l'])]:
-                        offset=wrist-center
-                        if offset.length>radius:wrist=center+offset.normalized()*radius
-                    if wrist.dot(normal)<threshold:wrist+=normal*(threshold-wrist.dot(normal))
-                max_move=max(max_move,(wrist-old.translation).length*scale)
-                for side,point,rotation in [('r',wrist,rr),('l',wrist+delta,lr)]:
-                    # Preserve the original bend plane; it is less likely to
-                    # flip than a world-fixed pole through a tumbling torso.
-                    pole=snapshot['lowerarm_'+side][0].translation
-                    # A support elbow behind the torso can satisfy reach while
-                    # sending the forearm through the chest. Bring the pole to
-                    # the front/outside of the dressed torso before solving.
-                    if pole.dot(normal)<front.dot(normal)-.06:
-                        pole=pole+normal*(front.dot(normal)-.06-pole.dot(normal))
-                    error,elbow=solve_arm(rig,side,point,rotation,pole)
-                    max_unreachable=max(max_unreachable,error*scale)
-                    if side=='l':elbows.append(elbow.copy())
+                hold=(clip in ['Idle_Loop','Sword_Idle','Walk_Loop','Jog_Fwd_Loop','Sprint_Loop'] or (spec['id'] in ['hunter','gunner','archer'] and clip=='Sword_Attack'))
+                virtual=(torso.to_3x3()@spec['heldRotation']).to_quaternion() if hold else old.to_quaternion()
+                rr,lr,error,relaxation,solved_elbows=solve_contact(rig,body,spec,snapshot,virtual,torso,arm_state,fps)
+                max_unreachable=max(max_unreachable,error*scale)
+                max_front_relaxation=max(max_front_relaxation,relaxation*scale)
+                angle=old.to_quaternion().rotation_difference(rr).angle
+                max_rotation_change=max(max_rotation_change,math.degrees(min(angle,2*math.pi-angle)))
+                elbows.append(solved_elbows['l'].copy())
+                if arm_state['l']['capped']:
+                    cap_frames+=1
+                    max_cap_elbow_difference=max(max_cap_elbow_difference,(solved_elbows['l']-snapshot['lowerarm_l'][0].translation).length*scale)
                 bpy.context.view_layer.update()
+                max_move=max(max_move,(rig.pose.bones['hand_r'].head-old.translation).length*scale)
                 actual=rig.pose.bones['hand_l'].matrix@left['center']
                 target=rig.pose.bones['hand_r'].matrix@(right['center']+spec['supportOffset'])
                 max_error=max(max_error,(actual-target).length*scale)
                 for side in ['r','l']:
                     for name in ['upperarm_'+side,'lowerarm_'+side,'hand_'+side]:
-                        pose=rig.pose.bones[name];pose.keyframe_insert('rotation_quaternion',frame=frame)
+                        pose=rig.pose.bones[name]
+                        previous=previous_arm_quaternions.get(name)
+                        if previous is not None and previous.dot(pose.rotation_quaternion)<0:pose.rotation_quaternion.negate()
+                        previous_arm_quaternions[name]=pose.rotation_quaternion.copy()
+                        max_local_translation=max(max_local_translation,pose.location.length*scale)
+                        for channel in ['location','rotation_quaternion','scale']:pose.keyframe_insert(channel,frame=frame)
+                    max_joint_gap=max(max_joint_gap,(rig.pose.bones['lowerarm_'+side].head-rig.pose.bones['upperarm_'+side].tail).length*scale,
+                                      (rig.pose.bones['hand_'+side].head-rig.pose.bones['lowerarm_'+side].tail).length*scale)
+            elif shield:
+                # The shield arm may turn/tuck its equipment while the attack
+                # hand and all protected gameplay-facing motion stay intact.
+                torso=rig.pose.bones['spine_03'].matrix@rig.data.bones['spine_03'].matrix_local.inverted()
+                roll_carry=clip=='Roll'
+                carry=Matrix.Rotation(math.pi/2,3,'Z') if roll_carry else Matrix.Identity(3)
+                desired_rotation=(torso.to_3x3()@carry@spec['shieldRotation']).to_quaternion()
+                hand=rig.pose.bones['hand_l'];wrist=hand.head.copy()
+                normal=(torso.to_3x3()@Vector((1,0,0) if roll_carry else (0,-1,0))).normalized()
+                front=torso@Vector((float(body['authoring_height'])*.18,0,float(body['authoring_height'])*.70) if roll_carry else (0,-float(body['authoring_height'])*.13,float(body['authoring_height'])*.70))
+                threshold=front.dot(normal)-(desired_rotation@left['center']).dot(normal)
+                shoulder=rig.pose.bones['upperarm_l'].head.copy()
+                length=sum(rig.data.bones[b+'_l'].length for b in ['upperarm','lowerarm'])-.003
+                for _ in range(48):
+                    if wrist.dot(normal)<threshold:wrist+=normal*(threshold-wrist.dot(normal))
+                    offset=wrist-shoulder
+                    if offset.length>length:wrist=shoulder+offset.normalized()*length
+                pole=snapshot['lowerarm_l'][0].translation+normal*.15
+                solve_arm(rig,'l',wrist,desired_rotation,pole,arm_state,fps)
+                for name in ['upperarm_l','lowerarm_l','hand_l']:
+                    for channel in ['location','rotation_quaternion','scale']:rig.pose.bones[name].keyframe_insert(channel,frame=frame)
             for name,q in finger_channels.items():
                 pose=rig.pose.bones[name];pose.rotation_quaternion=q;pose.keyframe_insert('rotation_quaternion',frame=frame)
             bpy.context.view_layer.update()
@@ -335,7 +527,7 @@ def bake(body,rig,spec):
             secondary.append(rig.pose.bones['hand_l'].head.copy())
             if primary:
                 tip_displacements.append(((rig.pose.bones['hand_r'].matrix@primary['tip'])-(old@primary['tip'])).length*scale)
-        def velocities(points):return [(points[i]-points[i-1]).length*scale*30 for i in range(1,len(points))]
+        def velocities(points):return [(points[i]-points[i-1]).length*scale*fps for i in range(1,len(points))]
         raw_v=velocities(original);new_v=velocities(corrected);left_v=velocities(secondary)
         similarity=[]
         for i in range(1,len(original)):
@@ -344,9 +536,16 @@ def bake(body,rig,spec):
         row={'name':clip,'frames':end+1,'supportContactRequired':contact,
              'maxSupportErrorM':max_error,'maxUnreachableM':max_unreachable,
              'maxPrimaryDisplacementM':max_move,'protectedMatrixMaxError':protected_error,
+             'maxPrimaryRotationCorrectionDegrees':max_rotation_change,'offhandShieldCorrection':shield,
+             'poleCapFrames':cap_frames,'maxSourceElbowDifferenceAtCapM':max_cap_elbow_difference,
+             'maxSolvedJointGapM':max_joint_gap,'maxLocalArmTranslationM':max_local_translation,
+             'maxApproximateFrontPlaneRelaxationM':max_front_relaxation,
              'trajectoryDirectionMeanCosine':sum(similarity)/len(similarity) if similarity else 1,
              'originalPrimarySpeedPeakFrame':max(range(len(raw_v)),key=lambda i:raw_v[i])+1 if raw_v else 0,
              'correctedPrimarySpeedPeakFrame':max(range(len(new_v)),key=lambda i:new_v[i])+1 if new_v else 0,
+             'originalPrimarySpeedPeakSeconds':(max(range(len(raw_v)),key=lambda i:raw_v[i])+1)/fps if raw_v else 0,
+             'correctedPrimarySpeedPeakSeconds':(max(range(len(new_v)),key=lambda i:new_v[i])+1)/fps if new_v else 0,
+             'correctedPrimarySpeedPeakNormalized':(max(range(len(new_v)),key=lambda i:new_v[i])+1)/max(1,end) if new_v else 0,
              'primaryMaxSpeedMps':max(new_v,default=0),'supportMaxSpeedMps':max(left_v,default=0),
              'maxWeaponTipChangeM':max(tip_displacements,default=0),
              'weaponTipChangeAtOriginalSpeedPeakM':tip_displacements[max(range(len(raw_v)),key=lambda i:raw_v[i])+1] if raw_v and tip_displacements else 0,
@@ -376,6 +575,8 @@ def bake(body,rig,spec):
         row=next(r for r in result['attachments'] if r['marker']==item['marker'])
         row['rigidVertices']=len(vertices)
         row['bindSurfaceSamplesBlender']=[list(v.co) for v in samples]
+        inverse=rig.data.bones['hand_'+item['side']].matrix_local.inverted()
+        row['handLocalSurfaceSamples']=[list(inverse@v.co) for v in samples]
     if spec['twoHand']:
         # Target rotation describes the full support HAND frame, while its
         # translation is the contact point. Palm node uses that same rotation.

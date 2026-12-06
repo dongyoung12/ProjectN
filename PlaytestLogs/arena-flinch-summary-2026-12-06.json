@@ -1,0 +1,1679 @@
+{
+  "date": "2026-12-06",
+  "status": "PASS",
+  "scope": "art resource verification:20 GLBs with19 clips, endpoint/foot/contact/recoil/weights/rig/geometry/bind/old animation preservation; repaired Sword_Attack raw/IK at240 and60Hz; standalone WebGL lifetime. Game full-layer mixing/recovery/PvP/publication remain Claude responsibilities",
+  "count": 20,
+  "clipCount": 380,
+  "totalMiB": 107.39255905151367,
+  "adapterSha256": "934f0082aed2b36f037b9fdefcf81fa8a9d5a6f150337b52329811364f2b76d3",
+  "peakRange": [
+    0.3020833333333333,
+    0.3333333333333333
+  ],
+  "maxFootDriftM": 0,
+  "maxFlinchContactM": 4.0829204466370343e-07,
+  "trajectoryScan": {
+    "characters": 7,
+    "clips": 63,
+    "criterion": "at240Hz step>1cm and >5x neighboring +/-5-step median; triage only, no blanket motion continuity signoff",
+    "suspects": [
+      {
+        "id": "breaker",
+        "clip": "Pistol_Reload",
+        "hz": 240,
+        "raw": {
+          "maxStepM": 0.1642387516318474,
+          "suspects": [
+            {
+              "atSeconds": 0.37083333333333335,
+              "stepM": 0.06667334961584918,
+              "neighborMedianM": 0.010508998970215644,
+              "ratio": 6.344405381027556
+            },
+            {
+              "atSeconds": 0.375,
+              "stepM": 0.06645793907394781,
+              "neighborMedianM": 0.011703359986487997,
+              "ratio": 5.6785349806103715
+            }
+          ]
+        },
+        "ik": {
+          "maxStepM": 0.16423881040890181,
+          "suspects": [
+            {
+              "atSeconds": 0.37083333333333335,
+              "stepM": 0.06667333756502693,
+              "neighborMedianM": 0.010508997989905603,
+              "ratio": 6.344404826137551
+            },
+            {
+              "atSeconds": 0.375,
+              "stepM": 0.06645792741893485,
+              "neighborMedianM": 0.011703363819011735,
+              "ratio": 5.6785321251806335
+            }
+          ]
+        }
+      },
+      {
+        "id": "reaper",
+        "clip": "Pistol_Reload",
+        "hz": 240,
+        "raw": {
+          "maxStepM": 0.016774434841552152,
+          "suspects": [
+            {
+              "atSeconds": 1.5625,
+              "stepM": 0.016774434841552152,
+              "neighborMedianM": 0.002924910719912711,
+              "ratio": 5.735024569246598
+            }
+          ]
+        },
+        "ik": {
+          "maxStepM": 0.01677447114823976,
+          "suspects": [
+            {
+              "atSeconds": 1.5625,
+              "stepM": 0.01677447114823976,
+              "neighborMedianM": 0.0029249420007549645,
+              "ratio": 5.734975648717157
+            }
+          ]
+        }
+      },
+      {
+        "id": "lancer",
+        "clip": "Sword_Attack",
+        "hz": 240,
+        "raw": {
+          "maxStepM": 0.05564286534497656,
+          "suspects": [
+            {
+              "atSeconds": 1.2291666666666667,
+              "stepM": 0.015313127580496884,
+              "neighborMedianM": 0.003015126738306619,
+              "ratio": 5.078767464712668
+            }
+          ]
+        },
+        "ik": {
+          "maxStepM": 0.05564288910818783,
+          "suspects": [
+            {
+              "atSeconds": 1.2291666666666667,
+              "stepM": 0.015313114827002098,
+              "neighborMedianM": 0.0030151414917367184,
+              "ratio": 5.078738383909725
+            }
+          ]
+        }
+      },
+      {
+        "id": "lancer",
+        "clip": "Pistol_Reload",
+        "hz": 240,
+        "raw": {
+          "maxStepM": 0.016568865118325275,
+          "suspects": [
+            {
+              "atSeconds": 1.5583333333333333,
+              "stepM": 0.016568865118325275,
+              "neighborMedianM": 0.0030770495173986986,
+              "ratio": 5.384659890794477
+            }
+          ]
+        },
+        "ik": {
+          "maxStepM": 0.016568839034760748,
+          "suspects": [
+            {
+              "atSeconds": 1.5583333333333333,
+              "stepM": 0.016568839034760748,
+              "neighborMedianM": 0.0030770531776001925,
+              "ratio": 5.384645008859697
+            }
+          ]
+        }
+      }
+    ],
+    "classification": "Pistol_Reload3 cases currently not played in game: fix before enabling reload. Lancer Sword_Attack recovery1.22917s/1.53cm neighbor-ratio5.08 is a diagnostic note, not an error under absolute6cm/head-clearance gates; Claude acknowledged follow-up only."
+  },
+  "application": {
+    "requested": true,
+    "acknowledged": true,
+    "applied": false,
+    "published": false,
+    "owner": "Claude main session",
+    "date": "2026-12-06",
+    "holdReleased": true,
+    "withdrawnVersion": "initial simple-smoothed lancer/reaper revision",
+    "review": "Attached add-hit-flinch.py, contact-authoring.py and revised smooth-attack-snaps.py actually reviewed; no critical hookup issue reported; all dependencies/game integration not blanket approved",
+    "runtimeName": "Hit_Flinch",
+    "next": [
+      "HAND_CONTACT add Hit_Flinch, exclude CARRY; clips.hit/peaks map prefix-free key",
+      "recovery .25-.4s foot masking and mixed primary-hand peaks",
+      "4v4/PvP and10 restarts",
+      "verify20SHA, upload20GLBs to /_blob/, update realistic.js, republish"
+    ]
+  },
+  "limitations": [
+    "Game recovery .25-.4s foot masking requires Claude verification",
+    "Pistol_Reload triage candidates in breaker/reaper/lancer remain unchanged pending Claude scope/use review",
+    "Existing shield Roll floor and long-weapon/body intersections remain separate follow-ups",
+    "Full release art, anatomy and all surface collisions not approved"
+  ],
+  "results": [
+    {
+      "id": "hunter",
+      "sha256": "832e201e5e17676ad98efaa7389bdf96d91d387ca810906617b1068dd8a3164a",
+      "bytes": 7408356,
+      "clipCount": 19,
+      "flinch": {
+        "id": "hunter",
+        "sha256": "832e201e5e17676ad98efaa7389bdf96d91d387ca810906617b1068dd8a3164a",
+        "clipCount": 19,
+        "duration": 0.4000000059604645,
+        "baseline": "Realistic_Idle_Loop",
+        "endpointPositionM": 0,
+        "endpointAngleRadians": 5.960464477539063e-08,
+        "footDriftM": 0,
+        "horizontalDriftM": 0,
+        "maxHeadM": 0.14791499485507834,
+        "peakNormalized": 0.3020833333333333,
+        "maxContactM": 3.700290914944187e-07,
+        "attack": [],
+        "trajectoryScan": [
+          {
+            "clip": "Idle_Loop",
+            "hz": 240,
+            "raw": {
+              "maxStepM": 0.00024106039467938344,
+              "suspects": []
+            },
+            "ik": {
+              "maxStepM": 0.00024032429858744243,
+              "suspects": []
+            }
+          },
+          {
+            "clip": "Sword_Idle",
+            "hz": 240,
+            "raw": {
+              "maxStepM": 0.0006457682087863044,
+              "suspects": []
+            },
+            "ik": {
+              "maxStepM": 0.0006455703387328464,
+              "suspects": []
+            }
+          },
+          {
+            "clip": "Sword_Attack",
+            "hz": 240,
+            "raw": {
+              "maxStepM": 0.05509518186837308,
+              "suspects": []
+            },
+            "ik": {
+              "maxStepM": 0.055095188564190524,
+              "suspects": []
+            }
+          },
+          {
+            "clip": "Pistol_Aim_Neutral",
+            "hz": 240,
+            "raw": {
+              "maxStepM": 0.00040931148506303687,
+              "suspects": []
+            },
+            "ik": {
+              "maxStepM": 0.00040929696938733046,
+              "suspects": []
+            }
+          },
+          {
+            "clip": "Pistol_Shoot",
+            "hz": 240,
+            "raw": {
+              "maxStepM": 0.0047063335687137125,
+              "suspects": []
+            },
+            "ik": {
+              "maxStepM": 0.0047063598579054995,
+              "suspects": []
+            }
+          },
+          {
+            "clip": "Pistol_Reload",
+            "hz": 240,
+            "raw": {
+              "maxStepM": 0.006405220192927566,
+              "suspects": []
+            },
+            "ik": {
+              "maxStepM": 0.006405170617814923,
+              "suspects": []
+            }
+          },
+          {
+            "clip": "Walk_Loop",
+            "hz": 240,
+            "raw": {
+              "maxStepM": 0.0016602140256936854,
+              "suspects": []
+            },
+            "ik": {
+              "maxStepM": 0.0016607221683202094,
+              "suspects": []
+            }
+          },
+          {
+            "clip": "Jog_Fwd_Loop",
+            "hz": 240,
+            "raw": {
+              "maxStepM": 0.012851147851157823,
+              "suspects": []
+            },
+            "ik": {
+              "maxStepM": 0.012851129894200487,
+              "suspects": []
+            }
+          },
+          {
+            "clip": "Sprint_Loop",
+            "hz": 240,
+            "raw": {
+              "maxStepM": 0.01255443191360566,
+              "suspects": []
+            },
+            "ik": {
+              "maxStepM": 0.012554371902792448,
+              "suspects": []
+            }
+          }
+        ]
+      },
+      "attackRepair": null
+    },
+    {
+      "id": "vanguard",
+      "sha256": "9ffdd9a603b4dbad43a53c1870451464bb22f4e0256810715438d49abcf85270",
+      "bytes": 4513744,
+      "clipCount": 19,
+      "flinch": {
+        "id": "vanguard",
+        "sha256": "9ffdd9a603b4dbad43a53c1870451464bb22f4e0256810715438d49abcf85270",
+        "clipCount": 19,
+        "duration": 0.4000000059604645,
+        "baseline": "Realistic_Sword_Idle",
+        "endpointPositionM": 0,
+        "endpointAngleRadians": 5.16191365590357e-08,
+        "footDriftM": 0,
+        "horizontalDriftM": 0,
+        "maxHeadM": 0.09136175240835753,
+        "peakNormalized": 0.3020833333333333,
+        "maxContactM": 4.0783239647801026e-07,
+        "attack": [],
+        "trajectoryScan": [
+          {
+            "clip": "Idle_Loop",
+            "hz": 240,
+            "raw": {
+              "maxStepM": 0.00036809722198477167,
+              "suspects": []
+            },
+            "ik": {
+              "maxStepM": 0.00036876997187551607,
+              "suspects": []
+            }
+          },
+          {
+            "clip": "Sword_Idle",
+            "hz": 240,
+            "raw": {
+              "maxStepM": 0.000666237196914954,
+              "suspects": []
+            },
+            "ik": {
+              "maxStepM": 0.0006659376280069758,
+              "suspects": []
+            }
+          },
+          {
+            "clip": "Sword_Attack",
+            "hz": 240,
+            "raw": {
+              "maxStepM": 0.05369004592127661,
+              "suspects": []
+            },
+            "ik": {
+              "maxStepM": 0.05369002919827719,
+              "suspects": []
+            }
+          },
+          {
+            "clip": "Pistol_Aim_Neutral",
+            "hz": 240,
+            "raw": {
+              "maxStepM": 0.004421497424816654,
+              "suspects": []
+            },
+            "ik": {
+              "maxStepM": 0.004421484684674873,
+              "suspects": []
+            }
+          },
+          {
+            "clip": "Pistol_Shoot",
+            "hz": 240,
+            "raw": {
+              "maxStepM": 0.005581392253786838,
+              "suspects": []
+            },
+            "ik": {
+              "maxStepM": 0.005581441555385091,
+              "suspects": []
+            }
+          },
+          {
+            "clip": "Pistol_Reload",
+            "hz": 240,
+            "raw": {
+              "maxStepM": 0.007530939618245559,
+              "suspects": []
+            },
+            "ik": {
+              "maxStepM": 0.007530921870084195,
+              "suspects": []
+            }
+          },
+          {
+            "clip": "Walk_Loop",
+            "hz": 240,
+            "raw": {
+              "maxStepM": 0.0018565490108216987,
+              "suspects": []
+            },
+            "ik": {
+              "maxStepM": 0.001856448807724711,
+              "suspects": []
+            }
+          },
+          {
+            "clip": "Jog_Fwd_Loop",
+            "hz": 240,
+            "raw": {
+              "maxStepM": 0.013041488771467791,
+              "suspects": []
+            },
+            "ik": {
+              "maxStepM": 0.013041670658745211,
+              "suspects": []
+            }
+          },
+          {
+            "clip": "Sprint_Loop",
+            "hz": 240,
+            "raw": {
+              "maxStepM": 0.012460570823824462,
+              "suspects": []
+            },
+            "ik": {
+              "maxStepM": 0.012460068649525934,
+              "suspects": []
+            }
+          }
+        ]
+      },
+      "attackRepair": null
+    },
+    {
+      "id": "breaker",
+      "sha256": "73a2f8409c3040790ee009f174a96b6b07b63769fd18f07bdfab156e00e9295d",
+      "bytes": 6741488,
+      "clipCount": 19,
+      "flinch": {
+        "id": "breaker",
+        "sha256": "73a2f8409c3040790ee009f174a96b6b07b63769fd18f07bdfab156e00e9295d",
+        "clipCount": 19,
+        "duration": 0.4000000059604645,
+        "baseline": "Realistic_Sword_Idle",
+        "endpointPositionM": 0,
+        "endpointAngleRadians": 5.16191365590357e-08,
+        "footDriftM": 0,
+        "horizontalDriftM": 0,
+        "maxHeadM": 0.08904650622567871,
+        "peakNormalized": 0.3020833333333333,
+        "maxContactM": 1.7916307406124957e-07,
+        "attack": [],
+        "trajectoryScan": [
+          {
+            "clip": "Idle_Loop",
+            "hz": 240,
+            "raw": {
+              "maxStepM": 0.00039463584008489114,
+              "suspects": []
+            },
+            "ik": {
+              "maxStepM": 0.00039445791391344126,
+              "suspects": []
+            }
+          },
+          {
+            "clip": "Sword_Idle",
+            "hz": 240,
+            "raw": {
+              "maxStepM": 0.000690474495014184,
+              "suspects": []
+            },
+            "ik": {
+              "maxStepM": 0.0006903920562370979,
+              "suspects": []
+            }
+          },
+          {
+            "clip": "Sword_Attack",
+            "hz": 240,
+            "raw": {
+              "maxStepM": 0.05435655283365938,
+              "suspects": []
+            },
+            "ik": {
+              "maxStepM": 0.05435650679834638,
+              "suspects": []
+            }
+          },
+          {
+            "clip": "Pistol_Aim_Neutral",
+            "hz": 240,
+            "raw": {
+              "maxStepM": 0.007594517332100562,
+              "suspects": []
+            },
+            "ik": {
+              "maxStepM": 0.007594526473233256,
+              "suspects": []
+            }
+          },
+          {
+            "clip": "Pistol_Shoot",
+            "hz": 240,
+            "raw": {
+              "maxStepM": 0.00864614226164204,
+              "suspects": []
+            },
+            "ik": {
+              "maxStepM": 0.008646171151496101,
+              "suspects": []
+            }
+          },
+          {
+            "clip": "Pistol_Reload",
+            "hz": 240,
+            "raw": {
+              "maxStepM": 0.1642387516318474,
+              "suspects": [
+                {
+                  "atSeconds": 0.37083333333333335,
+                  "stepM": 0.06667334961584918,
+                  "neighborMedianM": 0.010508998970215644,
+                  "ratio": 6.344405381027556
+                },
+                {
+                  "atSeconds": 0.375,
+                  "stepM": 0.06645793907394781,
+                  "neighborMedianM": 0.011703359986487997,
+                  "ratio": 5.6785349806103715
+                }
+              ]
+            },
+            "ik": {
+              "maxStepM": 0.16423881040890181,
+              "suspects": [
+                {
+                  "atSeconds": 0.37083333333333335,
+                  "stepM": 0.06667333756502693,
+                  "neighborMedianM": 0.010508997989905603,
+                  "ratio": 6.344404826137551
+                },
+                {
+                  "atSeconds": 0.375,
+                  "stepM": 0.06645792741893485,
+                  "neighborMedianM": 0.011703363819011735,
+                  "ratio": 5.6785321251806335
+                }
+              ]
+            }
+          },
+          {
+            "clip": "Walk_Loop",
+            "hz": 240,
+            "raw": {
+              "maxStepM": 0.0018989205635153593,
+              "suspects": []
+            },
+            "ik": {
+              "maxStepM": 0.001899468347688214,
+              "suspects": []
+            }
+          },
+          {
+            "clip": "Jog_Fwd_Loop",
+            "hz": 240,
+            "raw": {
+              "maxStepM": 0.013041518544412621,
+              "suspects": []
+            },
+            "ik": {
+              "maxStepM": 0.013041479392639015,
+              "suspects": []
+            }
+          },
+          {
+            "clip": "Sprint_Loop",
+            "hz": 240,
+            "raw": {
+              "maxStepM": 0.01237475525994372,
+              "suspects": []
+            },
+            "ik": {
+              "maxStepM": 0.01237440011441326,
+              "suspects": []
+            }
+          }
+        ]
+      },
+      "attackRepair": null
+    },
+    {
+      "id": "warden",
+      "sha256": "ee35474a158536796061f0b12bd0afc97723dbbe47da01c1c90a92ca22f66e38",
+      "bytes": 6161108,
+      "clipCount": 19,
+      "flinch": {
+        "id": "warden",
+        "sha256": "ee35474a158536796061f0b12bd0afc97723dbbe47da01c1c90a92ca22f66e38",
+        "clipCount": 19,
+        "duration": 0.4000000059604645,
+        "baseline": "Realistic_Sword_Idle",
+        "endpointPositionM": 0,
+        "endpointAngleRadians": 5.16191365590357e-08,
+        "footDriftM": 0,
+        "horizontalDriftM": 0,
+        "maxHeadM": 0.08149779504961803,
+        "peakNormalized": 0.3333333333333333,
+        "maxContactM": 0,
+        "attack": [],
+        "trajectoryScan": []
+      },
+      "attackRepair": null
+    },
+    {
+      "id": "archer",
+      "sha256": "13344a9ba0f46fc78dca02ae611e5a622bbe8205f72cac4718805e0489c95991",
+      "bytes": 8615656,
+      "clipCount": 19,
+      "flinch": {
+        "id": "archer",
+        "sha256": "13344a9ba0f46fc78dca02ae611e5a622bbe8205f72cac4718805e0489c95991",
+        "clipCount": 19,
+        "duration": 0.4000000059604645,
+        "baseline": "Realistic_Idle_Loop",
+        "endpointPositionM": 0,
+        "endpointAngleRadians": 5.16191365590357e-08,
+        "footDriftM": 0,
+        "horizontalDriftM": 0,
+        "maxHeadM": 0.23739594024472857,
+        "peakNormalized": 0.3020833333333333,
+        "maxContactM": 3.619023218903949e-07,
+        "attack": [],
+        "trajectoryScan": [
+          {
+            "clip": "Idle_Loop",
+            "hz": 240,
+            "raw": {
+              "maxStepM": 0.00021036060943638941,
+              "suspects": []
+            },
+            "ik": {
+              "maxStepM": 0.00021013453925313607,
+              "suspects": []
+            }
+          },
+          {
+            "clip": "Sword_Idle",
+            "hz": 240,
+            "raw": {
+              "maxStepM": 0.0006263802451225904,
+              "suspects": []
+            },
+            "ik": {
+              "maxStepM": 0.000626355747778919,
+              "suspects": []
+            }
+          },
+          {
+            "clip": "Sword_Attack",
+            "hz": 240,
+            "raw": {
+              "maxStepM": 0.04092176980359506,
+              "suspects": []
+            },
+            "ik": {
+              "maxStepM": 0.04092176517425309,
+              "suspects": []
+            }
+          },
+          {
+            "clip": "Pistol_Aim_Neutral",
+            "hz": 240,
+            "raw": {
+              "maxStepM": 8.454682684633579e-07,
+              "suspects": []
+            },
+            "ik": {
+              "maxStepM": 8.460116248191269e-07,
+              "suspects": []
+            }
+          },
+          {
+            "clip": "Pistol_Shoot",
+            "hz": 240,
+            "raw": {
+              "maxStepM": 0.006599910258092393,
+              "suspects": []
+            },
+            "ik": {
+              "maxStepM": 0.006599898990633638,
+              "suspects": []
+            }
+          },
+          {
+            "clip": "Pistol_Reload",
+            "hz": 240,
+            "raw": {
+              "maxStepM": 0.006422822087092006,
+              "suspects": []
+            },
+            "ik": {
+              "maxStepM": 0.0064228077835738785,
+              "suspects": []
+            }
+          },
+          {
+            "clip": "Walk_Loop",
+            "hz": 240,
+            "raw": {
+              "maxStepM": 0.0016361137119993107,
+              "suspects": []
+            },
+            "ik": {
+              "maxStepM": 0.001636178220232557,
+              "suspects": []
+            }
+          },
+          {
+            "clip": "Jog_Fwd_Loop",
+            "hz": 240,
+            "raw": {
+              "maxStepM": 0.011564010335394217,
+              "suspects": []
+            },
+            "ik": {
+              "maxStepM": 0.011563795640408924,
+              "suspects": []
+            }
+          },
+          {
+            "clip": "Sprint_Loop",
+            "hz": 240,
+            "raw": {
+              "maxStepM": 0.011313468561715901,
+              "suspects": []
+            },
+            "ik": {
+              "maxStepM": 0.011313468157527073,
+              "suspects": []
+            }
+          }
+        ]
+      },
+      "attackRepair": null
+    },
+    {
+      "id": "shade",
+      "sha256": "cbe19ee7fbefa64e1f43047726c150b8f3cce8cc46d43d2d8dfb785d87a0abdd",
+      "bytes": 2994432,
+      "clipCount": 19,
+      "flinch": {
+        "id": "shade",
+        "sha256": "cbe19ee7fbefa64e1f43047726c150b8f3cce8cc46d43d2d8dfb785d87a0abdd",
+        "clipCount": 19,
+        "duration": 0.4000000059604645,
+        "baseline": "Realistic_Sword_Idle",
+        "endpointPositionM": 0,
+        "endpointAngleRadians": 5.16191365590357e-08,
+        "footDriftM": 0,
+        "horizontalDriftM": 0,
+        "maxHeadM": 0.23063898274688122,
+        "peakNormalized": 0.3333333333333333,
+        "maxContactM": 0,
+        "attack": [],
+        "trajectoryScan": []
+      },
+      "attackRepair": null
+    },
+    {
+      "id": "gunner",
+      "sha256": "ea05734590b6ddf16e10fdecbcd41b9744a7767911ea39ca25f655a9b55d6832",
+      "bytes": 7069084,
+      "clipCount": 19,
+      "flinch": {
+        "id": "gunner",
+        "sha256": "ea05734590b6ddf16e10fdecbcd41b9744a7767911ea39ca25f655a9b55d6832",
+        "clipCount": 19,
+        "duration": 0.4000000059604645,
+        "baseline": "Realistic_Idle_Loop",
+        "endpointPositionM": 0,
+        "endpointAngleRadians": 5.960464477539063e-08,
+        "footDriftM": 0,
+        "horizontalDriftM": 0,
+        "maxHeadM": 0.11909319956218425,
+        "peakNormalized": 0.3020833333333333,
+        "maxContactM": 3.573432238765647e-07,
+        "attack": [],
+        "trajectoryScan": [
+          {
+            "clip": "Idle_Loop",
+            "hz": 240,
+            "raw": {
+              "maxStepM": 0.0002537391126810546,
+              "suspects": []
+            },
+            "ik": {
+              "maxStepM": 0.00025393401885782935,
+              "suspects": []
+            }
+          },
+          {
+            "clip": "Sword_Idle",
+            "hz": 240,
+            "raw": {
+              "maxStepM": 0.0006543869579750478,
+              "suspects": []
+            },
+            "ik": {
+              "maxStepM": 0.0006543479673476554,
+              "suspects": []
+            }
+          },
+          {
+            "clip": "Sword_Attack",
+            "hz": 240,
+            "raw": {
+              "maxStepM": 0.04859643527030389,
+              "suspects": []
+            },
+            "ik": {
+              "maxStepM": 0.048596413865640564,
+              "suspects": []
+            }
+          },
+          {
+            "clip": "Pistol_Aim_Neutral",
+            "hz": 240,
+            "raw": {
+              "maxStepM": 0.0006235989509700751,
+              "suspects": []
+            },
+            "ik": {
+              "maxStepM": 0.0006235507460935247,
+              "suspects": []
+            }
+          },
+          {
+            "clip": "Pistol_Shoot",
+            "hz": 240,
+            "raw": {
+              "maxStepM": 0.006075617949184637,
+              "suspects": []
+            },
+            "ik": {
+              "maxStepM": 0.006075649762834036,
+              "suspects": []
+            }
+          },
+          {
+            "clip": "Pistol_Reload",
+            "hz": 240,
+            "raw": {
+              "maxStepM": 0.00705499776080999,
+              "suspects": []
+            },
+            "ik": {
+              "maxStepM": 0.0070549743406238445,
+              "suspects": []
+            }
+          },
+          {
+            "clip": "Walk_Loop",
+            "hz": 240,
+            "raw": {
+              "maxStepM": 0.0016992032521937473,
+              "suspects": []
+            },
+            "ik": {
+              "maxStepM": 0.0016987147803475373,
+              "suspects": []
+            }
+          },
+          {
+            "clip": "Jog_Fwd_Loop",
+            "hz": 240,
+            "raw": {
+              "maxStepM": 0.012840668866846658,
+              "suspects": []
+            },
+            "ik": {
+              "maxStepM": 0.012840736513108436,
+              "suspects": []
+            }
+          },
+          {
+            "clip": "Sprint_Loop",
+            "hz": 240,
+            "raw": {
+              "maxStepM": 0.012504475254877846,
+              "suspects": []
+            },
+            "ik": {
+              "maxStepM": 0.01250508602525201,
+              "suspects": []
+            }
+          }
+        ]
+      },
+      "attackRepair": null
+    },
+    {
+      "id": "binder",
+      "sha256": "52be6177cf98205d0e38bb607d7aa9530157d94787dfd7ce15897688c9b8b7f4",
+      "bytes": 3534760,
+      "clipCount": 19,
+      "flinch": {
+        "id": "binder",
+        "sha256": "52be6177cf98205d0e38bb607d7aa9530157d94787dfd7ce15897688c9b8b7f4",
+        "clipCount": 19,
+        "duration": 0.4000000059604645,
+        "baseline": "Realistic_Sword_Idle",
+        "endpointPositionM": 0,
+        "endpointAngleRadians": 5.16191365590357e-08,
+        "footDriftM": 0,
+        "horizontalDriftM": 0,
+        "maxHeadM": 0.20606952792243222,
+        "peakNormalized": 0.3333333333333333,
+        "maxContactM": 0,
+        "attack": [],
+        "trajectoryScan": []
+      },
+      "attackRepair": null
+    },
+    {
+      "id": "colossus",
+      "sha256": "76e9f27eac22d77d37e2b55aa117394147bf04939329f38d297a3a1058928b55",
+      "bytes": 5230964,
+      "clipCount": 19,
+      "flinch": {
+        "id": "colossus",
+        "sha256": "76e9f27eac22d77d37e2b55aa117394147bf04939329f38d297a3a1058928b55",
+        "clipCount": 19,
+        "duration": 0.4000000059604645,
+        "baseline": "Realistic_Idle_Loop",
+        "endpointPositionM": 0,
+        "endpointAngleRadians": 5.16191365590357e-08,
+        "footDriftM": 0,
+        "horizontalDriftM": 0,
+        "maxHeadM": 0.06189891036492942,
+        "peakNormalized": 0.3333333333333333,
+        "maxContactM": 0,
+        "attack": [],
+        "trajectoryScan": []
+      },
+      "attackRepair": null
+    },
+    {
+      "id": "dancer",
+      "sha256": "4821d2f44878de5f48451dc9b111033b15aed47396db6bdf878ee3964e47d65e",
+      "bytes": 5684296,
+      "clipCount": 19,
+      "flinch": {
+        "id": "dancer",
+        "sha256": "4821d2f44878de5f48451dc9b111033b15aed47396db6bdf878ee3964e47d65e",
+        "clipCount": 19,
+        "duration": 0.4000000059604645,
+        "baseline": "Realistic_Sword_Idle",
+        "endpointPositionM": 0,
+        "endpointAngleRadians": 5.16191365590357e-08,
+        "footDriftM": 0,
+        "horizontalDriftM": 0,
+        "maxHeadM": 0.24865121577421087,
+        "peakNormalized": 0.3333333333333333,
+        "maxContactM": 0,
+        "attack": [],
+        "trajectoryScan": []
+      },
+      "attackRepair": null
+    },
+    {
+      "id": "gravitist",
+      "sha256": "ae611544477d451fc5147fbbe381821c550e01edd1ac1b8a187f7a2afca6b6e6",
+      "bytes": 5426444,
+      "clipCount": 19,
+      "flinch": {
+        "id": "gravitist",
+        "sha256": "ae611544477d451fc5147fbbe381821c550e01edd1ac1b8a187f7a2afca6b6e6",
+        "clipCount": 19,
+        "duration": 0.4000000059604645,
+        "baseline": "Realistic_Idle_Loop",
+        "endpointPositionM": 0,
+        "endpointAngleRadians": 5.960464477539063e-08,
+        "footDriftM": 0,
+        "horizontalDriftM": 0,
+        "maxHeadM": 0.1684722888188001,
+        "peakNormalized": 0.3333333333333333,
+        "maxContactM": 0,
+        "attack": [],
+        "trajectoryScan": []
+      },
+      "attackRepair": null
+    },
+    {
+      "id": "engineer",
+      "sha256": "5d87cbd3a1e9d77b113ae417a69a97132b7b2676fb3e004db5bfb40b45e28e0c",
+      "bytes": 7168488,
+      "clipCount": 19,
+      "flinch": {
+        "id": "engineer",
+        "sha256": "5d87cbd3a1e9d77b113ae417a69a97132b7b2676fb3e004db5bfb40b45e28e0c",
+        "clipCount": 19,
+        "duration": 0.4000000059604645,
+        "baseline": "Realistic_Sword_Idle",
+        "endpointPositionM": 0,
+        "endpointAngleRadians": 5.960464477539063e-08,
+        "footDriftM": 0,
+        "horizontalDriftM": 0,
+        "maxHeadM": 0.1641603257077833,
+        "peakNormalized": 0.3333333333333333,
+        "maxContactM": 0,
+        "attack": [],
+        "trajectoryScan": []
+      },
+      "attackRepair": null
+    },
+    {
+      "id": "elementalist",
+      "sha256": "2a403b5854bedb36c5f945dbd3d99104e68a0f9fdeba6790ed3a40cf7068eb8c",
+      "bytes": 6959628,
+      "clipCount": 19,
+      "flinch": {
+        "id": "elementalist",
+        "sha256": "2a403b5854bedb36c5f945dbd3d99104e68a0f9fdeba6790ed3a40cf7068eb8c",
+        "clipCount": 19,
+        "duration": 0.4000000059604645,
+        "baseline": "Realistic_Idle_Loop",
+        "endpointPositionM": 0,
+        "endpointAngleRadians": 5.16191365590357e-08,
+        "footDriftM": 0,
+        "horizontalDriftM": 0,
+        "maxHeadM": 0.18977416553981022,
+        "peakNormalized": 0.3333333333333333,
+        "maxContactM": 0,
+        "attack": [],
+        "trajectoryScan": []
+      },
+      "attackRepair": null
+    },
+    {
+      "id": "reaper",
+      "sha256": "70c3631be1d858b72e9f5d0d842dce828f9c0ff99db6c60fab31fda06c59eee4",
+      "bytes": 4720300,
+      "clipCount": 19,
+      "flinch": {
+        "id": "reaper",
+        "sha256": "70c3631be1d858b72e9f5d0d842dce828f9c0ff99db6c60fab31fda06c59eee4",
+        "clipCount": 19,
+        "duration": 0.4000000059604645,
+        "baseline": "Realistic_Sword_Idle",
+        "endpointPositionM": 0,
+        "endpointAngleRadians": 5.960464477539063e-08,
+        "footDriftM": 0,
+        "horizontalDriftM": 0,
+        "maxHeadM": 0.18632291743837331,
+        "peakNormalized": 0.3020833333333333,
+        "maxContactM": 4.0829204466370343e-07,
+        "attack": [
+          {
+            "hz": 240,
+            "ik": false,
+            "maxStepM": 0.04911628286318031,
+            "atSeconds": 0.4,
+            "minShaftHeadM": 0.2005160643287236
+          },
+          {
+            "hz": 240,
+            "ik": true,
+            "maxStepM": 0.04911624487806008,
+            "atSeconds": 0.4,
+            "minShaftHeadM": 0.2005159838967382
+          },
+          {
+            "hz": 60,
+            "ik": false,
+            "maxStepM": 0.15084150894338863,
+            "atSeconds": 0.45,
+            "minShaftHeadM": 0.2005160643287236
+          },
+          {
+            "hz": 60,
+            "ik": true,
+            "maxStepM": 0.1508415543481748,
+            "atSeconds": 0.45,
+            "minShaftHeadM": 0.20051598661546025
+          },
+          {
+            "hz": 480,
+            "ik": false,
+            "maxStepM": 0.04337014616878648,
+            "atSeconds": 0.85,
+            "minShaftHeadM": 0.2005160643287236
+          },
+          {
+            "hz": 480,
+            "ik": true,
+            "maxStepM": 0.04337012626674952,
+            "atSeconds": 0.85,
+            "minShaftHeadM": 0.20051598389673833
+          }
+        ],
+        "trajectoryScan": [
+          {
+            "clip": "Idle_Loop",
+            "hz": 240,
+            "raw": {
+              "maxStepM": 0.010688458025877264,
+              "suspects": []
+            },
+            "ik": {
+              "maxStepM": 0.0005269035623554762,
+              "suspects": []
+            }
+          },
+          {
+            "clip": "Sword_Idle",
+            "hz": 240,
+            "raw": {
+              "maxStepM": 0.015428692087995754,
+              "suspects": []
+            },
+            "ik": {
+              "maxStepM": 0.0007460787843930822,
+              "suspects": []
+            }
+          },
+          {
+            "clip": "Sword_Attack",
+            "hz": 240,
+            "raw": {
+              "maxStepM": 0.04911628286318031,
+              "suspects": []
+            },
+            "ik": {
+              "maxStepM": 0.04911624487806008,
+              "suspects": []
+            }
+          },
+          {
+            "clip": "Pistol_Aim_Neutral",
+            "hz": 240,
+            "raw": {
+              "maxStepM": 0.02133325650512501,
+              "suspects": []
+            },
+            "ik": {
+              "maxStepM": 0.02133329450358294,
+              "suspects": []
+            }
+          },
+          {
+            "clip": "Pistol_Shoot",
+            "hz": 240,
+            "raw": {
+              "maxStepM": 0.012651850621453952,
+              "suspects": []
+            },
+            "ik": {
+              "maxStepM": 0.012651813499458629,
+              "suspects": []
+            }
+          },
+          {
+            "clip": "Pistol_Reload",
+            "hz": 240,
+            "raw": {
+              "maxStepM": 0.016774434841552152,
+              "suspects": [
+                {
+                  "atSeconds": 1.5625,
+                  "stepM": 0.016774434841552152,
+                  "neighborMedianM": 0.002924910719912711,
+                  "ratio": 5.735024569246598
+                }
+              ]
+            },
+            "ik": {
+              "maxStepM": 0.01677447114823976,
+              "suspects": [
+                {
+                  "atSeconds": 1.5625,
+                  "stepM": 0.01677447114823976,
+                  "neighborMedianM": 0.0029249420007549645,
+                  "ratio": 5.734975648717157
+                }
+              ]
+            }
+          },
+          {
+            "clip": "Walk_Loop",
+            "hz": 240,
+            "raw": {
+              "maxStepM": 0.011420839719718162,
+              "suspects": []
+            },
+            "ik": {
+              "maxStepM": 0.0020919240333585865,
+              "suspects": []
+            }
+          },
+          {
+            "clip": "Jog_Fwd_Loop",
+            "hz": 240,
+            "raw": {
+              "maxStepM": 0.026761079416915516,
+              "suspects": []
+            },
+            "ik": {
+              "maxStepM": 0.014515074032128147,
+              "suspects": []
+            }
+          },
+          {
+            "clip": "Sprint_Loop",
+            "hz": 240,
+            "raw": {
+              "maxStepM": 0.026751045851345995,
+              "suspects": []
+            },
+            "ik": {
+              "maxStepM": 0.013470515472811678,
+              "suspects": []
+            }
+          }
+        ]
+      },
+      "attackRepair": {
+        "clip": "Sword_Attack",
+        "detectedFrames": [
+          97,
+          107,
+          201,
+          206
+        ],
+        "beforePrimaryGripMaxStepM": 0.36059620895216915,
+        "afterHandMaxStepM": 0.04911664150201928,
+        "sampleHz": 240,
+        "maxContactErrorM": 1.0347826508612104e-06,
+        "minimumHeadShaftLineClearanceM": 0.20051628892084228,
+        "unrelatedActionsUnchanged": true,
+        "protectedAttackChannelsUnchanged": true,
+        "method": "global temporal path selection through reachable head-safe candidates, convex reach projection, unstretched 2-bone IK; original shaft directions and non-arm channels retained",
+        "cause": "baked arm goals discontinuous; distant-frontmost reach fallback and discrete head-clearance candidate changes are suspected contributors, not uniquely isolated",
+        "headLocalMidpoint": [
+          0,
+          0.07950115948915482,
+          0
+        ],
+        "deliveredTrajectoryMetrics": [
+          {
+            "hz": 240,
+            "ik": false,
+            "maxStepM": 0.04911628286318031,
+            "atSeconds": 0.4,
+            "minShaftHeadM": 0.2005160643287236
+          },
+          {
+            "hz": 240,
+            "ik": true,
+            "maxStepM": 0.04911624487806008,
+            "atSeconds": 0.4,
+            "minShaftHeadM": 0.2005159838967382
+          },
+          {
+            "hz": 60,
+            "ik": false,
+            "maxStepM": 0.15084150894338863,
+            "atSeconds": 0.45,
+            "minShaftHeadM": 0.2005160643287236
+          },
+          {
+            "hz": 60,
+            "ik": true,
+            "maxStepM": 0.1508415543481748,
+            "atSeconds": 0.45,
+            "minShaftHeadM": 0.20051598661546025
+          },
+          {
+            "hz": 480,
+            "ik": false,
+            "maxStepM": 0.04337014616878648,
+            "atSeconds": 0.85,
+            "minShaftHeadM": 0.2005160643287236
+          },
+          {
+            "hz": 480,
+            "ik": true,
+            "maxStepM": 0.04337012626674952,
+            "atSeconds": 0.85,
+            "minShaftHeadM": 0.20051598389673833
+          }
+        ]
+      }
+    },
+    {
+      "id": "shieldbearer",
+      "sha256": "5b57db744dc75121ce263d41604b22ee278b96c2d4d16ced6bc6b9b159744b43",
+      "bytes": 3098976,
+      "clipCount": 19,
+      "flinch": {
+        "id": "shieldbearer",
+        "sha256": "5b57db744dc75121ce263d41604b22ee278b96c2d4d16ced6bc6b9b159744b43",
+        "clipCount": 19,
+        "duration": 0.4000000059604645,
+        "baseline": "Realistic_Sword_Idle",
+        "endpointPositionM": 0,
+        "endpointAngleRadians": 5.16191365590357e-08,
+        "footDriftM": 0,
+        "horizontalDriftM": 0,
+        "maxHeadM": 0.07130964367899409,
+        "peakNormalized": 0.3333333333333333,
+        "maxContactM": 0,
+        "attack": [],
+        "trajectoryScan": []
+      },
+      "attackRepair": null
+    },
+    {
+      "id": "healer",
+      "sha256": "dcb945e05199cfcc5effa7298ae0f2b376704f35458f425358265a9115975f03",
+      "bytes": 5876744,
+      "clipCount": 19,
+      "flinch": {
+        "id": "healer",
+        "sha256": "dcb945e05199cfcc5effa7298ae0f2b376704f35458f425358265a9115975f03",
+        "clipCount": 19,
+        "duration": 0.4000000059604645,
+        "baseline": "Realistic_Idle_Loop",
+        "endpointPositionM": 0,
+        "endpointAngleRadians": 4.2146848510894035e-08,
+        "footDriftM": 0,
+        "horizontalDriftM": 0,
+        "maxHeadM": 0.15975023601372926,
+        "peakNormalized": 0.3333333333333333,
+        "maxContactM": 0,
+        "attack": [],
+        "trajectoryScan": []
+      },
+      "attackRepair": null
+    },
+    {
+      "id": "bomber",
+      "sha256": "8fbb4c37d0f7a138fefae08daf55179df0e37912b9110ebca254184a550d4ce9",
+      "bytes": 5494256,
+      "clipCount": 19,
+      "flinch": {
+        "id": "bomber",
+        "sha256": "8fbb4c37d0f7a138fefae08daf55179df0e37912b9110ebca254184a550d4ce9",
+        "clipCount": 19,
+        "duration": 0.4000000059604645,
+        "baseline": "Realistic_Idle_Loop",
+        "endpointPositionM": 0,
+        "endpointAngleRadians": 4.2146848510894035e-08,
+        "footDriftM": 0,
+        "horizontalDriftM": 0,
+        "maxHeadM": 0.1733076329761289,
+        "peakNormalized": 0.3333333333333333,
+        "maxContactM": 0,
+        "attack": [],
+        "trajectoryScan": []
+      },
+      "attackRepair": null
+    },
+    {
+      "id": "lancer",
+      "sha256": "96f0f2d5e0a640b10a95b0094ee9c0c9cd49c4352bb0ff2a0357fff667508011",
+      "bytes": 4378200,
+      "clipCount": 19,
+      "flinch": {
+        "id": "lancer",
+        "sha256": "96f0f2d5e0a640b10a95b0094ee9c0c9cd49c4352bb0ff2a0357fff667508011",
+        "clipCount": 19,
+        "duration": 0.4000000059604645,
+        "baseline": "Realistic_Sword_Idle",
+        "endpointPositionM": 0,
+        "endpointAngleRadians": 5.960464477539063e-08,
+        "footDriftM": 0,
+        "horizontalDriftM": 0,
+        "maxHeadM": 0.15973230085300288,
+        "peakNormalized": 0.3020833333333333,
+        "maxContactM": 3.5453732806341206e-07,
+        "attack": [
+          {
+            "hz": 240,
+            "ik": false,
+            "maxStepM": 0.05564286534497656,
+            "atSeconds": 0.45416666666666666,
+            "minShaftHeadM": 0.20159140407722473
+          },
+          {
+            "hz": 240,
+            "ik": true,
+            "maxStepM": 0.05564288910818783,
+            "atSeconds": 0.45416666666666666,
+            "minShaftHeadM": 0.2015913287481155
+          },
+          {
+            "hz": 60,
+            "ik": false,
+            "maxStepM": 0.14001107683460498,
+            "atSeconds": 0.8333333333333334,
+            "minShaftHeadM": 0.20159140407722473
+          },
+          {
+            "hz": 60,
+            "ik": true,
+            "maxStepM": 0.1400110509935577,
+            "atSeconds": 0.8333333333333334,
+            "minShaftHeadM": 0.2015913287481155
+          },
+          {
+            "hz": 480,
+            "ik": false,
+            "maxStepM": 0.028468577349176155,
+            "atSeconds": 0.8458333333333333,
+            "minShaftHeadM": 0.20159140407722473
+          },
+          {
+            "hz": 480,
+            "ik": true,
+            "maxStepM": 0.028468582005770415,
+            "atSeconds": 0.8458333333333333,
+            "minShaftHeadM": 0.2015913287481155
+          }
+        ],
+        "trajectoryScan": [
+          {
+            "clip": "Idle_Loop",
+            "hz": 240,
+            "raw": {
+              "maxStepM": 0.0005904866443765211,
+              "suspects": []
+            },
+            "ik": {
+              "maxStepM": 0.0005333792975401444,
+              "suspects": []
+            }
+          },
+          {
+            "clip": "Sword_Idle",
+            "hz": 240,
+            "raw": {
+              "maxStepM": 0.011976673955661137,
+              "suspects": []
+            },
+            "ik": {
+              "maxStepM": 0.0007255101026530133,
+              "suspects": []
+            }
+          },
+          {
+            "clip": "Sword_Attack",
+            "hz": 240,
+            "raw": {
+              "maxStepM": 0.05564286534497656,
+              "suspects": [
+                {
+                  "atSeconds": 1.2291666666666667,
+                  "stepM": 0.015313127580496884,
+                  "neighborMedianM": 0.003015126738306619,
+                  "ratio": 5.078767464712668
+                }
+              ]
+            },
+            "ik": {
+              "maxStepM": 0.05564288910818783,
+              "suspects": [
+                {
+                  "atSeconds": 1.2291666666666667,
+                  "stepM": 0.015313114827002098,
+                  "neighborMedianM": 0.0030151414917367184,
+                  "ratio": 5.078738383909725
+                }
+              ]
+            }
+          },
+          {
+            "clip": "Pistol_Aim_Neutral",
+            "hz": 240,
+            "raw": {
+              "maxStepM": 0.008758775218341681,
+              "suspects": []
+            },
+            "ik": {
+              "maxStepM": 0.008758762379236389,
+              "suspects": []
+            }
+          },
+          {
+            "clip": "Pistol_Shoot",
+            "hz": 240,
+            "raw": {
+              "maxStepM": 0.015087052172777237,
+              "suspects": []
+            },
+            "ik": {
+              "maxStepM": 0.015087038466193218,
+              "suspects": []
+            }
+          },
+          {
+            "clip": "Pistol_Reload",
+            "hz": 240,
+            "raw": {
+              "maxStepM": 0.016568865118325275,
+              "suspects": [
+                {
+                  "atSeconds": 1.5583333333333333,
+                  "stepM": 0.016568865118325275,
+                  "neighborMedianM": 0.0030770495173986986,
+                  "ratio": 5.384659890794477
+                }
+              ]
+            },
+            "ik": {
+              "maxStepM": 0.016568839034760748,
+              "suspects": [
+                {
+                  "atSeconds": 1.5583333333333333,
+                  "stepM": 0.016568839034760748,
+                  "neighborMedianM": 0.0030770531776001925,
+                  "ratio": 5.384645008859697
+                }
+              ]
+            }
+          },
+          {
+            "clip": "Walk_Loop",
+            "hz": 240,
+            "raw": {
+              "maxStepM": 0.01490373927269627,
+              "suspects": []
+            },
+            "ik": {
+              "maxStepM": 0.002093798316250933,
+              "suspects": []
+            }
+          },
+          {
+            "clip": "Jog_Fwd_Loop",
+            "hz": 240,
+            "raw": {
+              "maxStepM": 0.024568069896418493,
+              "suspects": []
+            },
+            "ik": {
+              "maxStepM": 0.015272848814658877,
+              "suspects": []
+            }
+          },
+          {
+            "clip": "Sprint_Loop",
+            "hz": 240,
+            "raw": {
+              "maxStepM": 0.02434364163643427,
+              "suspects": []
+            },
+            "ik": {
+              "maxStepM": 0.014328154072827205,
+              "suspects": []
+            }
+          }
+        ]
+      },
+      "attackRepair": {
+        "clip": "Sword_Attack",
+        "detectedFrames": [
+          92,
+          108,
+          200,
+          206
+        ],
+        "beforePrimaryGripMaxStepM": 0.3677011790669802,
+        "afterHandMaxStepM": 0.055643269540545395,
+        "sampleHz": 240,
+        "maxContactErrorM": 1.0376029909742722e-06,
+        "minimumHeadShaftLineClearanceM": 0.20159171507437465,
+        "unrelatedActionsUnchanged": true,
+        "protectedAttackChannelsUnchanged": true,
+        "method": "global temporal path selection through reachable head-safe candidates, convex reach projection, unstretched 2-bone IK; original shaft directions and non-arm channels retained",
+        "cause": "baked arm goals discontinuous; distant-frontmost reach fallback and discrete head-clearance candidate changes are suspected contributors, not uniquely isolated",
+        "headLocalMidpoint": [
+          0,
+          0.07079102098941803,
+          0
+        ],
+        "deliveredTrajectoryMetrics": [
+          {
+            "hz": 240,
+            "ik": false,
+            "maxStepM": 0.05564286534497656,
+            "atSeconds": 0.45416666666666666,
+            "minShaftHeadM": 0.20159140407722473
+          },
+          {
+            "hz": 240,
+            "ik": true,
+            "maxStepM": 0.05564288910818783,
+            "atSeconds": 0.45416666666666666,
+            "minShaftHeadM": 0.2015913287481155
+          },
+          {
+            "hz": 60,
+            "ik": false,
+            "maxStepM": 0.14001107683460498,
+            "atSeconds": 0.8333333333333334,
+            "minShaftHeadM": 0.20159140407722473
+          },
+          {
+            "hz": 60,
+            "ik": true,
+            "maxStepM": 0.1400110509935577,
+            "atSeconds": 0.8333333333333334,
+            "minShaftHeadM": 0.2015913287481155
+          },
+          {
+            "hz": 480,
+            "ik": false,
+            "maxStepM": 0.028468577349176155,
+            "atSeconds": 0.8458333333333333,
+            "minShaftHeadM": 0.20159140407722473
+          },
+          {
+            "hz": 480,
+            "ik": true,
+            "maxStepM": 0.028468582005770415,
+            "atSeconds": 0.8458333333333333,
+            "minShaftHeadM": 0.2015913287481155
+          }
+        ]
+      }
+    },
+    {
+      "id": "illusionist",
+      "sha256": "da7d1abea3346c5c8c5c31ac251b7974a9a3022aea537fa96247043f9f114904",
+      "bytes": 5704676,
+      "clipCount": 19,
+      "flinch": {
+        "id": "illusionist",
+        "sha256": "da7d1abea3346c5c8c5c31ac251b7974a9a3022aea537fa96247043f9f114904",
+        "clipCount": 19,
+        "duration": 0.4000000059604645,
+        "baseline": "Realistic_Idle_Loop",
+        "endpointPositionM": 0,
+        "endpointAngleRadians": 5.960464477539063e-08,
+        "footDriftM": 0,
+        "horizontalDriftM": 0,
+        "maxHeadM": 0.2466984864462846,
+        "peakNormalized": 0.3333333333333333,
+        "maxContactM": 0,
+        "attack": [],
+        "trajectoryScan": []
+      },
+      "attackRepair": null
+    },
+    {
+      "id": "geomancer",
+      "sha256": "23cac3a6d38e127ab6694642975d25a3fcaca6246d7bd5ca995cf6c8b0d3b9c9",
+      "bytes": 5827660,
+      "clipCount": 19,
+      "flinch": {
+        "id": "geomancer",
+        "sha256": "23cac3a6d38e127ab6694642975d25a3fcaca6246d7bd5ca995cf6c8b0d3b9c9",
+        "clipCount": 19,
+        "duration": 0.4000000059604645,
+        "baseline": "Realistic_Sword_Idle",
+        "endpointPositionM": 0,
+        "endpointAngleRadians": 5.16191365590357e-08,
+        "footDriftM": 0,
+        "horizontalDriftM": 0,
+        "maxHeadM": 0.1273649633942157,
+        "peakNormalized": 0.3333333333333333,
+        "maxContactM": 0,
+        "attack": [],
+        "trajectoryScan": []
+      },
+      "attackRepair": null
+    }
+  ],
+  "measurementDefinition": "Trajectory speed/peaks and comparison distribution use hand_r bone origin (wrist). Head-shaft clearance uses Grip_primary plus handLocalAxis line and head bone midpoint."
+}

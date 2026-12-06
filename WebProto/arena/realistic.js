@@ -4,15 +4,15 @@ import * as THREE from 'three';
 
 export const REALISTIC = !/[?&]realistic=0\b/.test(location.search);
 // 로컬은 assets/ 폴더. 게시 사이트(아티팩트)는 외부 주소 fetch가 막혀 있고 GLB를 페이지 파일로 받지 않아,
-// 아티팩트 에셋(/_blob/)으로 올렸다(12-05, main 62949cb의 검증본). 모델을 바꾸면 다시 올리고 아래 id를 바꾼다.
+// 아티팩트 에셋(/_blob/)으로 올렸다(12-06 피격 Hit_Flinch 19클립·창/낫 공격 수정본, manifest.json SHA 20/20 일치). 모델을 바꾸면 다시 올리고 아래 id를 바꾼다.
 const BLOB = {
-  hunter: 'cff5c725288a4340bf1125a14f89436b', vanguard: '5ee25b14883069fbb3274aa698625bd7', breaker: 'd25dad6dd4b83f2049f4f38446bf426c',
-  warden: '5c74c8fb2f3b671fa2fa17ef00913c86', archer: '5886a059cd273a0aed4e7f7361f74bb2', shade: '28d3fee3d1baea445d7106c791b32c5d',
-  gunner: 'b68c866bb7e68bfe48bfc852fe4153e6', binder: '34aee77a063662b06a76ed3671065a87', colossus: '7398c72213827f6aed552dc413ce5bb2',
-  dancer: 'c6fcf1459f6cb5aa64e8a4151a557c51', gravitist: '2aff92b30d0d93278c58454588aedb85', engineer: '8ea5e6218ce0a958b77a071eaa528e0f',
-  elementalist: 'c4868393f28ac308377245ccc8ce94f5', reaper: 'eaa54dd75422a839546675cea3d11d1b', shieldbearer: '28f57f5c3bd811ac4c32c297dbf43c49',
-  healer: '9a7db6a80b99df90a4006b5c9bfba4f4', bomber: '8aa12a17ea7f370571acdece1f4239b6', lancer: '09948fd2d2021fd6bc9bbcf7cb522729',
-  illusionist: 'b8699e0764b9933b3841bd2fb862a7c1', geomancer: 'b7eb0801c388536418680421740de14a',
+  hunter: '4eee5246f99fbc6214869c4b196c0ec5', vanguard: 'a4dc53dbfddc20bd6392e5c87326790c', breaker: '30f2feb5a76cd858e7df4c112b9a4f5d',
+  warden: '5a86758bc14075fad374f6e1e47e08d6', archer: '4d32a85566a3701d8ec683dc74c364b3', shade: 'd06af2aa60d2c0a4d14c3281a412b242',
+  gunner: '6e1ff1ba2f26670e5c2cb3888c18c56b', binder: 'a2b6e2e2da0da4f9e07cebbb39d7ef26', colossus: 'ee1d6183da5a95a278a51f50334d3df8',
+  dancer: '2dcf165d56a1caff3ea3c2f8709e86c8', gravitist: 'e6219f4a078b00622314d213c2f09d43', engineer: '762818807b675356aa4d0c3d708d46b5',
+  elementalist: '5ad4bda4f20f986662572d1463f582c4', reaper: 'aecab381707ae14428aef093bcb5855f', shieldbearer: 'd5aef501b5dce2b6160b3652d88a380b',
+  healer: '7e0fe710c85936360191dffee4b0a5b9', bomber: 'dd54374f7227331449861e2571a52f24', lancer: '4d869a6df3f0475ba99691d9c1f6a657',
+  illusionist: 'fec8e771f71f451e258fa7b2bea55e5a', geomancer: '7f8b9f38798ae84f08eea45bcc3149a9',
 };
 const LOCAL = /^(localhost|127.0.0.1|\[::1\])$/.test(location.hostname);
 const urlOf = (id) => (LOCAL ? './assets/realistic/' + id + '.glb' : '/_blob/' + BLOB[id]);
@@ -70,9 +70,10 @@ export const REAL_PROFILE = {
     block: { _: 'Sword_Idle' }, punch: { _: 'Punch_Cross' }, stomp: { _: 'Jump_Land' },
     dash: { _: 'Sprint_Loop' }, roll: { _: 'Roll' }, leap: { _: 'Jump_Start' },
     spin: { _: 'Sword_Attack' }, spin1: { _: 'Sword_Attack' },
+    hit: { _: 'Hit_Flinch' }, // 12-06 피격 경직 모션: Codex 캐릭터별 Hit_Flinch(0.4초, assets/realistic/HIT_REACTIONS.md)
   },
   // 손이 가장 빠른 순간(타격·반동) 기준, 클립 길이 대비 비율. 12-05 hunter.glb에서 실측(20종 같은 UAL 클립).
-  peaks: { Sword_Attack: 0.25, Punch_Jab: 0.22, Punch_Cross: 0.22, Pistol_Shoot: 0.05, Pistol_Aim_Neutral: 0.05, Spell_Simple_Shoot: 0.07, Jump_Land: 0.07, Sword_Idle: 0.5 },
+  peaks: { Sword_Attack: 0.25, Punch_Jab: 0.22, Punch_Cross: 0.22, Pistol_Shoot: 0.05, Pistol_Aim_Neutral: 0.05, Spell_Simple_Shoot: 0.07, Jump_Land: 0.07, Sword_Idle: 0.5, Hit_Flinch: 0.32 }, // Hit_Flinch: 12-06 20종 실측 0.30~0.33
   holds: { block: 'Sword_Idle', aim: 'Pistol_Aim_Neutral', spin: 'Sword_Attack' },
 };
 

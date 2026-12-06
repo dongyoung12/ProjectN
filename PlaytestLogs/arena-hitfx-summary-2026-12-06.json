@@ -1,0 +1,92 @@
+{
+  "date": "2026-12-06",
+  "status": "PASS",
+  "scope": "Basic id-selected Hit FX implementation and local QA; game camera hookup/actual PvP/publication remain Claude tasks",
+  "ids": 81,
+  "families": 13,
+  "independentChecks": [
+    "81 ID /13 families /source mappings covered",
+    "81 real effects: exact center, one damage event, frozen inputs unchanged",
+    "All13 families ignore host/guest col, amount, big differences; from only rotates parent",
+    "Unknown/default/prototype IDs fall back at supplied center; block/absorb precedence retained",
+    "Copied center, invalid/no-damage guards, legacy hit contract",
+    "Camera offset only moves visual/particles; immutable center, depth test retained, distance clamp and no-camera fallback",
+    "384 particles /80 transients; priority hit and warning survive saturation",
+    "10x81 create/expire/restart GPU growth0; handles/transients/particles0, pool node1",
+    "Full dispose GPU0 /console errors0"
+  ],
+  "legacyRegressionChecks": 7,
+  "gameCharacters": 20,
+  "restarts": 10,
+  "resourceGrowth": {
+    "textures": 0,
+    "geometries": 0,
+    "programs": 0
+  },
+  "standaloneDisposed": {
+    "geometries": 0,
+    "textures": 0,
+    "programs": 0
+  },
+  "live4v4": {
+    "scope": "12s actual4v4 observation before game setCamera hookup; device-specific",
+    "frames": 911,
+    "medianMs": 8.5,
+    "p95Ms": 16.9,
+    "simulationTime": 11.48,
+    "errors": [],
+    "stats": {
+      "particles": 42,
+      "capacity": 384,
+      "peak": 166,
+      "dropped": 0,
+      "drawCalls": 191,
+      "geometries": 303,
+      "textures": 398,
+      "programs": 25,
+      "hitFx": {
+        "calls": 157,
+        "known": 157,
+        "fallback": 0,
+        "invalidPosition": 0,
+        "cameraConfigured": false
+      }
+    },
+    "console": {
+      "standaloneQA": 0,
+      "fxLab": 0,
+      "gameOnly": 0,
+      "iframeObserverError": "One existing MutationObserver.observe tooling/iframe observation error appeared; game error collector and standalone game remained0."
+    }
+  },
+  "integration": {
+    "idCallsAlreadyConnected": true,
+    "setCameraConnected": false,
+    "cameraOffsetVerifiedInLab": true,
+    "requestedToClaude": true,
+    "acknowledged": true,
+    "published": false,
+    "review": "Claude actually read attached fx.js diff; no critical issue reported; full taste/PvP/wall presentation approval separate",
+    "nextOwner": "Claude main session",
+    "next": [
+      "game.js beside setViewport: FX.setCamera(camera)",
+      "verify incoming/outgoing body-surface cue, walls/corners and host/guest",
+      "republish fx.js and game.js together"
+    ]
+  },
+  "files": {
+    "WebProto/arena/fx.js": "9f8440ce1a1a9f1accb4b6da4e8301ea52288c1aa95c5372216fe60a653fe8f2",
+    "WebProto/arena/fx-lab.html": "f5d6b70316d22312be1aca841028ac7b95f51f99105e3de1650907862fadb896",
+    "WebProto/arena/hitfx-qa.html": "269b6437670a7909dc65df2ad9900f352a6ccf8a570ea65a68981d9a39bb0709",
+    "WebProto/arena/fx-combat-qa.html": "417bdb119ef488e10d9c37f78e5e03cb7587661460f21dc4b9570ba93469f944",
+    "WebProto/arena/game.js": "20d9e4ab1b93beb05419174cd611089d6f6f342ac14b74991f698f05f6b49b21",
+    "WebProto/arena/pvp.js": "12f5c7df6c7afa330244a3ac9730092b97cb3946a2178ab96b00252ea1352aa4",
+    "WebProto/arena/kits.js": "ed11fe33ab120abead234aac342994a1be2652567ed856254e31037b491f90aa"
+  },
+  "limitations": [
+    "No new hit-stop/shake/stagger/cancel distinction",
+    "Actual remote two-player PvP and post-camera-hook wall/corner presentation require Claude verification",
+    "Existing stealth-hit visibility remains a PD follow-up",
+    "Device observation is not a universal performance guarantee"
+  ]
+}

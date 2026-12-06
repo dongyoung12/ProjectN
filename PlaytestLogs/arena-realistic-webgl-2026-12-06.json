@@ -1,0 +1,768 @@
+{
+  "status": "PASS",
+  "scope": "standalone WebGL preview with mandatory art grip adapter; no combat/PEAK/foot-contact signoff",
+  "characters": 20,
+  "errors": [],
+  "results": [
+    {
+      "id": "hunter",
+      "sourceHash": "26d577a7eba740f06d5a46b28d329a04576584dad14c9f847b63400edfe0ac76",
+      "clips": 18,
+      "maxPoseExtent": 2.8340168341496703,
+      "baseline": {
+        "geometries": 10,
+        "textures": 81
+      },
+      "cycles": [
+        {
+          "geometries": 10,
+          "textures": 81
+        },
+        {
+          "geometries": 10,
+          "textures": 81
+        },
+        {
+          "geometries": 10,
+          "textures": 81
+        },
+        {
+          "geometries": 10,
+          "textures": 81
+        },
+        {
+          "geometries": 10,
+          "textures": 81
+        },
+        {
+          "geometries": 10,
+          "textures": 81
+        }
+      ],
+      "drawCalls": 66,
+      "renderedTriangles": 302938
+    },
+    {
+      "id": "vanguard",
+      "sourceHash": "6fc748bca9d5c3bbb52c49b7b0d85c09b7ee453f6fc6424599c1cd4be1fd2b17",
+      "clips": 18,
+      "maxPoseExtent": 3.1408920259860573,
+      "baseline": {
+        "geometries": 17,
+        "textures": 88
+      },
+      "cycles": [
+        {
+          "geometries": 17,
+          "textures": 88
+        },
+        {
+          "geometries": 17,
+          "textures": 88
+        },
+        {
+          "geometries": 17,
+          "textures": 88
+        },
+        {
+          "geometries": 17,
+          "textures": 88
+        },
+        {
+          "geometries": 17,
+          "textures": 88
+        },
+        {
+          "geometries": 17,
+          "textures": 88
+        }
+      ],
+      "drawCalls": 58,
+      "renderedTriangles": 256674
+    },
+    {
+      "id": "breaker",
+      "sourceHash": "c9d522a045daa7460f0ccf044979413fbb2d261675e114317ee3229d5d4180db",
+      "clips": 18,
+      "maxPoseExtent": 3.0322611736627008,
+      "baseline": {
+        "geometries": 25,
+        "textures": 112
+      },
+      "cycles": [
+        {
+          "geometries": 25,
+          "textures": 112
+        },
+        {
+          "geometries": 25,
+          "textures": 112
+        },
+        {
+          "geometries": 25,
+          "textures": 112
+        },
+        {
+          "geometries": 25,
+          "textures": 112
+        },
+        {
+          "geometries": 25,
+          "textures": 112
+        },
+        {
+          "geometries": 25,
+          "textures": 112
+        }
+      ],
+      "drawCalls": 66,
+      "renderedTriangles": 231450
+    },
+    {
+      "id": "warden",
+      "sourceHash": "145c481f04e89a7d0c9e788a4fc26f32bbf9601ff0d185acaca916ad7454a17c",
+      "clips": 18,
+      "maxPoseExtent": 2.5365569466536737,
+      "baseline": {
+        "geometries": 33,
+        "textures": 128
+      },
+      "cycles": [
+        {
+          "geometries": 33,
+          "textures": 128
+        },
+        {
+          "geometries": 33,
+          "textures": 128
+        },
+        {
+          "geometries": 33,
+          "textures": 128
+        },
+        {
+          "geometries": 33,
+          "textures": 128
+        },
+        {
+          "geometries": 33,
+          "textures": 128
+        },
+        {
+          "geometries": 33,
+          "textures": 128
+        }
+      ],
+      "drawCalls": 66,
+      "renderedTriangles": 320538
+    },
+    {
+      "id": "archer",
+      "sourceHash": "90983d68f0c81ec4ebb77f60101752e9e8d5d57d1d0f7d293d9c4d49f60ddd4e",
+      "clips": 18,
+      "maxPoseExtent": 2.907331478405352,
+      "baseline": {
+        "geometries": 40,
+        "textures": 133
+      },
+      "cycles": [
+        {
+          "geometries": 40,
+          "textures": 133
+        },
+        {
+          "geometries": 40,
+          "textures": 133
+        },
+        {
+          "geometries": 40,
+          "textures": 133
+        },
+        {
+          "geometries": 40,
+          "textures": 133
+        },
+        {
+          "geometries": 40,
+          "textures": 133
+        },
+        {
+          "geometries": 40,
+          "textures": 133
+        }
+      ],
+      "drawCalls": 58,
+      "renderedTriangles": 292802
+    },
+    {
+      "id": "shade",
+      "sourceHash": "4ebaef8d995a9b45103c3093a0eb5cc84d92bb6ca20a303ee0066a0771754e09",
+      "clips": 18,
+      "maxPoseExtent": 2.4837025143291136,
+      "baseline": {
+        "geometries": 47,
+        "textures": 148
+      },
+      "cycles": [
+        {
+          "geometries": 47,
+          "textures": 148
+        },
+        {
+          "geometries": 47,
+          "textures": 148
+        },
+        {
+          "geometries": 47,
+          "textures": 148
+        },
+        {
+          "geometries": 47,
+          "textures": 148
+        },
+        {
+          "geometries": 47,
+          "textures": 148
+        },
+        {
+          "geometries": 47,
+          "textures": 148
+        }
+      ],
+      "drawCalls": 58,
+      "renderedTriangles": 258506
+    },
+    {
+      "id": "gunner",
+      "sourceHash": "932b923613fa6dd6709c31cc818849647ff62305bd222b5820b4a8bd9a0cce8d",
+      "clips": 18,
+      "maxPoseExtent": 3.0797422831415684,
+      "baseline": {
+        "geometries": 55,
+        "textures": 172
+      },
+      "cycles": [
+        {
+          "geometries": 55,
+          "textures": 172
+        },
+        {
+          "geometries": 55,
+          "textures": 172
+        },
+        {
+          "geometries": 55,
+          "textures": 172
+        },
+        {
+          "geometries": 55,
+          "textures": 172
+        },
+        {
+          "geometries": 55,
+          "textures": 172
+        },
+        {
+          "geometries": 55,
+          "textures": 172
+        }
+      ],
+      "drawCalls": 66,
+      "renderedTriangles": 263986
+    },
+    {
+      "id": "binder",
+      "sourceHash": "f87ceeeef83f4c9b470e422b8d239fea8897d84a5749f2988216cf522964d821",
+      "clips": 18,
+      "maxPoseExtent": 2.886179573696306,
+      "baseline": {
+        "geometries": 62,
+        "textures": 179
+      },
+      "cycles": [
+        {
+          "geometries": 62,
+          "textures": 179
+        },
+        {
+          "geometries": 62,
+          "textures": 179
+        },
+        {
+          "geometries": 62,
+          "textures": 179
+        },
+        {
+          "geometries": 62,
+          "textures": 179
+        },
+        {
+          "geometries": 62,
+          "textures": 179
+        },
+        {
+          "geometries": 62,
+          "textures": 179
+        }
+      ],
+      "drawCalls": 58,
+      "renderedTriangles": 305274
+    },
+    {
+      "id": "colossus",
+      "sourceHash": "db5731fa924ee757cf292e988a2b478363710a00cb3fb354790d2a7bd191cc0b",
+      "clips": 18,
+      "maxPoseExtent": 2.4661526391147457,
+      "baseline": {
+        "geometries": 70,
+        "textures": 203
+      },
+      "cycles": [
+        {
+          "geometries": 70,
+          "textures": 203
+        },
+        {
+          "geometries": 70,
+          "textures": 203
+        },
+        {
+          "geometries": 70,
+          "textures": 203
+        },
+        {
+          "geometries": 70,
+          "textures": 203
+        },
+        {
+          "geometries": 70,
+          "textures": 203
+        },
+        {
+          "geometries": 70,
+          "textures": 203
+        }
+      ],
+      "drawCalls": 66,
+      "renderedTriangles": 238026
+    },
+    {
+      "id": "dancer",
+      "sourceHash": "505c1be7dc985a61d38a022a21ab1706d56b3cd52db813bdf8f50e0b0913a8fa",
+      "clips": 18,
+      "maxPoseExtent": 2.539738859083139,
+      "baseline": {
+        "geometries": 78,
+        "textures": 219
+      },
+      "cycles": [
+        {
+          "geometries": 78,
+          "textures": 219
+        },
+        {
+          "geometries": 78,
+          "textures": 219
+        },
+        {
+          "geometries": 78,
+          "textures": 219
+        },
+        {
+          "geometries": 78,
+          "textures": 219
+        },
+        {
+          "geometries": 78,
+          "textures": 219
+        },
+        {
+          "geometries": 78,
+          "textures": 219
+        }
+      ],
+      "drawCalls": 66,
+      "renderedTriangles": 242482
+    },
+    {
+      "id": "gravitist",
+      "sourceHash": "db13fd0c8151842f1e4b60a1c17c30b0b39aaed55f427009ad0eef6beaaa864e",
+      "clips": 18,
+      "maxPoseExtent": 2.6329375202554233,
+      "baseline": {
+        "geometries": 86,
+        "textures": 235
+      },
+      "cycles": [
+        {
+          "geometries": 86,
+          "textures": 235
+        },
+        {
+          "geometries": 86,
+          "textures": 235
+        },
+        {
+          "geometries": 86,
+          "textures": 235
+        },
+        {
+          "geometries": 86,
+          "textures": 235
+        },
+        {
+          "geometries": 86,
+          "textures": 235
+        },
+        {
+          "geometries": 86,
+          "textures": 235
+        }
+      ],
+      "drawCalls": 66,
+      "renderedTriangles": 249626
+    },
+    {
+      "id": "engineer",
+      "sourceHash": "916b80f4b5dc9ca7305d424d9db07ae94339e959cd9e84af04b904eb95960c86",
+      "clips": 18,
+      "maxPoseExtent": 2.7060245569064034,
+      "baseline": {
+        "geometries": 94,
+        "textures": 251
+      },
+      "cycles": [
+        {
+          "geometries": 94,
+          "textures": 251
+        },
+        {
+          "geometries": 94,
+          "textures": 251
+        },
+        {
+          "geometries": 94,
+          "textures": 251
+        },
+        {
+          "geometries": 94,
+          "textures": 251
+        },
+        {
+          "geometries": 94,
+          "textures": 251
+        },
+        {
+          "geometries": 94,
+          "textures": 251
+        }
+      ],
+      "drawCalls": 66,
+      "renderedTriangles": 252762
+    },
+    {
+      "id": "elementalist",
+      "sourceHash": "a01a69f62798b1761840d84890340c4a025cc14bbb46157e9c92f2a2ba21fdcd",
+      "clips": 18,
+      "maxPoseExtent": 3.14299489442106,
+      "baseline": {
+        "geometries": 101,
+        "textures": 256
+      },
+      "cycles": [
+        {
+          "geometries": 101,
+          "textures": 256
+        },
+        {
+          "geometries": 101,
+          "textures": 256
+        },
+        {
+          "geometries": 101,
+          "textures": 256
+        },
+        {
+          "geometries": 101,
+          "textures": 256
+        },
+        {
+          "geometries": 101,
+          "textures": 256
+        },
+        {
+          "geometries": 101,
+          "textures": 256
+        }
+      ],
+      "drawCalls": 58,
+      "renderedTriangles": 263458
+    },
+    {
+      "id": "reaper",
+      "sourceHash": "ade69aec4a2ca10fad503f410c70538725e05d3767f5b88c152caaef5e7a92fd",
+      "clips": 18,
+      "maxPoseExtent": 2.9880184590095387,
+      "baseline": {
+        "geometries": 108,
+        "textures": 271
+      },
+      "cycles": [
+        {
+          "geometries": 108,
+          "textures": 271
+        },
+        {
+          "geometries": 108,
+          "textures": 271
+        },
+        {
+          "geometries": 108,
+          "textures": 271
+        },
+        {
+          "geometries": 108,
+          "textures": 271
+        },
+        {
+          "geometries": 108,
+          "textures": 271
+        },
+        {
+          "geometries": 108,
+          "textures": 271
+        }
+      ],
+      "drawCalls": 58,
+      "renderedTriangles": 281690
+    },
+    {
+      "id": "shieldbearer",
+      "sourceHash": "ef305f4a51dada7548d81cda83b7e1c3466733ec2d7d774b8cf49fd3b8de0daa",
+      "clips": 18,
+      "maxPoseExtent": 2.873456731816483,
+      "baseline": {
+        "geometries": 115,
+        "textures": 286
+      },
+      "cycles": [
+        {
+          "geometries": 115,
+          "textures": 286
+        },
+        {
+          "geometries": 115,
+          "textures": 286
+        },
+        {
+          "geometries": 115,
+          "textures": 286
+        },
+        {
+          "geometries": 115,
+          "textures": 286
+        },
+        {
+          "geometries": 115,
+          "textures": 286
+        },
+        {
+          "geometries": 115,
+          "textures": 286
+        }
+      ],
+      "drawCalls": 58,
+      "renderedTriangles": 245666
+    },
+    {
+      "id": "healer",
+      "sourceHash": "641a5c175734003e94e277c36790b1c85df3d2583f70cd8b6ba7f945a76f8e8d",
+      "clips": 18,
+      "maxPoseExtent": 3.1369583298458,
+      "baseline": {
+        "geometries": 123,
+        "textures": 310
+      },
+      "cycles": [
+        {
+          "geometries": 123,
+          "textures": 310
+        },
+        {
+          "geometries": 123,
+          "textures": 310
+        },
+        {
+          "geometries": 123,
+          "textures": 310
+        },
+        {
+          "geometries": 123,
+          "textures": 310
+        },
+        {
+          "geometries": 123,
+          "textures": 310
+        },
+        {
+          "geometries": 123,
+          "textures": 310
+        }
+      ],
+      "drawCalls": 66,
+      "renderedTriangles": 266818
+    },
+    {
+      "id": "bomber",
+      "sourceHash": "ccfb56be9217dc1ac792cc8ea5890e7be8fe90768de21d1827b9ee2a218930e3",
+      "clips": 18,
+      "maxPoseExtent": 2.5291755553162942,
+      "baseline": {
+        "geometries": 131,
+        "textures": 326
+      },
+      "cycles": [
+        {
+          "geometries": 131,
+          "textures": 326
+        },
+        {
+          "geometries": 131,
+          "textures": 326
+        },
+        {
+          "geometries": 131,
+          "textures": 326
+        },
+        {
+          "geometries": 131,
+          "textures": 326
+        },
+        {
+          "geometries": 131,
+          "textures": 326
+        },
+        {
+          "geometries": 131,
+          "textures": 326
+        }
+      ],
+      "drawCalls": 66,
+      "renderedTriangles": 239786
+    },
+    {
+      "id": "lancer",
+      "sourceHash": "7f251c79a0d6a80d0d9b45f168817d19e8cb74c91b843cf1bba74e74afdea20d",
+      "clips": 18,
+      "maxPoseExtent": 3.054171671340681,
+      "baseline": {
+        "geometries": 138,
+        "textures": 333
+      },
+      "cycles": [
+        {
+          "geometries": 138,
+          "textures": 333
+        },
+        {
+          "geometries": 138,
+          "textures": 333
+        },
+        {
+          "geometries": 138,
+          "textures": 333
+        },
+        {
+          "geometries": 138,
+          "textures": 333
+        },
+        {
+          "geometries": 138,
+          "textures": 333
+        },
+        {
+          "geometries": 138,
+          "textures": 333
+        }
+      ],
+      "drawCalls": 58,
+      "renderedTriangles": 224002
+    },
+    {
+      "id": "illusionist",
+      "sourceHash": "4141938ad5a19614b2ff64f742ae86b3cd8bd1983d1c64dd18d0921010c55e83",
+      "clips": 18,
+      "maxPoseExtent": 2.698159355058729,
+      "baseline": {
+        "geometries": 146,
+        "textures": 357
+      },
+      "cycles": [
+        {
+          "geometries": 146,
+          "textures": 357
+        },
+        {
+          "geometries": 146,
+          "textures": 357
+        },
+        {
+          "geometries": 146,
+          "textures": 357
+        },
+        {
+          "geometries": 146,
+          "textures": 357
+        },
+        {
+          "geometries": 146,
+          "textures": 357
+        },
+        {
+          "geometries": 146,
+          "textures": 357
+        }
+      ],
+      "drawCalls": 66,
+      "renderedTriangles": 276178
+    },
+    {
+      "id": "geomancer",
+      "sourceHash": "8c51a5a39e061472a5cfa0015f95bfb15db72ff14e3b1eb8d6fa3a58c7e3067b",
+      "clips": 18,
+      "maxPoseExtent": 2.9819315811763953,
+      "baseline": {
+        "geometries": 155,
+        "textures": 384
+      },
+      "cycles": [
+        {
+          "geometries": 155,
+          "textures": 384
+        },
+        {
+          "geometries": 155,
+          "textures": 384
+        },
+        {
+          "geometries": 155,
+          "textures": 384
+        },
+        {
+          "geometries": 155,
+          "textures": 384
+        },
+        {
+          "geometries": 155,
+          "textures": 384
+        },
+        {
+          "geometries": 155,
+          "textures": 384
+        }
+      ],
+      "drawCalls": 74,
+      "renderedTriangles": 241674
+    }
+  ]
+}

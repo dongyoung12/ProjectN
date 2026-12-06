@@ -1,0 +1,2341 @@
+{
+  "status": "PASS",
+  "count": 20,
+  "scope": "canonical exported animation accessor bytes: all18 existing clips identical except six arm nodes in lancer/reaper Sword_Attack, whose constant finger descendants allow <1e-6 float decomposition roundoff;53 joints; geometry and bind identical; distinct new flinch clips",
+  "results": [
+    {
+      "id": "hunter",
+      "sha256": "832e201e5e17676ad98efaa7389bdf96d91d387ca810906617b1068dd8a3164a",
+      "baselineSha256": "26d577a7eba740f06d5a46b28d329a04576584dad14c9f847b63400edfe0ac76",
+      "existingClips": [
+        {
+          "name": "Realistic_Death01",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Hit_Chest",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Idle_Loop",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Jog_Fwd_Loop",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Jump_Land",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Jump_Loop",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Jump_Start",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Pistol_Aim_Neutral",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Pistol_Reload",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Pistol_Shoot",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Punch_Cross",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Punch_Jab",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Roll",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Spell_Simple_Shoot",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Sprint_Loop",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Sword_Attack",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Sword_Idle",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Walk_Loop",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        }
+      ],
+      "flinchFingerprint": "7507cbadbc54da43cc8b1dbb8d745363ec663d3c81004162aa1ca7ad1250ba43"
+    },
+    {
+      "id": "vanguard",
+      "sha256": "9ffdd9a603b4dbad43a53c1870451464bb22f4e0256810715438d49abcf85270",
+      "baselineSha256": "6fc748bca9d5c3bbb52c49b7b0d85c09b7ee453f6fc6424599c1cd4be1fd2b17",
+      "existingClips": [
+        {
+          "name": "Realistic_Death01",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Hit_Chest",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Idle_Loop",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Jog_Fwd_Loop",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Jump_Land",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Jump_Loop",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Jump_Start",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Pistol_Aim_Neutral",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Pistol_Reload",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Pistol_Shoot",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Punch_Cross",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Punch_Jab",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Roll",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Spell_Simple_Shoot",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Sprint_Loop",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Sword_Attack",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Sword_Idle",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Walk_Loop",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        }
+      ],
+      "flinchFingerprint": "d4aababdc7c8bed2bec3bee5571a53cc33d72d5b32b19d7f414cb3afa8e5c1d7"
+    },
+    {
+      "id": "breaker",
+      "sha256": "73a2f8409c3040790ee009f174a96b6b07b63769fd18f07bdfab156e00e9295d",
+      "baselineSha256": "c9d522a045daa7460f0ccf044979413fbb2d261675e114317ee3229d5d4180db",
+      "existingClips": [
+        {
+          "name": "Realistic_Death01",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Hit_Chest",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Idle_Loop",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Jog_Fwd_Loop",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Jump_Land",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Jump_Loop",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Jump_Start",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Pistol_Aim_Neutral",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Pistol_Reload",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Pistol_Shoot",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Punch_Cross",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Punch_Jab",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Roll",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Spell_Simple_Shoot",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Sprint_Loop",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Sword_Attack",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Sword_Idle",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Walk_Loop",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        }
+      ],
+      "flinchFingerprint": "4f4f7dd14b0c8992611da06743b054a7fec64f8289cd416752326a664ecb403f"
+    },
+    {
+      "id": "warden",
+      "sha256": "ee35474a158536796061f0b12bd0afc97723dbbe47da01c1c90a92ca22f66e38",
+      "baselineSha256": "145c481f04e89a7d0c9e788a4fc26f32bbf9601ff0d185acaca916ad7454a17c",
+      "existingClips": [
+        {
+          "name": "Realistic_Death01",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Hit_Chest",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Idle_Loop",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Jog_Fwd_Loop",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Jump_Land",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Jump_Loop",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Jump_Start",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Pistol_Aim_Neutral",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Pistol_Reload",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Pistol_Shoot",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Punch_Cross",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Punch_Jab",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Roll",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Spell_Simple_Shoot",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Sprint_Loop",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Sword_Attack",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Sword_Idle",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Walk_Loop",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        }
+      ],
+      "flinchFingerprint": "e6146dcead25b9ca96e105a09e3e5b726a654a11c904819a941669c53b10f77d"
+    },
+    {
+      "id": "archer",
+      "sha256": "13344a9ba0f46fc78dca02ae611e5a622bbe8205f72cac4718805e0489c95991",
+      "baselineSha256": "90983d68f0c81ec4ebb77f60101752e9e8d5d57d1d0f7d293d9c4d49f60ddd4e",
+      "existingClips": [
+        {
+          "name": "Realistic_Death01",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Hit_Chest",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Idle_Loop",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Jog_Fwd_Loop",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Jump_Land",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Jump_Loop",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Jump_Start",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Pistol_Aim_Neutral",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Pistol_Reload",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Pistol_Shoot",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Punch_Cross",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Punch_Jab",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Roll",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Spell_Simple_Shoot",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Sprint_Loop",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Sword_Attack",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Sword_Idle",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Walk_Loop",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        }
+      ],
+      "flinchFingerprint": "92e8891e6a22c1c267c4d6557d6987d2d2db6939fa5aa101e5b6e98f29567565"
+    },
+    {
+      "id": "shade",
+      "sha256": "cbe19ee7fbefa64e1f43047726c150b8f3cce8cc46d43d2d8dfb785d87a0abdd",
+      "baselineSha256": "4ebaef8d995a9b45103c3093a0eb5cc84d92bb6ca20a303ee0066a0771754e09",
+      "existingClips": [
+        {
+          "name": "Realistic_Death01",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Hit_Chest",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Idle_Loop",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Jog_Fwd_Loop",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Jump_Land",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Jump_Loop",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Jump_Start",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Pistol_Aim_Neutral",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Pistol_Reload",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Pistol_Shoot",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Punch_Cross",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Punch_Jab",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Roll",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Spell_Simple_Shoot",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Sprint_Loop",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Sword_Attack",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Sword_Idle",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Walk_Loop",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        }
+      ],
+      "flinchFingerprint": "295ca9bae783b85b5d6b9a2321233a9aa86f5bdbc308a9f46e3bccf172aa5130"
+    },
+    {
+      "id": "gunner",
+      "sha256": "ea05734590b6ddf16e10fdecbcd41b9744a7767911ea39ca25f655a9b55d6832",
+      "baselineSha256": "932b923613fa6dd6709c31cc818849647ff62305bd222b5820b4a8bd9a0cce8d",
+      "existingClips": [
+        {
+          "name": "Realistic_Death01",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Hit_Chest",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Idle_Loop",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Jog_Fwd_Loop",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Jump_Land",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Jump_Loop",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Jump_Start",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Pistol_Aim_Neutral",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Pistol_Reload",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Pistol_Shoot",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Punch_Cross",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Punch_Jab",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Roll",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Spell_Simple_Shoot",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Sprint_Loop",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Sword_Attack",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Sword_Idle",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Walk_Loop",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        }
+      ],
+      "flinchFingerprint": "568742634f8afe92fd6b729cb34e05e8f876c59046a94ab8214507af13dc5370"
+    },
+    {
+      "id": "binder",
+      "sha256": "52be6177cf98205d0e38bb607d7aa9530157d94787dfd7ce15897688c9b8b7f4",
+      "baselineSha256": "f87ceeeef83f4c9b470e422b8d239fea8897d84a5749f2988216cf522964d821",
+      "existingClips": [
+        {
+          "name": "Realistic_Death01",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Hit_Chest",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Idle_Loop",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Jog_Fwd_Loop",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Jump_Land",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Jump_Loop",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Jump_Start",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Pistol_Aim_Neutral",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Pistol_Reload",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Pistol_Shoot",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Punch_Cross",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Punch_Jab",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Roll",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Spell_Simple_Shoot",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Sprint_Loop",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Sword_Attack",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Sword_Idle",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Walk_Loop",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        }
+      ],
+      "flinchFingerprint": "1dfdcef73de742625a132e99b895bb43f62498c78084e351747568703aad78e4"
+    },
+    {
+      "id": "colossus",
+      "sha256": "76e9f27eac22d77d37e2b55aa117394147bf04939329f38d297a3a1058928b55",
+      "baselineSha256": "db5731fa924ee757cf292e988a2b478363710a00cb3fb354790d2a7bd191cc0b",
+      "existingClips": [
+        {
+          "name": "Realistic_Death01",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Hit_Chest",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Idle_Loop",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Jog_Fwd_Loop",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Jump_Land",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Jump_Loop",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Jump_Start",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Pistol_Aim_Neutral",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Pistol_Reload",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Pistol_Shoot",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Punch_Cross",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Punch_Jab",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Roll",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Spell_Simple_Shoot",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Sprint_Loop",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Sword_Attack",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Sword_Idle",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Walk_Loop",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        }
+      ],
+      "flinchFingerprint": "8744551c24c4c0a537bad6ac056869527e024672c3d2cbe17948f450efa28850"
+    },
+    {
+      "id": "dancer",
+      "sha256": "4821d2f44878de5f48451dc9b111033b15aed47396db6bdf878ee3964e47d65e",
+      "baselineSha256": "505c1be7dc985a61d38a022a21ab1706d56b3cd52db813bdf8f50e0b0913a8fa",
+      "existingClips": [
+        {
+          "name": "Realistic_Death01",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Hit_Chest",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Idle_Loop",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Jog_Fwd_Loop",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Jump_Land",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Jump_Loop",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Jump_Start",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Pistol_Aim_Neutral",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Pistol_Reload",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Pistol_Shoot",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Punch_Cross",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Punch_Jab",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Roll",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Spell_Simple_Shoot",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Sprint_Loop",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Sword_Attack",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Sword_Idle",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Walk_Loop",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        }
+      ],
+      "flinchFingerprint": "beb16c7988d974640876c3475cfbe156a7791f0bc9900b70462b7b8307a050d8"
+    },
+    {
+      "id": "gravitist",
+      "sha256": "ae611544477d451fc5147fbbe381821c550e01edd1ac1b8a187f7a2afca6b6e6",
+      "baselineSha256": "db13fd0c8151842f1e4b60a1c17c30b0b39aaed55f427009ad0eef6beaaa864e",
+      "existingClips": [
+        {
+          "name": "Realistic_Death01",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Hit_Chest",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Idle_Loop",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Jog_Fwd_Loop",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Jump_Land",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Jump_Loop",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Jump_Start",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Pistol_Aim_Neutral",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Pistol_Reload",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Pistol_Shoot",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Punch_Cross",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Punch_Jab",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Roll",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Spell_Simple_Shoot",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Sprint_Loop",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Sword_Attack",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Sword_Idle",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Walk_Loop",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        }
+      ],
+      "flinchFingerprint": "81e8d3ea8f16b05dde94f4b5cd7f78d87fca9134da3aaca41901f7994206db0a"
+    },
+    {
+      "id": "engineer",
+      "sha256": "5d87cbd3a1e9d77b113ae417a69a97132b7b2676fb3e004db5bfb40b45e28e0c",
+      "baselineSha256": "916b80f4b5dc9ca7305d424d9db07ae94339e959cd9e84af04b904eb95960c86",
+      "existingClips": [
+        {
+          "name": "Realistic_Death01",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Hit_Chest",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Idle_Loop",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Jog_Fwd_Loop",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Jump_Land",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Jump_Loop",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Jump_Start",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Pistol_Aim_Neutral",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Pistol_Reload",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Pistol_Shoot",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Punch_Cross",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Punch_Jab",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Roll",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Spell_Simple_Shoot",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Sprint_Loop",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Sword_Attack",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Sword_Idle",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Walk_Loop",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        }
+      ],
+      "flinchFingerprint": "a82dca4db841716043bffb6d2057b2268258b6dfeee4bcab3e0ff4d9c900d42a"
+    },
+    {
+      "id": "elementalist",
+      "sha256": "2a403b5854bedb36c5f945dbd3d99104e68a0f9fdeba6790ed3a40cf7068eb8c",
+      "baselineSha256": "a01a69f62798b1761840d84890340c4a025cc14bbb46157e9c92f2a2ba21fdcd",
+      "existingClips": [
+        {
+          "name": "Realistic_Death01",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Hit_Chest",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Idle_Loop",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Jog_Fwd_Loop",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Jump_Land",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Jump_Loop",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Jump_Start",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Pistol_Aim_Neutral",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Pistol_Reload",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Pistol_Shoot",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Punch_Cross",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Punch_Jab",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Roll",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Spell_Simple_Shoot",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Sprint_Loop",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Sword_Attack",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Sword_Idle",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Walk_Loop",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        }
+      ],
+      "flinchFingerprint": "29e72d40aa69b148ad1a62fb2b8842664f49dc4ef418e42f6a5078e64b4475bc"
+    },
+    {
+      "id": "reaper",
+      "sha256": "70c3631be1d858b72e9f5d0d842dce828f9c0ff99db6c60fab31fda06c59eee4",
+      "baselineSha256": "ade69aec4a2ca10fad503f410c70538725e05d3767f5b88c152caaef5e7a92fd",
+      "existingClips": [
+        {
+          "name": "Realistic_Death01",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Hit_Chest",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Idle_Loop",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Jog_Fwd_Loop",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Jump_Land",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Jump_Loop",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Jump_Start",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Pistol_Aim_Neutral",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Pistol_Reload",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Pistol_Shoot",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Punch_Cross",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Punch_Jab",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Roll",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Spell_Simple_Shoot",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Sprint_Loop",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Sword_Attack",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 3.5762786865234375e-7,
+          "changedNodesAllowed": [
+            "upperarm_r",
+            "lowerarm_r",
+            "hand_r",
+            "upperarm_l",
+            "lowerarm_l",
+            "hand_l"
+          ]
+        },
+        {
+          "name": "Realistic_Sword_Idle",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Walk_Loop",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        }
+      ],
+      "flinchFingerprint": "dab488b90c622ecae5ef1bc7db7edbe9376824dcb47a49acca513a0210c01d9c"
+    },
+    {
+      "id": "shieldbearer",
+      "sha256": "5b57db744dc75121ce263d41604b22ee278b96c2d4d16ced6bc6b9b159744b43",
+      "baselineSha256": "ef305f4a51dada7548d81cda83b7e1c3466733ec2d7d774b8cf49fd3b8de0daa",
+      "existingClips": [
+        {
+          "name": "Realistic_Death01",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Hit_Chest",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Idle_Loop",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Jog_Fwd_Loop",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Jump_Land",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Jump_Loop",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Jump_Start",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Pistol_Aim_Neutral",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Pistol_Reload",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Pistol_Shoot",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Punch_Cross",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Punch_Jab",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Roll",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Spell_Simple_Shoot",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Sprint_Loop",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Sword_Attack",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Sword_Idle",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Walk_Loop",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        }
+      ],
+      "flinchFingerprint": "6c5a3590ea50614d837137f1bb9a8d7d337ba6bf4a7eb7a9586e02f6ce164a77"
+    },
+    {
+      "id": "healer",
+      "sha256": "dcb945e05199cfcc5effa7298ae0f2b376704f35458f425358265a9115975f03",
+      "baselineSha256": "641a5c175734003e94e277c36790b1c85df3d2583f70cd8b6ba7f945a76f8e8d",
+      "existingClips": [
+        {
+          "name": "Realistic_Death01",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Hit_Chest",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Idle_Loop",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Jog_Fwd_Loop",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Jump_Land",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Jump_Loop",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Jump_Start",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Pistol_Aim_Neutral",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Pistol_Reload",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Pistol_Shoot",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Punch_Cross",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Punch_Jab",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Roll",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Spell_Simple_Shoot",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Sprint_Loop",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Sword_Attack",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Sword_Idle",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Walk_Loop",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        }
+      ],
+      "flinchFingerprint": "156671a11943a30c48528593ee40e6aee0d4150eb4adac4946b1c82d17e7ae49"
+    },
+    {
+      "id": "bomber",
+      "sha256": "8fbb4c37d0f7a138fefae08daf55179df0e37912b9110ebca254184a550d4ce9",
+      "baselineSha256": "ccfb56be9217dc1ac792cc8ea5890e7be8fe90768de21d1827b9ee2a218930e3",
+      "existingClips": [
+        {
+          "name": "Realistic_Death01",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Hit_Chest",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Idle_Loop",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Jog_Fwd_Loop",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Jump_Land",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Jump_Loop",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Jump_Start",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Pistol_Aim_Neutral",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Pistol_Reload",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Pistol_Shoot",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Punch_Cross",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Punch_Jab",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Roll",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Spell_Simple_Shoot",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Sprint_Loop",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Sword_Attack",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Sword_Idle",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Walk_Loop",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        }
+      ],
+      "flinchFingerprint": "7e97ff4587188e57bfd22892b6ce7b178e114394e3d945b67c211fe683e19837"
+    },
+    {
+      "id": "lancer",
+      "sha256": "96f0f2d5e0a640b10a95b0094ee9c0c9cd49c4352bb0ff2a0357fff667508011",
+      "baselineSha256": "7f251c79a0d6a80d0d9b45f168817d19e8cb74c91b843cf1bba74e74afdea20d",
+      "existingClips": [
+        {
+          "name": "Realistic_Death01",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Hit_Chest",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Idle_Loop",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Jog_Fwd_Loop",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Jump_Land",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Jump_Loop",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Jump_Start",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Pistol_Aim_Neutral",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Pistol_Reload",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Pistol_Shoot",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Punch_Cross",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Punch_Jab",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Roll",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Spell_Simple_Shoot",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Sprint_Loop",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Sword_Attack",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 2.980232238769531e-7,
+          "changedNodesAllowed": [
+            "upperarm_r",
+            "lowerarm_r",
+            "hand_r",
+            "upperarm_l",
+            "lowerarm_l",
+            "hand_l"
+          ]
+        },
+        {
+          "name": "Realistic_Sword_Idle",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Walk_Loop",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        }
+      ],
+      "flinchFingerprint": "abd543a5612e35407070c1abb35c3c03c3478abd59e2b312392d93ba2c8b2293"
+    },
+    {
+      "id": "illusionist",
+      "sha256": "da7d1abea3346c5c8c5c31ac251b7974a9a3022aea537fa96247043f9f114904",
+      "baselineSha256": "4141938ad5a19614b2ff64f742ae86b3cd8bd1983d1c64dd18d0921010c55e83",
+      "existingClips": [
+        {
+          "name": "Realistic_Death01",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Hit_Chest",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Idle_Loop",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Jog_Fwd_Loop",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Jump_Land",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Jump_Loop",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Jump_Start",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Pistol_Aim_Neutral",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Pistol_Reload",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Pistol_Shoot",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Punch_Cross",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Punch_Jab",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Roll",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Spell_Simple_Shoot",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Sprint_Loop",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Sword_Attack",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Sword_Idle",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Walk_Loop",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        }
+      ],
+      "flinchFingerprint": "4bc027d100b67b68beeb9dae9344bc2cd580aff3c9ca73a3054dbfc62cba97ee"
+    },
+    {
+      "id": "geomancer",
+      "sha256": "23cac3a6d38e127ab6694642975d25a3fcaca6246d7bd5ca995cf6c8b0d3b9c9",
+      "baselineSha256": "8c51a5a39e061472a5cfa0015f95bfb15db72ff14e3b1eb8d6fa3a58c7e3067b",
+      "existingClips": [
+        {
+          "name": "Realistic_Death01",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Hit_Chest",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Idle_Loop",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Jog_Fwd_Loop",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Jump_Land",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Jump_Loop",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Jump_Start",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Pistol_Aim_Neutral",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Pistol_Reload",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Pistol_Shoot",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Punch_Cross",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Punch_Jab",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Roll",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Spell_Simple_Shoot",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Sprint_Loop",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Sword_Attack",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Sword_Idle",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        },
+        {
+          "name": "Realistic_Walk_Loop",
+          "protectedTracksUnchanged": true,
+          "maxNumericalExportDrift": 0,
+          "changedNodesAllowed": []
+        }
+      ],
+      "flinchFingerprint": "5c61af53d0d1ffd2d20be4d5a3d9696c867d82dbaf12047a0d703d773b87f115"
+    }
+  ]
+}

@@ -1,0 +1,879 @@
+{
+  "status": "PASS",
+  "scope": "GLB structure, skin weights, finite geometry and animation, normalized quaternions, calibrated axis and horizontal displacement",
+  "count": 20,
+  "results": [
+    {
+      "id": "hunter",
+      "vertices": 25723,
+      "triangles": 37867,
+      "bytes": 7408356,
+      "materials": 8,
+      "clips": 19,
+      "maxWeightError": 1.2991949915885925e-7,
+      "maxAxisError": 0.035663122863758445,
+      "maxHorizontal": 0.12000000344975248,
+      "alphaModes": [
+        {
+          "name": "Human_skin_CC0",
+          "mode": "OPAQUE"
+        },
+        {
+          "name": "Worn_umber_leather",
+          "mode": "OPAQUE"
+        },
+        {
+          "name": "hunter_woven_canvas",
+          "mode": "OPAQUE"
+        },
+        {
+          "name": "Hair_CC0",
+          "mode": "MASK"
+        },
+        {
+          "name": "Eyebrows_CC0",
+          "mode": "MASK"
+        },
+        {
+          "name": "Eyes",
+          "mode": "OPAQUE"
+        },
+        {
+          "name": "Patinated_brass",
+          "mode": "OPAQUE"
+        },
+        {
+          "name": "Forged_steel",
+          "mode": "OPAQUE"
+        }
+      ]
+    },
+    {
+      "id": "vanguard",
+      "vertices": 18090,
+      "triangles": 32084,
+      "bytes": 4513744,
+      "materials": 7,
+      "clips": 19,
+      "maxWeightError": 1.341104507446289e-7,
+      "maxAxisError": 0.034281094872313296,
+      "maxHorizontal": 0.12000000344975248,
+      "alphaModes": [
+        {
+          "name": "Human_skin_CC0",
+          "mode": "OPAQUE"
+        },
+        {
+          "name": "Worn_umber_leather",
+          "mode": "OPAQUE"
+        },
+        {
+          "name": "vanguard_woven_canvas",
+          "mode": "OPAQUE"
+        },
+        {
+          "name": "Forged_steel",
+          "mode": "OPAQUE"
+        },
+        {
+          "name": "Eyebrows_CC0",
+          "mode": "MASK"
+        },
+        {
+          "name": "Eyes",
+          "mode": "OPAQUE"
+        },
+        {
+          "name": "Patinated_brass",
+          "mode": "OPAQUE"
+        }
+      ]
+    },
+    {
+      "id": "breaker",
+      "vertices": 16784,
+      "triangles": 28931,
+      "bytes": 6741488,
+      "materials": 8,
+      "clips": 19,
+      "maxWeightError": 1.2479722499847412e-7,
+      "maxAxisError": 0.03426402009603798,
+      "maxHorizontal": 0.12000000344824867,
+      "alphaModes": [
+        {
+          "name": "Human_skin_CC0",
+          "mode": "OPAQUE"
+        },
+        {
+          "name": "Worn_umber_leather",
+          "mode": "OPAQUE"
+        },
+        {
+          "name": "breaker_woven_canvas",
+          "mode": "OPAQUE"
+        },
+        {
+          "name": "Hair_CC0",
+          "mode": "MASK"
+        },
+        {
+          "name": "Eyebrows_CC0",
+          "mode": "MASK"
+        },
+        {
+          "name": "Eyes",
+          "mode": "OPAQUE"
+        },
+        {
+          "name": "Patinated_brass",
+          "mode": "OPAQUE"
+        },
+        {
+          "name": "Forged_steel",
+          "mode": "OPAQUE"
+        }
+      ]
+    },
+    {
+      "id": "warden",
+      "vertices": 25636,
+      "triangles": 40067,
+      "bytes": 6161108,
+      "materials": 8,
+      "clips": 19,
+      "maxWeightError": 1.3783574104309082e-7,
+      "maxAxisError": 0.03426402009603798,
+      "maxHorizontal": 0.12000000344824867,
+      "alphaModes": [
+        {
+          "name": "Human_skin_CC0",
+          "mode": "OPAQUE"
+        },
+        {
+          "name": "Worn_umber_leather",
+          "mode": "OPAQUE"
+        },
+        {
+          "name": "warden_woven_canvas",
+          "mode": "OPAQUE"
+        },
+        {
+          "name": "Hair_CC0",
+          "mode": "MASK"
+        },
+        {
+          "name": "Eyebrows_CC0",
+          "mode": "MASK"
+        },
+        {
+          "name": "Eyes",
+          "mode": "OPAQUE"
+        },
+        {
+          "name": "Patinated_brass",
+          "mode": "OPAQUE"
+        },
+        {
+          "name": "Forged_steel",
+          "mode": "OPAQUE"
+        }
+      ]
+    },
+    {
+      "id": "archer",
+      "vertices": 22599,
+      "triangles": 36600,
+      "bytes": 8615656,
+      "materials": 7,
+      "clips": 19,
+      "maxWeightError": 1.2991949915885925e-7,
+      "maxAxisError": 0.03426402009603798,
+      "maxHorizontal": 0.12000000479943901,
+      "alphaModes": [
+        {
+          "name": "Human_skin_CC0",
+          "mode": "OPAQUE"
+        },
+        {
+          "name": "Worn_umber_leather",
+          "mode": "OPAQUE"
+        },
+        {
+          "name": "archer_woven_canvas",
+          "mode": "OPAQUE"
+        },
+        {
+          "name": "Hair_CC0",
+          "mode": "MASK"
+        },
+        {
+          "name": "Eyebrows_CC0",
+          "mode": "MASK"
+        },
+        {
+          "name": "Eyes",
+          "mode": "OPAQUE"
+        },
+        {
+          "name": "Patinated_brass",
+          "mode": "OPAQUE"
+        }
+      ]
+    },
+    {
+      "id": "shade",
+      "vertices": 18070,
+      "triangles": 32313,
+      "bytes": 2994432,
+      "materials": 7,
+      "clips": 19,
+      "maxWeightError": 1.30385160446167e-7,
+      "maxAxisError": 0.03426402009603798,
+      "maxHorizontal": 0.12000000344824867,
+      "alphaModes": [
+        {
+          "name": "Human_skin_CC0",
+          "mode": "OPAQUE"
+        },
+        {
+          "name": "Worn_umber_leather",
+          "mode": "OPAQUE"
+        },
+        {
+          "name": "shade_woven_canvas",
+          "mode": "OPAQUE"
+        },
+        {
+          "name": "Eyebrows_CC0",
+          "mode": "MASK"
+        },
+        {
+          "name": "Eyes",
+          "mode": "OPAQUE"
+        },
+        {
+          "name": "Patinated_brass",
+          "mode": "OPAQUE"
+        },
+        {
+          "name": "Forged_steel",
+          "mode": "OPAQUE"
+        }
+      ]
+    },
+    {
+      "id": "gunner",
+      "vertices": 19836,
+      "triangles": 32998,
+      "bytes": 7069084,
+      "materials": 8,
+      "clips": 19,
+      "maxWeightError": 1.2631062418222427e-7,
+      "maxAxisError": 0.03426402009603798,
+      "maxHorizontal": 0.12000000344975248,
+      "alphaModes": [
+        {
+          "name": "Human_skin_CC0",
+          "mode": "OPAQUE"
+        },
+        {
+          "name": "Worn_umber_leather",
+          "mode": "OPAQUE"
+        },
+        {
+          "name": "gunner_woven_canvas",
+          "mode": "OPAQUE"
+        },
+        {
+          "name": "Hair_CC0",
+          "mode": "MASK"
+        },
+        {
+          "name": "Eyebrows_CC0",
+          "mode": "MASK"
+        },
+        {
+          "name": "Eyes",
+          "mode": "OPAQUE"
+        },
+        {
+          "name": "Forged_steel",
+          "mode": "OPAQUE"
+        },
+        {
+          "name": "Patinated_brass",
+          "mode": "OPAQUE"
+        }
+      ]
+    },
+    {
+      "id": "binder",
+      "vertices": 26798,
+      "triangles": 38159,
+      "bytes": 3534760,
+      "materials": 7,
+      "clips": 19,
+      "maxWeightError": 1.3783574104309082e-7,
+      "maxAxisError": 0.03381493094366052,
+      "maxHorizontal": 0.12000000386867249,
+      "alphaModes": [
+        {
+          "name": "Human_skin_CC0",
+          "mode": "OPAQUE"
+        },
+        {
+          "name": "Worn_umber_leather",
+          "mode": "OPAQUE"
+        },
+        {
+          "name": "binder_woven_canvas",
+          "mode": "OPAQUE"
+        },
+        {
+          "name": "Eyebrows_CC0",
+          "mode": "MASK"
+        },
+        {
+          "name": "Eyes",
+          "mode": "OPAQUE"
+        },
+        {
+          "name": "Patinated_brass",
+          "mode": "OPAQUE"
+        },
+        {
+          "name": "Forged_steel",
+          "mode": "OPAQUE"
+        }
+      ]
+    },
+    {
+      "id": "colossus",
+      "vertices": 17388,
+      "triangles": 29753,
+      "bytes": 5230964,
+      "materials": 8,
+      "clips": 19,
+      "maxWeightError": 1.2479722499847412e-7,
+      "maxAxisError": 0.03426402009603798,
+      "maxHorizontal": 0.12000000391869416,
+      "alphaModes": [
+        {
+          "name": "Human_skin_CC0",
+          "mode": "OPAQUE"
+        },
+        {
+          "name": "Worn_umber_leather",
+          "mode": "OPAQUE"
+        },
+        {
+          "name": "colossus_woven_canvas",
+          "mode": "OPAQUE"
+        },
+        {
+          "name": "Hair_CC0",
+          "mode": "MASK"
+        },
+        {
+          "name": "Eyebrows_CC0",
+          "mode": "MASK"
+        },
+        {
+          "name": "Eyes",
+          "mode": "OPAQUE"
+        },
+        {
+          "name": "Forged_steel",
+          "mode": "OPAQUE"
+        },
+        {
+          "name": "Patinated_brass",
+          "mode": "OPAQUE"
+        }
+      ]
+    },
+    {
+      "id": "dancer",
+      "vertices": 18290,
+      "triangles": 30310,
+      "bytes": 5684296,
+      "materials": 8,
+      "clips": 19,
+      "maxWeightError": 1.2991949915885925e-7,
+      "maxAxisError": 0.035663122863758445,
+      "maxHorizontal": 0.12000000446709562,
+      "alphaModes": [
+        {
+          "name": "Human_skin_CC0",
+          "mode": "OPAQUE"
+        },
+        {
+          "name": "Worn_umber_leather",
+          "mode": "OPAQUE"
+        },
+        {
+          "name": "dancer_woven_canvas",
+          "mode": "OPAQUE"
+        },
+        {
+          "name": "Hair_CC0",
+          "mode": "MASK"
+        },
+        {
+          "name": "Eyebrows_CC0",
+          "mode": "MASK"
+        },
+        {
+          "name": "Eyes",
+          "mode": "OPAQUE"
+        },
+        {
+          "name": "Patinated_brass",
+          "mode": "OPAQUE"
+        },
+        {
+          "name": "Forged_steel",
+          "mode": "OPAQUE"
+        }
+      ]
+    },
+    {
+      "id": "gravitist",
+      "vertices": 18946,
+      "triangles": 31203,
+      "bytes": 5426444,
+      "materials": 8,
+      "clips": 19,
+      "maxWeightError": 1.3783574104309082e-7,
+      "maxAxisError": 0.03700937167982347,
+      "maxHorizontal": 0.12000000344824867,
+      "alphaModes": [
+        {
+          "name": "Human_skin_CC0",
+          "mode": "OPAQUE"
+        },
+        {
+          "name": "Worn_umber_leather",
+          "mode": "OPAQUE"
+        },
+        {
+          "name": "gravitist_woven_canvas",
+          "mode": "OPAQUE"
+        },
+        {
+          "name": "Hair_CC0",
+          "mode": "MASK"
+        },
+        {
+          "name": "Eyebrows_CC0",
+          "mode": "MASK"
+        },
+        {
+          "name": "Eyes",
+          "mode": "OPAQUE"
+        },
+        {
+          "name": "Patinated_brass",
+          "mode": "OPAQUE"
+        },
+        {
+          "name": "Forged_steel",
+          "mode": "OPAQUE"
+        }
+      ]
+    },
+    {
+      "id": "engineer",
+      "vertices": 20219,
+      "triangles": 31595,
+      "bytes": 7168488,
+      "materials": 8,
+      "clips": 19,
+      "maxWeightError": 1.2991949915885925e-7,
+      "maxAxisError": 0.03426402009603798,
+      "maxHorizontal": 0.12000000344975248,
+      "alphaModes": [
+        {
+          "name": "Human_skin_CC0",
+          "mode": "OPAQUE"
+        },
+        {
+          "name": "Worn_umber_leather",
+          "mode": "OPAQUE"
+        },
+        {
+          "name": "engineer_woven_canvas",
+          "mode": "OPAQUE"
+        },
+        {
+          "name": "Hair_CC0",
+          "mode": "MASK"
+        },
+        {
+          "name": "Eyebrows_CC0",
+          "mode": "MASK"
+        },
+        {
+          "name": "Eyes",
+          "mode": "OPAQUE"
+        },
+        {
+          "name": "Patinated_brass",
+          "mode": "OPAQUE"
+        },
+        {
+          "name": "Forged_steel",
+          "mode": "OPAQUE"
+        }
+      ]
+    },
+    {
+      "id": "elementalist",
+      "vertices": 19468,
+      "triangles": 32932,
+      "bytes": 6959628,
+      "materials": 7,
+      "clips": 19,
+      "maxWeightError": 1.4062970876693726e-7,
+      "maxAxisError": 0.034970569093279974,
+      "maxHorizontal": 0.12000000344824867,
+      "alphaModes": [
+        {
+          "name": "Human_skin_CC0",
+          "mode": "OPAQUE"
+        },
+        {
+          "name": "Worn_umber_leather",
+          "mode": "OPAQUE"
+        },
+        {
+          "name": "elementalist_woven_canvas",
+          "mode": "OPAQUE"
+        },
+        {
+          "name": "Hair_CC0",
+          "mode": "MASK"
+        },
+        {
+          "name": "Eyebrows_CC0",
+          "mode": "MASK"
+        },
+        {
+          "name": "Eyes",
+          "mode": "OPAQUE"
+        },
+        {
+          "name": "Patinated_brass",
+          "mode": "OPAQUE"
+        }
+      ]
+    },
+    {
+      "id": "reaper",
+      "vertices": 19714,
+      "triangles": 35211,
+      "bytes": 4720300,
+      "materials": 7,
+      "clips": 19,
+      "maxWeightError": 1.3783574104309082e-7,
+      "maxAxisError": 0.034970569093279974,
+      "maxHorizontal": 0.12000000380911353,
+      "alphaModes": [
+        {
+          "name": "Human_skin_CC0",
+          "mode": "OPAQUE"
+        },
+        {
+          "name": "Worn_umber_leather",
+          "mode": "OPAQUE"
+        },
+        {
+          "name": "reaper_woven_canvas",
+          "mode": "OPAQUE"
+        },
+        {
+          "name": "Eyebrows_CC0",
+          "mode": "MASK"
+        },
+        {
+          "name": "Eyes",
+          "mode": "OPAQUE"
+        },
+        {
+          "name": "Patinated_brass",
+          "mode": "OPAQUE"
+        },
+        {
+          "name": "Forged_steel",
+          "mode": "OPAQUE"
+        }
+      ]
+    },
+    {
+      "id": "shieldbearer",
+      "vertices": 17872,
+      "triangles": 30708,
+      "bytes": 3098976,
+      "materials": 7,
+      "clips": 19,
+      "maxWeightError": 1.3166572898626328e-7,
+      "maxAxisError": 0.03426402009603798,
+      "maxHorizontal": 0.1200000036912411,
+      "alphaModes": [
+        {
+          "name": "Human_skin_CC0",
+          "mode": "OPAQUE"
+        },
+        {
+          "name": "Worn_umber_leather",
+          "mode": "OPAQUE"
+        },
+        {
+          "name": "shieldbearer_woven_canvas",
+          "mode": "OPAQUE"
+        },
+        {
+          "name": "Forged_steel",
+          "mode": "OPAQUE"
+        },
+        {
+          "name": "Eyebrows_CC0",
+          "mode": "MASK"
+        },
+        {
+          "name": "Eyes",
+          "mode": "OPAQUE"
+        },
+        {
+          "name": "Patinated_brass",
+          "mode": "OPAQUE"
+        }
+      ]
+    },
+    {
+      "id": "healer",
+      "vertices": 19996,
+      "triangles": 33352,
+      "bytes": 5876744,
+      "materials": 8,
+      "clips": 19,
+      "maxWeightError": 1.3783574104309082e-7,
+      "maxAxisError": 0.03426402009603798,
+      "maxHorizontal": 0.12000000344824867,
+      "alphaModes": [
+        {
+          "name": "Human_skin_CC0",
+          "mode": "OPAQUE"
+        },
+        {
+          "name": "Worn_umber_leather",
+          "mode": "OPAQUE"
+        },
+        {
+          "name": "healer_woven_canvas",
+          "mode": "OPAQUE"
+        },
+        {
+          "name": "Hair_CC0",
+          "mode": "MASK"
+        },
+        {
+          "name": "Eyebrows_CC0",
+          "mode": "MASK"
+        },
+        {
+          "name": "Eyes",
+          "mode": "OPAQUE"
+        },
+        {
+          "name": "Patinated_brass",
+          "mode": "OPAQUE"
+        },
+        {
+          "name": "Forged_steel",
+          "mode": "OPAQUE"
+        }
+      ]
+    },
+    {
+      "id": "bomber",
+      "vertices": 18914,
+      "triangles": 29973,
+      "bytes": 5494256,
+      "materials": 8,
+      "clips": 19,
+      "maxWeightError": 1.2991949915885925e-7,
+      "maxAxisError": 0.035663122863758445,
+      "maxHorizontal": 0.1200000036912411,
+      "alphaModes": [
+        {
+          "name": "Human_skin_CC0",
+          "mode": "OPAQUE"
+        },
+        {
+          "name": "Worn_umber_leather",
+          "mode": "OPAQUE"
+        },
+        {
+          "name": "bomber_woven_canvas",
+          "mode": "OPAQUE"
+        },
+        {
+          "name": "Hair_CC0",
+          "mode": "MASK"
+        },
+        {
+          "name": "Eyebrows_CC0",
+          "mode": "MASK"
+        },
+        {
+          "name": "Eyes",
+          "mode": "OPAQUE"
+        },
+        {
+          "name": "Patinated_brass",
+          "mode": "OPAQUE"
+        },
+        {
+          "name": "Forged_steel",
+          "mode": "OPAQUE"
+        }
+      ]
+    },
+    {
+      "id": "lancer",
+      "vertices": 15949,
+      "triangles": 28000,
+      "bytes": 4378200,
+      "materials": 7,
+      "clips": 19,
+      "maxWeightError": 1.2991949915885925e-7,
+      "maxAxisError": 0.03426402009603798,
+      "maxHorizontal": 0.12000000344824867,
+      "alphaModes": [
+        {
+          "name": "Human_skin_CC0",
+          "mode": "OPAQUE"
+        },
+        {
+          "name": "Worn_umber_leather",
+          "mode": "OPAQUE"
+        },
+        {
+          "name": "lancer_woven_canvas",
+          "mode": "OPAQUE"
+        },
+        {
+          "name": "Forged_steel",
+          "mode": "OPAQUE"
+        },
+        {
+          "name": "Eyebrows_CC0",
+          "mode": "MASK"
+        },
+        {
+          "name": "Eyes",
+          "mode": "OPAQUE"
+        },
+        {
+          "name": "Patinated_brass",
+          "mode": "OPAQUE"
+        }
+      ]
+    },
+    {
+      "id": "illusionist",
+      "vertices": 21485,
+      "triangles": 34522,
+      "bytes": 5704676,
+      "materials": 8,
+      "clips": 19,
+      "maxWeightError": 1.3783574104309082e-7,
+      "maxAxisError": 0.03426402009603798,
+      "maxHorizontal": 0.12000000380911353,
+      "alphaModes": [
+        {
+          "name": "Human_skin_CC0",
+          "mode": "OPAQUE"
+        },
+        {
+          "name": "Worn_umber_leather",
+          "mode": "OPAQUE"
+        },
+        {
+          "name": "illusionist_woven_canvas",
+          "mode": "OPAQUE"
+        },
+        {
+          "name": "Hair_CC0",
+          "mode": "MASK"
+        },
+        {
+          "name": "Eyebrows_CC0",
+          "mode": "MASK"
+        },
+        {
+          "name": "Eyes",
+          "mode": "OPAQUE"
+        },
+        {
+          "name": "Patinated_brass",
+          "mode": "OPAQUE"
+        },
+        {
+          "name": "Forged_steel",
+          "mode": "OPAQUE"
+        }
+      ]
+    },
+    {
+      "id": "geomancer",
+      "vertices": 18206,
+      "triangles": 30209,
+      "bytes": 5827660,
+      "materials": 9,
+      "clips": 19,
+      "maxWeightError": 1.2991949915885925e-7,
+      "maxAxisError": 0.03426402009603798,
+      "maxHorizontal": 0.12000000344824867,
+      "alphaModes": [
+        {
+          "name": "Human_skin_CC0",
+          "mode": "OPAQUE"
+        },
+        {
+          "name": "Worn_umber_leather",
+          "mode": "OPAQUE"
+        },
+        {
+          "name": "geomancer_woven_canvas",
+          "mode": "OPAQUE"
+        },
+        {
+          "name": "Hair_CC0",
+          "mode": "MASK"
+        },
+        {
+          "name": "Eyebrows_CC0",
+          "mode": "MASK"
+        },
+        {
+          "name": "Eyes",
+          "mode": "OPAQUE"
+        },
+        {
+          "name": "Patinated_brass",
+          "mode": "OPAQUE"
+        },
+        {
+          "name": "Forged_steel",
+          "mode": "OPAQUE"
+        },
+        {
+          "name": "Weathered_sandstone",
+          "mode": "OPAQUE"
+        }
+      ]
+    }
+  ]
+}

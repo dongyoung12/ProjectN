@@ -1,0 +1,31 @@
+{
+  "scope": "12s actual4v4 observation before game setCamera hookup; device-specific",
+  "frames": 911,
+  "medianMs": 8.5,
+  "p95Ms": 16.9,
+  "simulationTime": 11.48,
+  "errors": [],
+  "stats": {
+    "particles": 42,
+    "capacity": 384,
+    "peak": 166,
+    "dropped": 0,
+    "drawCalls": 191,
+    "geometries": 303,
+    "textures": 398,
+    "programs": 25,
+    "hitFx": {
+      "calls": 157,
+      "known": 157,
+      "fallback": 0,
+      "invalidPosition": 0,
+      "cameraConfigured": false
+    }
+  },
+  "console": {
+    "standaloneQA": 0,
+    "fxLab": 0,
+    "gameOnly": 0,
+    "iframeObserverError": "One existing MutationObserver.observe tooling/iframe observation error appeared; game error collector and standalone game remained0."
+  }
+}
